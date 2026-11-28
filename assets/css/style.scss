@@ -492,8 +492,16 @@ body {
 
 /* Keep the animated sky inexpensive to repaint on touch and high-density phones. */
 @media (max-width: 700px), (pointer: coarse) {
+  /* Avoid re-masking the animated SVG through nested rounded panels in WebKit. */
   .page__inner-wrap:has(#research-keyword-previews) {
+    border-radius: 0;
+    background-color: var(--global-bg-color);
     box-shadow: none;
+  }
+
+  #research-keyword-previews .map-shell,
+  #research-keyword-previews .map-host {
+    border-radius: 0;
   }
 
   body:has(#research-keyword-previews) .masthead {
