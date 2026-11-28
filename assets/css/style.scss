@@ -425,8 +425,6 @@ body {
     inset 0 1px 0 var(--glass-specular),
     inset 0 -1px 0 color-mix(in srgb, var(--tech-accent) 12%, transparent),
     var(--glass-shadow);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
 }
 
 #research-keyword-previews .map-shell::before {
@@ -489,6 +487,48 @@ body {
 
   .page__quick-links {
     width: 100%;
+  }
+}
+
+/* Keep the animated sky inexpensive to repaint on touch and high-density phones. */
+@media (max-width: 700px), (pointer: coarse) {
+  .page__inner-wrap:has(#research-keyword-previews) {
+    box-shadow: none;
+  }
+
+  body:has(#research-keyword-previews) .masthead {
+    background: var(--global-bg-color);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  body:has(#research-keyword-previews) {
+    background-image: none;
+  }
+
+  #research-keyword-previews .map-shell .tooltip {
+    background: var(--popover);
+  }
+
+  #research-keyword-previews .map-shell {
+    background: var(--constellation-frame);
+    box-shadow: none;
+  }
+
+  #research-keyword-previews .map-shell::before,
+  #research-keyword-previews .map-shell::after {
+    content: none;
+  }
+
+  #research-keyword-previews .map-host {
+    background: var(--constellation-sky);
+    box-shadow: none;
+  }
+
+  #research-keyword-previews .legend .legend-item,
+  #research-keyword-previews .map-shell .tooltip {
+    box-shadow: none;
   }
 }
 
@@ -1401,10 +1441,6 @@ body.publication-pdf-reader-open {
     backdrop-filter: blur(9px) saturate(125%);
   }
 
-  #research-keyword-previews .map-shell {
-    -webkit-backdrop-filter: blur(11px) saturate(130%);
-    backdrop-filter: blur(11px) saturate(130%);
-  }
 }
 
 @media (hover: none), (pointer: coarse) {
