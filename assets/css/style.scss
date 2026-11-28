@@ -492,8 +492,12 @@ body {
 
 /* Keep the animated sky inexpensive to repaint on touch and high-density phones. */
 @media (max-width: 700px), (pointer: coarse) {
-  /* Avoid re-masking the animated SVG through nested rounded panels in WebKit. */
+  /* Keep the moving SVG rectangular. Small painted corner caps supply the curves. */
   .page__inner-wrap:has(#research-keyword-previews) {
+    position: relative;
+    --corner-radius: 15px;
+    --corner-outside: var(--global-bg-color);
+    --corner-edge: var(--tech-border);
     border-radius: 0;
     background-color: var(--global-bg-color);
     box-shadow: none;
@@ -520,18 +524,55 @@ body {
   }
 
   #research-keyword-previews .map-shell {
-    background: var(--constellation-frame);
+    --mobile-frame: color-mix(in srgb, var(--constellation-sky) 70%, var(--constellation-text));
+    --corner-radius: 20px;
+    --corner-outside: var(--global-bg-color);
+    --corner-edge: var(--glass-edge);
+    overflow: visible;
+    background: var(--mobile-frame);
     box-shadow: none;
-  }
-
-  #research-keyword-previews .map-shell::before,
-  #research-keyword-previews .map-shell::after {
-    content: none;
   }
 
   #research-keyword-previews .map-host {
+    --corner-radius: 14px;
+    --corner-outside: var(--mobile-frame);
+    --corner-edge: color-mix(in srgb, var(--glass-edge) 76%, transparent);
+    overflow: visible;
     background: var(--constellation-sky);
     box-shadow: none;
+  }
+
+  .page__inner-wrap:has(#research-keyword-previews),
+  #research-keyword-previews .map-shell,
+  #research-keyword-previews .map-host {
+    &::before,
+    &::after {
+      --arc: transparent calc(var(--corner-radius) - 1.5px), var(--corner-edge) calc(var(--corner-radius) - 1px), var(--corner-outside) var(--corner-radius);
+      content: "";
+      position: absolute;
+      z-index: 2;
+      left: -1px;
+      right: -1px;
+      width: auto;
+      height: var(--corner-radius);
+      background:
+        radial-gradient(circle at right var(--corner-y), var(--arc)) left center / var(--corner-radius) 100% no-repeat,
+        radial-gradient(circle at left var(--corner-y), var(--arc)) right center / var(--corner-radius) 100% no-repeat;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    &::before {
+      --corner-y: bottom;
+      top: -1px;
+      bottom: auto;
+    }
+
+    &::after {
+      --corner-y: top;
+      bottom: -1px;
+      top: auto;
+    }
   }
 
   #research-keyword-previews .legend .legend-item,
