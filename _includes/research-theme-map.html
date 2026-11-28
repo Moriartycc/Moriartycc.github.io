@@ -612,7 +612,7 @@
               .text(line);
           });
         });
-        // Measure after inserting every label to avoid interleaving layout reads and writes.
+        /* Measure after inserting every label to avoid interleaving layout reads and writes. */
         keywordLabels.each(function(d){
           const lines=d.lines?.length?d.lines:[d.label];
           d.textWidth=d3.max(Array.from(this.querySelectorAll('tspan')),span=>span.getComputedTextLength())||50;
@@ -870,7 +870,7 @@
           .attr('transform','translate(-1.5,-1.5) scale(.76)');
         if (!reduceMotion) {
           let lastFrameTime=0;
-          // A single decorative path carries a bounded number of glints along real edges.
+          /* A single decorative path carries a bounded number of glints along real edges. */
           const glints=motionLayer.insert('path',()=>nodeWrap.node().parentNode)
             .attr('class','link-particles').attr('aria-hidden','true');
           let particleTheme=null, routes=[];

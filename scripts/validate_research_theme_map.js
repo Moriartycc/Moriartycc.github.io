@@ -45,6 +45,8 @@ if (!scripts.length) throw new Error('No inline scripts found in research theme 
 scripts.forEach((script, index) => {
   try {
     new Function(script);
+    // The production HTML layout collapses line breaks inside inline scripts.
+    new Function(script.replace(/\r?\n/g, ' '));
   } catch (error) {
     throw new Error(`Inline script ${index + 1} failed to parse: ${error.message}`);
   }
