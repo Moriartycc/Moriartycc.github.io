@@ -62,8 +62,7 @@
     #research-keyword-previews .tooltip-more-group.is-expanded .tooltip-extra-papers { max-height: var(--tooltip-extra-height, min(58vh, 460px)); opacity: 1; visibility: visible; overflow-y: auto; scrollbar-width: thin; }
     #research-keyword-previews .tooltip-extra-paper { padding-left: 14px; }
     #research-keyword-previews .map-shell { position: relative; contain: layout; isolation: isolate; overflow: visible; }
-    #research-keyword-previews .network-motion { transform-box: fill-box; transform-origin: center; animation: research-network-drift 16s ease-in-out infinite alternate; }
-    #research-keyword-previews.is-map-paused .network-motion { animation-play-state: paused; }
+    #research-keyword-previews .link-particles { fill: none; stroke: var(--viz-series-1); stroke-width: 2.1; stroke-linecap: round; opacity: .78; pointer-events: none; }
     #research-keyword-previews .star-dust { fill: var(--foreground); pointer-events: none; }
     #research-keyword-previews .keyword-cloud { pointer-events: none; }
     #research-keyword-previews .keyword-cloud-label { fill: var(--constellation-text, var(--foreground)); font-weight: 460; letter-spacing: .018em; paint-order: normal; stroke: none; opacity: .22; pointer-events: none; transition: opacity .22s ease, fill .22s ease; }
@@ -81,14 +80,6 @@
     #research-keyword-previews .vos-node-wrap.is-pinned .vos-node { stroke: var(--viz-series-1); stroke-width: 2.8px; }
     #research-keyword-previews .vos-node-wrap.is-pinned .node-highlight { stroke: var(--viz-series-1); stroke-width: 1.5px; opacity: .78; }
     #research-keyword-previews svg { display: block; max-width: 100%; }
-    @keyframes research-network-drift {
-      0% { transform: translate(-2px, 1px) rotate(-0.2deg); }
-      48% { transform: translate(2px, -2px) rotate(0.15deg); }
-      100% { transform: translate(-1px, 2px) rotate(0.25deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #research-keyword-previews .network-motion { animation: none; }
-    }
     @media (max-width: 520px) {
       #research-keyword-previews .preview-section { margin-bottom: 28px; }
       #research-keyword-previews .map-host { min-height: 500px; }
@@ -301,6 +292,7 @@
       let currentSelection = '';
       let activeHoverTheme = '';
       let tooltipHideTimer = null;
+      const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
       let shapeAnimationFrame = 0;
       let tooltipMoveFrame = 0;
       let tooltipViewportFrame = 0;
@@ -572,7 +564,7 @@
         keywordCloudWidth=width;
         lastRenderedWidth=Math.round(width);
         const height = width < 520 ? 500 : 560;
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const reduceMotion = motionPreference.matches;
         const random = seededRandom(width<520 ? 2.25 : 1.25);
         const systemRotation = (random()-.5)*Math.PI*.9;
         const svg = d3.select(host).append('svg')
@@ -581,7 +573,7 @@
           .attr('aria-labelledby','vos-svg-title vos-svg-desc');
         svg.append('title').attr('id','vos-svg-title').text('Research theme co-occurrence map');
         svg.append('desc').attr('id','vos-svg-desc').text('Themes are closer and connected when their corpus-derived paper relevance overlaps. Label and node size represent prevalence across the full-text corpus. Colors blend six research families according to empirical relevance. A faint outer cloud shows secondary concepts and brightens by cosine similarity when a theme is selected.');
-        const motionLayer = svg.append('g').attr('class','network-motion');
+        const motionLayer = svg.append('g');
         const spaceLayer = motionLayer.append('g').attr('aria-hidden','true');
         const starData=Array.from({length:width<520?26:40},()=>({
           x:14+random()*Math.max(30,width-28),
@@ -590,9 +582,9 @@
           opacity:.14+random()*.32,
           phase:random()*Math.PI*2
         }));
-        const stars=spaceLayer.selectAll('circle').data(starData).join('circle')
+        spaceLayer.selectAll('circle').data(starData).join('circle')
           .attr('class','star-dust').attr('cx',d=>d.x).attr('cy',d=>d.y)
-          .attr('r',d=>d.r).attr('opacity',d=>d.opacity);
+          .attr('r',d=>d.r).attr('opacity',d=>d.opacity*(.85+.15*Math.sin(d.phase)));
 
         const prevalenceExtent=d3.extent(corpusScores.concepts,d=>d.prevalence);
         const commonLabelFont=d3.scaleSqrt().domain(prevalenceExtent).range(width<520?[7.2,13.1]:[8.4,15.2]);
@@ -619,6 +611,10 @@
               .attr('dy',index? '1.04em' : `${-(lines.length-1)*.50}em`)
               .text(line);
           });
+        });
+        // Measure after inserting every label to avoid interleaving layout reads and writes.
+        keywordLabels.each(function(d){
+          const lines=d.lines?.length?d.lines:[d.label];
           d.textWidth=d3.max(Array.from(this.querySelectorAll('tspan')),span=>span.getComputedTextLength())||50;
           d.textHeight=keywordFont(d)*Math.max(1,lines.length)*1.04;
         });
@@ -714,11 +710,15 @@
           .attr('fill',d=>familyColor[d.family]).attr('fill-opacity',.075)
           .attr('stroke',d=>familyColor[d.family]).attr('stroke-opacity',.42);
 
-        const link = motionLayer.append('g').selectAll('line').data(simLinks).join('line')
+        function connectionPath(edge,positions) {
+          const a=positions.get(edge.source.id), b=positions.get(edge.target.id);
+          return `M${a.x.toFixed(1)},${a.y.toFixed(1)}L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
+        }
+        const link = motionLayer.append('g').selectAll('path').data(simLinks).join('path')
           .attr('class','vos-link')
           .attr('data-source',d=>d.source.id).attr('data-target',d=>d.target.id)
           .attr('aria-label',d=>`${d.source.id} connected to ${d.target.id}`)
-          .attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y)
+          .attr('d',d=>connectionPath(d,displayedPositions))
           .attr('stroke-width',d=>.5+Math.min(2.5,d.weight));
         mapLinkSelection=link;
 
@@ -818,54 +818,40 @@
           d.motionAmpX=3*((width<520?8:12)+(i%3)*(width<520?2.2:3.2))*d.orbitAmpX;
           d.motionAmpY=3*((width<520?7:10)+((i+2)%3)*(width<520?2:3))*d.orbitAmpY;
           d.motionRadius=radius(d.weight);
-          d.polyPointBuffers={
-            node:Array.from({length:d.polySides},()=>[0,0]),
-            depth:Array.from({length:d.polySides},()=>[0,0]),
-            highlight:Array.from({length:d.polySides},()=>[0,0])
-          };
+          const points=d.polyFactors.map((factor,index)=>{
+            const angle=-Math.PI/2+index*2*Math.PI/d.polySides+d.polyPhase*.08;
+            return [Math.cos(angle)*factor*d.motionRadius,Math.sin(angle)*factor*d.motionRadius];
+          });
+          d.facetPath=d3.line().curve(d3.curveLinearClosed)(points);
         });
-        const polygonLine=d3.line().curve(d3.curveLinearClosed);
-        function nodePolygonPath(d,time=0,buffer='node') {
-          const base=d.motionRadius;
-          const points=d.polyPointBuffers[buffer];
-          for (let i=0;i<d.polySides;i+=1) {
-            const angle=-Math.PI/2+i*2*Math.PI/d.polySides+d.polyPhase*.08+.025*Math.sin(time*.55+d.polyPhase+i*1.4);
-            const pulse=1+.055*Math.sin(time*.9+d.polyPhase+i*1.73);
-            const r=base*d.polyFactors[i]*pulse;
-            points[i][0]=Math.cos(angle)*r;
-            points[i][1]=Math.sin(angle)*r;
-          }
-          return polygonLine(points);
-        }
         const nodeWrap = motionLayer.append('g').selectAll('g').data(simNodes).join('g')
           .attr('class','vos-node-wrap')
           .attr('transform',d=>`translate(${d.x},${d.y})`);
         mapNodeWrapSelection=nodeWrap;
-        const nodeFloat = nodeWrap.append('g').attr('class','node-float');
-        nodeFloat.append('circle')
+        nodeWrap.append('circle')
           .attr('class','node-hit-target')
           .attr('r',d=>radius(d.weight)+(width<520?10:13))
           .attr('aria-hidden','true')
           .on('pointerenter',beginHover)
-          .on('pointermove',positionTooltip)
+          .on('pointermove',event=>positionTooltip(event))
           .on('pointerup.touch-pin',pinFromPointer)
           .on('touchstart.touch-pin',rememberTouchStart)
           .on('touchmove.touch-pin',rememberTouchMove)
           .on('touchend.touch-pin',pinFromTouch)
           .on('click',pinFromClick);
-        const nodeDepth = nodeFloat.append('path')
-          .attr('class','node-depth').attr('d',d=>nodePolygonPath(d,0,'depth'))
+        nodeWrap.append('path')
+          .attr('class','node-depth').attr('d',d=>d.facetPath)
           .attr('transform','translate(4,5)')
           .attr('fill',d=>d.blendColor);
-        const node = nodeFloat.append('path')
-          .attr('class','vos-node').attr('d',d=>nodePolygonPath(d))
+        const node = nodeWrap.append('path')
+          .attr('class','vos-node').attr('d',d=>d.facetPath)
           .attr('data-polytope-sides',d=>d.polySides)
           .attr('fill',d=>d.blendColor).attr('fill-opacity',.72)
           .attr('role','button').attr('tabindex',0)
           .attr('aria-pressed',d=>String(d.id===currentSelection))
           .attr('aria-label',d=>`${d.id}, connected to ${d.paperIds.length} papers`)
           .on('pointerenter',beginHover)
-          .on('pointermove',positionTooltip)
+          .on('pointermove',event=>positionTooltip(event))
           .on('focus',beginHover)
           .on('pointerup.touch-pin',pinFromPointer)
           .on('touchstart.touch-pin',rememberTouchStart)
@@ -879,15 +865,41 @@
             pinTheme(event,d);
           });
         mapNodeSelection=node;
-        const nodeHighlight = nodeFloat.append('path')
-          .attr('class','node-highlight').attr('d',d=>nodePolygonPath(d,0,'highlight'))
+        nodeWrap.append('path')
+          .attr('class','node-highlight').attr('d',d=>d.facetPath)
           .attr('transform','translate(-1.5,-1.5) scale(.76)');
         if (!reduceMotion) {
           let lastFrameTime=0;
-          let lastShapeFrame=-Infinity;
+          // A single decorative path carries a bounded number of glints along real edges.
+          const glints=motionLayer.insert('path',()=>nodeWrap.node().parentNode)
+            .attr('class','link-particles').attr('aria-hidden','true');
+          let particleTheme=null, routes=[];
+          function drawParticles(seconds) {
+            const theme=activeHoverTheme||currentSelection;
+            if (theme!==particleTheme) {
+              particleTheme=theme;
+              glints.style('stroke',theme?familyColor[simNodes.find(d=>d.id===theme).family]:null);
+              const edges=theme?simLinks.filter(e=>e.source.id===theme||e.target.id===theme):simLinks;
+              const count=Math.min(edges.length,width<520?4:7);
+              routes=Array.from({length:count},(_,i)=>edges[Math.floor(i*edges.length/count)]);
+            }
+            const segments=routes.map((edge,i)=>{
+              const reverse=theme===edge.target.id;
+              const a=displayedPositions.get((reverse?edge.target:edge.source).id);
+              const b=displayedPositions.get((reverse?edge.source:edge.target).id);
+              const t=(seconds*(.18+.015*(i%3))+i*.381966)%1;
+              const tail=Math.max(0,t-.035);
+              const dx=b.x-a.x,dy=b.y-a.y;
+              return 'M'+(a.x+tail*dx).toFixed(1)+','+(a.y+tail*dy).toFixed(1)
+                +'L'+(a.x+t*dx).toFixed(1)+','+(a.y+t*dy).toFixed(1);
+            });
+            glints.attr('d',segments.join(''));
+          }
+          let elapsed=0, nextFrameTime=0;
+          const frameInterval=1000/60;
           let lastNetworkFrame=-Infinity;
           let lastLabelFrame=-Infinity;
-          let lastStarFrame=-Infinity;
+          let lastHullFrame=-Infinity;
           let lastKeywordFrame=-Infinity;
           let mapVisible=true;
           const networkInterval=width<520?50:32;
@@ -895,9 +907,16 @@
           const animateShapes=time=>{
             shapeAnimationFrame=0;
             if (!mapVisible||document.hidden) return;
+            if (time+.5<nextFrameTime) {
+              shapeAnimationFrame=requestAnimationFrame(animateShapes);
+              return;
+            }
+            nextFrameTime=Math.max(time-frameInterval,nextFrameTime)+frameInterval;
+            if (nextFrameTime<=time) nextFrameTime=time+frameInterval;
             const delta=lastFrameTime?Math.min(50,time-lastFrameTime):16.7;
             lastFrameTime=time;
-            const seconds=time/1000;
+            elapsed+=delta;
+            const seconds=elapsed/1000;
             const focusBlend=1-Math.exp(-delta/140);
 
             simNodes.forEach(d=>{
@@ -909,8 +928,7 @@
                 d.currentLabelY+=(d.targetLabelY-d.currentLabelY)*focusBlend;
               }
             });
-            nodeWrap.attr('transform',d=>`translate(${d.currentBaseX},${d.currentBaseY}) scale(${d.currentScale})`);
-            nodeFloat.attr('transform',d=>{
+            nodeWrap.attr('transform',d=>{
               const speed=d.motionSpeed;
               const orbitStrength=d.id===activeHoverId ? .22 : 1;
               const secondary=d.orbitSecondary;
@@ -927,7 +945,7 @@
               const squash=.94+.08*(.5+.5*Math.sin(seconds*(speed*.91)+d.polyPhase));
               d.orbitX=dx;
               d.orbitY=dy;
-              return `translate(${dx},${dy}) rotate(${tilt}) skewX(${tilt*.55}) scale(${squash},1)`;
+              return `translate(${(d.currentBaseX+dx*d.currentScale).toFixed(2)},${(d.currentBaseY+dy*d.currentScale).toFixed(2)}) scale(${d.currentScale}) rotate(${tilt}) skewX(${tilt*.55}) scale(${squash},1)`;
             });
             labels.attr('transform',d=>`translate(${d.currentLabelX+(d.orbitX||0)*d.currentScale},${d.currentLabelY+(d.orbitY||0)*d.currentScale})`);
 
@@ -955,31 +973,20 @@
               lastLabelFrame=time;
             }
 
-            if (time-lastShapeFrame>=50) {
-              node.attr('d',d=>nodePolygonPath(d,seconds));
-              nodeDepth.attr('d',d=>nodePolygonPath(d,seconds+.18,'depth'));
-              nodeHighlight.attr('d',d=>nodePolygonPath(d,seconds-.12,'highlight'));
-              lastShapeFrame=time;
-            }
-
             if (time-lastNetworkFrame>=networkInterval) {
               simNodes.forEach(d=>{
                 const point=displayedPositions.get(d.id);
                 point.x=d.currentBaseX+(d.orbitX||0)*d.currentScale;
                 point.y=d.currentBaseY+(d.orbitY||0)*d.currentScale;
               });
-              link
-                .attr('x1',d=>displayedPositions.get(d.source.id).x)
-                .attr('y1',d=>displayedPositions.get(d.source.id).y)
-                .attr('x2',d=>displayedPositions.get(d.target.id).x)
-                .attr('y2',d=>displayedPositions.get(d.target.id).y);
-              hull.attr('points',d=>familyPolygon(d,displayedPositions));
+              link.attr('d',d=>connectionPath(d,displayedPositions));
+              drawParticles(seconds);
               lastNetworkFrame=time;
             }
 
-            if (time-lastStarFrame>=80) {
-              stars.attr('opacity',(d,i)=>d.opacity*(.72+.28*Math.sin(seconds*(.7+(i%7)*.05)+d.phase)));
-              lastStarFrame=time;
+            if (time-lastHullFrame>=90) {
+              hull.attr('points',d=>familyPolygon(d,displayedPositions));
+              lastHullFrame=time;
             }
             if (time-lastKeywordFrame>=66) {
               positionKeywordCloud(seconds);
@@ -990,9 +997,9 @@
 
           const syncAnimationState=()=>{
             const shouldRun=mapVisible&&!document.hidden;
-            root.classList.toggle('is-map-paused',!shouldRun);
             if (shouldRun&&!shapeAnimationFrame) {
               lastFrameTime=0;
+              nextFrameTime=0;
               shapeAnimationFrame=requestAnimationFrame(animateShapes);
             } else if (!shouldRun&&shapeAnimationFrame) {
               cancelAnimationFrame(shapeAnimationFrame);
@@ -1005,7 +1012,7 @@
             animationVisibilityObserver=new IntersectionObserver(entries=>{
               mapVisible=entries[0]?.isIntersecting??true;
               syncAnimationState();
-            },{rootMargin:'160px 0px'});
+            },{rootMargin:'0px'});
             animationVisibilityObserver.observe(host);
           }
           syncAnimationState();
@@ -1025,6 +1032,9 @@
               .attr('dy',index? '1.04em' : `${-(lines.length-1)*.50}em`)
               .text(line);
           });
+        });
+        labels.each(function(d){
+          const lines=d.labelLines?.length?d.labelLines:[d.id];
           d.labelWidth=d3.max(Array.from(this.querySelectorAll('tspan')),span=>span.getComputedTextLength())||0;
           d.labelHeight=d.labelFontSize*Math.max(1,lines.length)*1.04;
         });
@@ -1072,7 +1082,7 @@
         });
         labels
           .on('pointerenter',beginHover)
-          .on('pointermove',positionTooltip)
+          .on('pointermove',event=>positionTooltip(event))
           .on('pointerup.touch-pin',pinFromPointer)
           .on('touchstart.touch-pin',rememberTouchStart)
           .on('touchmove.touch-pin',rememberTouchMove)
@@ -1119,10 +1129,7 @@
           if (reduceMotion) {
             nodeWrap.attr('transform',d=>`translate(${d.currentBaseX},${d.currentBaseY}) scale(${d.currentScale})`);
             hull.attr('points',d=>familyPolygon(d,positions));
-            link.attr('x1',d=>positions.get(d.source.id).x)
-              .attr('y1',d=>positions.get(d.source.id).y)
-              .attr('x2',d=>positions.get(d.target.id).x)
-              .attr('y2',d=>positions.get(d.target.id).y);
+            link.attr('d',d=>connectionPath(d,positions));
           }
           labels.interrupt().classed('is-hovered',d=>d===focus).style('display',null);
           const labelTargets=new Map();
@@ -1191,6 +1198,7 @@
             pinTheme(event,activeNode);
           })
           .on('keydown.pin',event=>{
+            if (event.target!==event.currentTarget) return;
             if (event.key!=='Enter'&&event.key!==' ') return;
             const activeNode=simNodes.find(d=>d.id===activeHoverId);
             if (!activeNode) return;
@@ -1213,6 +1221,8 @@
       window.visualViewport?.addEventListener('resize',scheduleTooltipViewportFit,{passive:true});
       window.visualViewport?.addEventListener('scroll',scheduleTooltipViewportFit,{passive:true});
       renderMap();
+      if (motionPreference.addEventListener) motionPreference.addEventListener('change',renderMap);
+      else motionPreference.addListener(renderMap);
       showSelection('');
       const mapHost=document.getElementById('vos-keyword-map');
       const scheduleResizeRender=nextWidth=>{
