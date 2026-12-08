@@ -2,11 +2,47 @@
 layout: single
 title: "Thoughts & Posts"
 permalink: /thoughts-on-ai/
-last_modified_at: 2026-10-08
+last_modified_at: 2026-12-08
 author_profile: true
 ---
 
 <div class="thoughts-article" markdown="1">
+
+<article class="thoughts-post" id="assessment-as-of-dec-2026" data-thoughts-post data-comments-page="https://moriartycc.github.io/thoughts-on-ai/assessment-as-of-dec-2026/" markdown="1">
+
+<h2 class="thoughts-post__title">Assessment as of Dec 2026 <time class="thoughts-post__date" datetime="2026-12-08">12-08-2026</time></h2>
+
+<div class="thoughts-post__body" id="assessment-as-of-dec-2026-body" data-thoughts-post-body markdown="1">
+
+- We can generally agree that humans are drawn to problems and driven by curiosity to make progress on them. Whatever the circumstances, that curiosity still defines the best of us, as it should.
+
+- There are two general categories of problems. Scientific problems concern the physical world and have tangible consequences and applications. Philosophical problems concern the spiritual world and inspire a more intangible kind of understanding.
+
+- Mathematics has been the natural language of almost all scientific problems, and much of it has historically developed in response to them. Think of geometry, trigonometry, calculus, linear algebra, harmonic analysis, and random matrix theory. Mathematics has also been a purely spiritual pursuit, and just as much of it has been driven by puzzles for their own sake, as in number theory and combinatorics.
+
+- There are two general types of people eager to solve problems. Some are mainly drawn to solving scientific problems with tangible consequences. Others are mainly drawn by a desire to understand mathematical concepts and their beauty.
+
+- Those driven by science, like the early physicists, engineers, and astronomers, faced difficult problems they could express in the language of mathematics but could not solve. Later generations have continued to work on these difficult problems (think of Navier–Stokes and Yang–Mills). Many have forgotten the original scientific goals altogether and have effectively become what I call “pure mathematicians of phenotype A.”
+
+- Those driven by spiritual pursuits have continued to develop abstract concepts and notions and to sharpen their own understanding. These are the “pure mathematicians of phenotype X.”
+
+- With the stage set, let us assess what AI has done for mathematical research. Solving a well-defined problem is no longer difficult. (We can argue that it still is, but that seems kind of pointless now.) What should happen? Those of phenotype A should return to their roots and happily make progress on their original scientific problems, with far fewer obstacles. Those of phenotype X should be nonchalant about it anyway, since having a solution revealed should have little bearing on the development of their spiritual world.
+
+- Yet this is bitter for many of us. Many phenotype A scientists have invested too much in the mathematics and forgotten their original goals. Many phenotype X mathematicians have grown too attached to being the ones who claim the solutions, forgetting that they love mathematics itself and the understanding it brings. Problems solved become purposes crushed. Mathematics will survive. The branch that dies is the branch of “finding solutions.” The value of understanding mathematics and inspiring others for philosophical reasons, as well as learning and using it for scientific goals, is clearer now than it was in the previous age. Indeed, we are starting to feel more like medieval polymaths instead of confining our vision to one very specific area.
+
+- A lot of things should change, including how we educate and inspire the younger generation, how we present and disseminate science, and the standards and processes of academic publishing. I think it would help each of us to look deep within ourselves and ask what we want. Do I belong to phenotype A or X? Given my answer, how should I view the work I’m doing, and what is still worth doing? The answers should reveal themselves.
+
+- Finally, stay strong and stay curious. Although I present a hopeful view of what's in the future, it has not been easy for me, and I believe as well as for many of us.
+
+</div>
+
+<div class="thoughts-post__actions"><button class="thoughts-post__toggle" type="button" aria-expanded="false" aria-controls="assessment-as-of-dec-2026-body" data-thoughts-post-toggle hidden>Show more...</button></div>
+
+<section class="thoughts-comments" data-thoughts-comments aria-label="Comments on Assessment as of Dec 2026" hidden></section>
+
+<noscript><p class="thoughts-post__noscript">Please enable JavaScript to read or leave comments.</p></noscript>
+
+</article>
 
 <article class="thoughts-post" id="future-of-math-practical-branch" data-thoughts-post data-comments-page="https://moriartycc.github.io/thoughts-on-ai/future-of-math-practical-branch/" markdown="1">
 

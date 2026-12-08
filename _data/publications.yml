@@ -2,6 +2,23 @@
 years:
   - year: 2026
     papers:
+      - title: "Population Robustness and Uncertainty Quantification under Local Tilts"
+        type: preprints
+        topics: [uncertainty]
+        authors:
+          - name: Chen Cheng
+            self: true
+          - name: D. Drusvyatskiy
+          - name: J. Duchi
+          - name: R. Kuditipudi
+        venue: Preprint
+        abstract: >-
+          We study how a small change in the population distribution affects a parameter of interest. An influence functional describes the parameter shift induced by each tilt and lets us estimate which direction has the greatest effect. We use it to construct confidence sets and hypothesis tests for population sensitivity, and illustrate the method on simulated and real data.
+        pdf_url: https://arxiv.org/pdf/2612.10912
+        links:
+          - label: arXiv
+            type: paper
+            url: https://arxiv.org/abs/2612.10912
       - title: "Dimension-free spectral laws and the risk of spectral filters"
         type: preprints
         topics: [models, generalization, procedures]

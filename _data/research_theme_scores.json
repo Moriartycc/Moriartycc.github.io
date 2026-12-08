@@ -20,7 +20,7 @@
       "headings": 0.5,
       "body": 0.75
     },
-    "concept_config_sha256": "e5a6abba8c22a3d5fe0c6c4c334971305d1e8a59780fa7eddb42d8b93b0d3abe",
+    "concept_config_sha256": "ad5bd4dbe243729f6c1f754eeaa6e52afa7a8c06c12858da5c6b6e1414fa2159",
     "paper_order": [
       "P1",
       "P2",
@@ -38,7 +38,8 @@
       "P14",
       "P15",
       "P16",
-      "P17"
+      "P17",
+      "P18"
     ],
     "families": [
       "Random matrices & spectral methods",
@@ -253,6 +254,18 @@
       "abstract_words": 273,
       "heading_count": 41,
       "body_words": 13618
+    },
+    {
+      "id": "P18",
+      "title": "Population Robustness and Uncertainty Quantification under Local Tilts",
+      "year": 2026,
+      "pdf_url": "https://arxiv.org/pdf/2612.10912",
+      "pdf_sha256": "4437e841df33c8dfd030144b54adfe01c30a61b7fee6e47e1636abf36a4fcea0",
+      "pages": 50,
+      "extracted_characters": 114169,
+      "abstract_words": 194,
+      "heading_count": 39,
+      "body_words": 13321
     }
   ],
   "concepts": [
@@ -272,7 +285,7 @@
       ],
       "paper_scores": {
         "P1": 1.0,
-        "P2": 0.5839,
+        "P2": 0.58529,
         "P3": 0.0,
         "P4": 0.0,
         "P5": 0.0,
@@ -281,15 +294,16 @@
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
-        "P11": 0.169459,
+        "P11": 0.169362,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.103139,
+      "prevalence": 0.097481,
       "alias_document_frequency": {
         "eigenvector estimation": 2,
         "eigenvalue estimation": 2,
@@ -315,27 +329,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.517237,
-        "High dimensional statistics": 0.0667,
-        "Linear regression & linear methods": 0.047528,
+        "Random matrices & spectral methods": 0.519412,
+        "High dimensional statistics": 0.067901,
+        "Linear regression & linear methods": 0.04857,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.368535,
+        "Information theory & optimality": 0.364118,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
         "Spectral inference": 1.0,
-        "Matrix perturbation": 0.972765,
-        "Random matrix theory": 0.179767,
-        "State evolution": 0.110395,
+        "Matrix perturbation": 0.942696,
+        "Random matrix theory": 0.183806,
+        "State evolution": 0.110233,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.043395,
-        "Linear and nonlinear algorithms": 0.074688,
+        "Iterative algorithms": 0.043516,
+        "Linear and nonlinear algorithms": 0.074774,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.011618,
-        "Optimality and lower bounds": 0.578715,
+        "Stochastic optimization": 0.012406,
+        "Optimality and lower bounds": 0.582291,
         "Concentration inequalities": 0.0
       }
     },
@@ -355,7 +369,7 @@
       ],
       "paper_scores": {
         "P1": 1.0,
-        "P2": 0.358843,
+        "P2": 0.401939,
         "P3": 0.0,
         "P4": 0.0,
         "P5": 0.0,
@@ -370,18 +384,20 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.300963
       },
-      "prevalence": 0.079932,
+      "prevalence": 0.094606,
       "alias_document_frequency": {
-        "perturbation analysis": 1,
+        "perturbation analysis": 2,
         "matrix perturbations": 0,
         "matrix perturbation": 2,
         "perturbed matrix": 1
       },
       "alias_papers": {
         "perturbation analysis": [
-          "P1"
+          "P1",
+          "P18"
         ],
         "matrix perturbations": [],
         "matrix perturbation": [
@@ -393,27 +409,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.583119,
+        "Random matrices & spectral methods": 0.579033,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.416881,
+        "Machine learning theory": 0.014948,
+        "Information theory & optimality": 0.406019,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.972765,
+        "Spectral inference": 0.942696,
         "Matrix perturbation": 1.0,
-        "Random matrix theory": 0.148261,
+        "Random matrix theory": 0.146571,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
-        "Model and data aggregation": 0.0,
+        "Model and data aggregation": 0.03452,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.558415,
+        "Stochastic optimization": 0.046912,
+        "Optimality and lower bounds": 0.572346,
         "Concentration inequalities": 0.0
       }
     },
@@ -435,25 +451,26 @@
         "spectral laws"
       ],
       "paper_scores": {
-        "P1": 0.15529,
-        "P2": 0.072646,
+        "P1": 0.159552,
+        "P2": 0.074746,
         "P3": 0.0,
-        "P4": 0.069228,
-        "P5": 0.384559,
+        "P4": 0.071399,
+        "P5": 0.387871,
         "P6": 0.0,
-        "P7": 0.191832,
+        "P7": 0.195091,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
-        "P11": 0.262719,
+        "P11": 0.268724,
         "P12": 0.0,
-        "P13": 0.170759,
-        "P14": 0.092595,
+        "P13": 0.174968,
+        "P14": 0.093998,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 1.0
+        "P17": 1.0,
+        "P18": 0.0
       },
-      "prevalence": 0.141155,
+      "prevalence": 0.134797,
       "alias_document_frequency": {
         "random matrix theory": 5,
         "spectral distribution": 2,
@@ -501,28 +518,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.266834,
-        "High dimensional statistics": 0.15932,
-        "Linear regression & linear methods": 0.266502,
-        "Machine learning theory": 0.169785,
-        "Information theory & optimality": 0.08944,
-        "Probability & its applications": 0.048118
+        "Random matrices & spectral methods": 0.264594,
+        "High dimensional statistics": 0.162645,
+        "Linear regression & linear methods": 0.267559,
+        "Machine learning theory": 0.171026,
+        "Information theory & optimality": 0.084864,
+        "Probability & its applications": 0.049313
       },
       "theme_similarities": {
-        "Spectral inference": 0.179767,
-        "Matrix perturbation": 0.148261,
+        "Spectral inference": 0.183806,
+        "Matrix perturbation": 0.146571,
         "Random matrix theory": 1.0,
-        "State evolution": 0.212877,
-        "High-dimensional asymptotics": 0.432463,
-        "Iterative algorithms": 0.770648,
-        "Linear and nonlinear algorithms": 0.87448,
-        "Memorization": 0.569958,
-        "Benign overfitting": 0.664098,
+        "State evolution": 0.217161,
+        "High-dimensional asymptotics": 0.438583,
+        "Iterative algorithms": 0.768408,
+        "Linear and nonlinear algorithms": 0.874391,
+        "Memorization": 0.573311,
+        "Benign overfitting": 0.664816,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.013349,
-        "Stochastic optimization": 0.069039,
-        "Optimality and lower bounds": 0.294331,
-        "Concentration inequalities": 0.144085
+        "Conformal prediction": 0.013724,
+        "Stochastic optimization": 0.074471,
+        "Optimality and lower bounds": 0.288331,
+        "Concentration inequalities": 0.146973
       }
     },
     {
@@ -542,7 +559,7 @@
         "P1": 0.0,
         "P2": 0.0,
         "P3": 0.0,
-        "P4": 0.84873,
+        "P4": 0.849387,
         "P5": 0.0,
         "P6": 0.0,
         "P7": 0.0,
@@ -555,9 +572,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.108749,
+      "prevalence": 0.102744,
       "alias_document_frequency": {
         "dynamical mean field": 2,
         "gaussian recursion": 0,
@@ -579,27 +597,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.086138,
-        "High dimensional statistics": 0.522261,
-        "Linear regression & linear methods": 0.332522,
+        "Random matrices & spectral methods": 0.086667,
+        "High dimensional statistics": 0.521388,
+        "Linear regression & linear methods": 0.333729,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.059079,
+        "Information theory & optimality": 0.058216,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.110395,
+        "Spectral inference": 0.110233,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.212877,
+        "Random matrix theory": 0.217161,
         "State evolution": 1.0,
-        "High-dimensional asymptotics": 0.552339,
-        "Iterative algorithms": 0.503596,
-        "Linear and nonlinear algorithms": 0.484914,
+        "High-dimensional asymptotics": 0.549994,
+        "Iterative algorithms": 0.505773,
+        "Linear and nonlinear algorithms": 0.486343,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.125085,
-        "Optimality and lower bounds": 0.071543,
+        "Stochastic optimization": 0.133694,
+        "Optimality and lower bounds": 0.066119,
         "Concentration inequalities": 0.0
       }
     },
@@ -623,21 +641,22 @@
         "P2": 0.0,
         "P3": 0.0,
         "P4": 1.0,
-        "P5": 0.302288,
+        "P5": 0.307468,
         "P6": 0.0,
-        "P7": 0.287196,
+        "P7": 0.292213,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
         "P13": 0.0,
-        "P14": 0.316876,
+        "P14": 0.322363,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.313422
+        "P17": 0.318799,
+        "P18": 0.0
       },
-      "prevalence": 0.130575,
+      "prevalence": 0.124491,
       "alias_document_frequency": {
         "high dimensional asymptotics": 1,
         "high dimensional limit": 1,
@@ -662,27 +681,27 @@
         "large dimensional": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.1417,
-        "High dimensional statistics": 0.351507,
-        "Linear regression & linear methods": 0.258351,
-        "Machine learning theory": 0.172189,
-        "Information theory & optimality": 0.076254,
+        "Random matrices & spectral methods": 0.141025,
+        "High dimensional statistics": 0.350795,
+        "Linear regression & linear methods": 0.258524,
+        "Machine learning theory": 0.173737,
+        "Information theory & optimality": 0.075919,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.432463,
-        "State evolution": 0.552339,
+        "Random matrix theory": 0.438583,
+        "State evolution": 0.549994,
         "High-dimensional asymptotics": 1.0,
-        "Iterative algorithms": 0.571327,
-        "Linear and nonlinear algorithms": 0.406024,
-        "Memorization": 0.456373,
-        "Benign overfitting": 0.496078,
+        "Iterative algorithms": 0.573226,
+        "Linear and nonlinear algorithms": 0.409446,
+        "Memorization": 0.462601,
+        "Benign overfitting": 0.502222,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.118911,
-        "Optimality and lower bounds": 0.12607,
+        "Stochastic optimization": 0.12703,
+        "Optimality and lower bounds": 0.122957,
         "Concentration inequalities": 0.0
       }
     },
@@ -705,23 +724,24 @@
       "paper_scores": {
         "P1": 0.0,
         "P2": 0.0,
-        "P3": 0.398136,
-        "P4": 0.545661,
+        "P3": 0.401469,
+        "P4": 0.54965,
         "P5": 0.0,
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
-        "P11": 0.384662,
+        "P11": 0.387263,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
-        "P16": 0.207684,
-        "P17": 1.0
+        "P16": 0.208362,
+        "P17": 1.0,
+        "P18": 0.0
       },
-      "prevalence": 0.149185,
+      "prevalence": 0.141486,
       "alias_document_frequency": {
         "first order method": 3,
         "optimization iteration": 0,
@@ -754,28 +774,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.206963,
-        "High dimensional statistics": 0.238303,
-        "Linear regression & linear methods": 0.340672,
-        "Machine learning theory": 0.119235,
-        "Information theory & optimality": 0.082685,
-        "Probability & its applications": 0.012142
+        "Random matrices & spectral methods": 0.204157,
+        "High dimensional statistics": 0.240244,
+        "Linear regression & linear methods": 0.342239,
+        "Machine learning theory": 0.119571,
+        "Information theory & optimality": 0.081497,
+        "Probability & its applications": 0.012292
       },
       "theme_similarities": {
-        "Spectral inference": 0.043395,
+        "Spectral inference": 0.043516,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.770648,
-        "State evolution": 0.503596,
-        "High-dimensional asymptotics": 0.571327,
+        "Random matrix theory": 0.768408,
+        "State evolution": 0.505773,
+        "High-dimensional asymptotics": 0.573226,
         "Iterative algorithms": 1.0,
-        "Linear and nonlinear algorithms": 0.780505,
-        "Memorization": 0.241215,
-        "Benign overfitting": 0.399456,
+        "Linear and nonlinear algorithms": 0.779883,
+        "Memorization": 0.24268,
+        "Benign overfitting": 0.398658,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.136211,
-        "Stochastic optimization": 0.126255,
-        "Optimality and lower bounds": 0.173179,
-        "Concentration inequalities": 0.032054
+        "Conformal prediction": 0.136162,
+        "Stochastic optimization": 0.13459,
+        "Optimality and lower bounds": 0.1656,
+        "Concentration inequalities": 0.03232
       }
     },
     {
@@ -802,22 +822,23 @@
         "P1": 0.0,
         "P2": 0.0,
         "P3": 0.0,
-        "P4": 0.195071,
-        "P5": 0.485087,
+        "P4": 0.196596,
+        "P5": 0.485095,
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
         "P9": 0.0,
-        "P10": 0.344704,
-        "P11": 0.71041,
+        "P10": 0.345195,
+        "P11": 0.712888,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 1.0
+        "P17": 1.0,
+        "P18": 0.0
       },
-      "prevalence": 0.160898,
+      "prevalence": 0.15221,
       "alias_document_frequency": {
         "general first order method": 2,
         "nonlinear algorithm": 0,
@@ -858,27 +879,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.218205,
-        "High dimensional statistics": 0.226545,
-        "Linear regression & linear methods": 0.327026,
-        "Machine learning theory": 0.129586,
-        "Information theory & optimality": 0.098638,
+        "Random matrices & spectral methods": 0.215694,
+        "High dimensional statistics": 0.228392,
+        "Linear regression & linear methods": 0.327876,
+        "Machine learning theory": 0.129974,
+        "Information theory & optimality": 0.098064,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.074688,
+        "Spectral inference": 0.074774,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.87448,
-        "State evolution": 0.484914,
-        "High-dimensional asymptotics": 0.406024,
-        "Iterative algorithms": 0.780505,
+        "Random matrix theory": 0.874391,
+        "State evolution": 0.486343,
+        "High-dimensional asymptotics": 0.409446,
+        "Iterative algorithms": 0.779883,
         "Linear and nonlinear algorithms": 1.0,
-        "Memorization": 0.450243,
-        "Benign overfitting": 0.483398,
+        "Memorization": 0.450748,
+        "Benign overfitting": 0.482938,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.245719,
-        "Optimality and lower bounds": 0.297459,
+        "Stochastic optimization": 0.26058,
+        "Optimality and lower bounds": 0.287796,
         "Concentration inequalities": 0.0
       }
     },
@@ -902,19 +923,20 @@
         "P4": 0.0,
         "P5": 1.0,
         "P6": 0.0,
-        "P7": 0.209814,
+        "P7": 0.213491,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
-        "P13": 0.185261,
-        "P14": 0.864772,
+        "P13": 0.188627,
+        "P14": 0.86575,
         "P15": 0.0,
-        "P16": 0.206948,
-        "P17": 0.397832
+        "P16": 0.210605,
+        "P17": 0.401877,
+        "P18": 0.0
       },
-      "prevalence": 0.168508,
+      "prevalence": 0.160019,
       "alias_document_frequency": {
         "interpolating estimator": 0,
         "interpolation": 6,
@@ -942,28 +964,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.174919,
-        "High dimensional statistics": 0.150254,
-        "Linear regression & linear methods": 0.183303,
-        "Machine learning theory": 0.300564,
-        "Information theory & optimality": 0.123778,
-        "Probability & its applications": 0.067181
+        "Random matrices & spectral methods": 0.17374,
+        "High dimensional statistics": 0.152941,
+        "Linear regression & linear methods": 0.183832,
+        "Machine learning theory": 0.302146,
+        "Information theory & optimality": 0.11888,
+        "Probability & its applications": 0.068461
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.569958,
+        "Random matrix theory": 0.573311,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.456373,
-        "Iterative algorithms": 0.241215,
-        "Linear and nonlinear algorithms": 0.450243,
+        "High-dimensional asymptotics": 0.462601,
+        "Iterative algorithms": 0.24268,
+        "Linear and nonlinear algorithms": 0.450748,
         "Memorization": 1.0,
-        "Benign overfitting": 0.865114,
+        "Benign overfitting": 0.866781,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.134062,
-        "Stochastic optimization": 0.148278,
-        "Optimality and lower bounds": 0.281537,
-        "Concentration inequalities": 0.1552
+        "Conformal prediction": 0.136115,
+        "Stochastic optimization": 0.158358,
+        "Optimality and lower bounds": 0.273514,
+        "Concentration inequalities": 0.157812
       }
     },
     {
@@ -984,9 +1006,9 @@
         "P2": 0.0,
         "P3": 0.0,
         "P4": 0.0,
-        "P5": 0.862793,
+        "P5": 0.863185,
         "P6": 0.0,
-        "P7": 0.974034,
+        "P7": 0.974108,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
@@ -995,10 +1017,11 @@
         "P13": 0.0,
         "P14": 1.0,
         "P15": 0.0,
-        "P16": 0.578285,
-        "P17": 0.879468
+        "P16": 0.579314,
+        "P17": 0.880095,
+        "P18": 0.0
       },
-      "prevalence": 0.252622,
+      "prevalence": 0.238706,
       "alias_document_frequency": {
         "over parametrized regression": 0,
         "overparameterized regression": 0,
@@ -1018,28 +1041,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.192769,
-        "High dimensional statistics": 0.154478,
-        "Linear regression & linear methods": 0.193923,
-        "Machine learning theory": 0.324909,
-        "Information theory & optimality": 0.109864,
-        "Probability & its applications": 0.024057
+        "Random matrices & spectral methods": 0.190689,
+        "High dimensional statistics": 0.157155,
+        "Linear regression & linear methods": 0.194141,
+        "Machine learning theory": 0.326039,
+        "Information theory & optimality": 0.107628,
+        "Probability & its applications": 0.024349
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.664098,
+        "Random matrix theory": 0.664816,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.496078,
-        "Iterative algorithms": 0.399456,
-        "Linear and nonlinear algorithms": 0.483398,
-        "Memorization": 0.865114,
+        "High-dimensional asymptotics": 0.502222,
+        "Iterative algorithms": 0.398658,
+        "Linear and nonlinear algorithms": 0.482938,
+        "Memorization": 0.866781,
         "Benign overfitting": 1.0,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.249685,
-        "Stochastic optimization": 0.169733,
-        "Optimality and lower bounds": 0.223349,
-        "Concentration inequalities": 0.058758
+        "Conformal prediction": 0.249828,
+        "Stochastic optimization": 0.180236,
+        "Optimality and lower bounds": 0.214892,
+        "Concentration inequalities": 0.0593
       }
     },
     {
@@ -1063,24 +1086,25 @@
         "P3": 0.0,
         "P4": 0.0,
         "P5": 0.0,
-        "P6": 0.395474,
+        "P6": 0.344349,
         "P7": 0.0,
-        "P8": 0.963282,
+        "P8": 1.0,
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
-        "P12": 1.0,
+        "P12": 0.960167,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.184865
       },
-      "prevalence": 0.13875,
+      "prevalence": 0.138299,
       "alias_document_frequency": {
         "collaborative learning": 1,
         "distributed learning": 1,
-        "label aggregation": 2,
+        "label aggregation": 3,
         "model aggregation": 0,
         "data aggregation": 1
       },
@@ -1093,7 +1117,8 @@
         ],
         "label aggregation": [
           "P6",
-          "P12"
+          "P12",
+          "P18"
         ],
         "model aggregation": [],
         "data aggregation": [
@@ -1101,16 +1126,16 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.0,
+        "Random matrices & spectral methods": 0.027714,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.653241,
-        "Information theory & optimality": 0.346759,
+        "Machine learning theory": 0.635765,
+        "Information theory & optimality": 0.336521,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
-        "Matrix perturbation": 0.0,
+        "Matrix perturbation": 0.03452,
         "Random matrix theory": 0.0,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
@@ -1120,8 +1145,8 @@
         "Benign overfitting": 0.0,
         "Model and data aggregation": 1.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.317325,
+        "Stochastic optimization": 0.022386,
+        "Optimality and lower bounds": 0.323974,
         "Concentration inequalities": 0.0
       }
     },
@@ -1148,17 +1173,18 @@
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
-        "P9": 0.632294,
+        "P9": 0.633917,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
-        "P13": 0.106924,
+        "P13": 0.107801,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 1.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.102307,
+      "prevalence": 0.096762,
       "alias_document_frequency": {
         "conformal prediction": 3,
         "predictive inference": 2,
@@ -1184,28 +1210,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.007468,
+        "Random matrices & spectral methods": 0.007451,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.089827,
-        "Machine learning theory": 0.350407,
-        "Information theory & optimality": 0.29708,
-        "Probability & its applications": 0.255219
+        "Linear regression & linear methods": 0.08849,
+        "Machine learning theory": 0.345633,
+        "Information theory & optimality": 0.305071,
+        "Probability & its applications": 0.253355
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.013349,
+        "Random matrix theory": 0.013724,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.136211,
+        "Iterative algorithms": 0.136162,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.134062,
-        "Benign overfitting": 0.249685,
+        "Memorization": 0.136115,
+        "Benign overfitting": 0.249828,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 1.0,
-        "Stochastic optimization": 0.313271,
-        "Optimality and lower bounds": 0.20485,
-        "Concentration inequalities": 0.32346
+        "Stochastic optimization": 0.331066,
+        "Optimality and lower bounds": 0.202952,
+        "Concentration inequalities": 0.32598
       }
     },
     {
@@ -1228,25 +1254,26 @@
         "P1": 0.0,
         "P2": 0.0,
         "P3": 0.0,
-        "P4": 0.139631,
-        "P5": 0.189584,
+        "P4": 0.164281,
+        "P5": 0.222767,
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
         "P9": 0.0,
-        "P10": 0.808349,
-        "P11": 0.113426,
+        "P10": 0.938052,
+        "P11": 0.133541,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 1.0,
-        "P16": 0.526105,
-        "P17": 0.0
+        "P16": 0.612757,
+        "P17": 0.0,
+        "P18": 0.271536
       },
-      "prevalence": 0.163359,
+      "prevalence": 0.185719,
       "alias_document_frequency": {
         "stochastic first order": 0,
-        "distributionally robust": 1,
+        "distributionally robust": 2,
         "stochastic optimization": 2,
         "optimization oracle": 0,
         "robust optimization": 1,
@@ -1255,7 +1282,8 @@
       "alias_papers": {
         "stochastic first order": [],
         "distributionally robust": [
-          "P15"
+          "P15",
+          "P18"
         ],
         "stochastic optimization": [
           "P10",
@@ -1274,28 +1302,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.035269,
-        "High dimensional statistics": 0.102702,
-        "Linear regression & linear methods": 0.211306,
-        "Machine learning theory": 0.135565,
-        "Information theory & optimality": 0.462037,
-        "Probability & its applications": 0.05312
+        "Random matrices & spectral methods": 0.055195,
+        "High dimensional statistics": 0.100412,
+        "Linear regression & linear methods": 0.204919,
+        "Machine learning theory": 0.139405,
+        "Information theory & optimality": 0.448276,
+        "Probability & its applications": 0.051793
       },
       "theme_similarities": {
-        "Spectral inference": 0.011618,
-        "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.069039,
-        "State evolution": 0.125085,
-        "High-dimensional asymptotics": 0.118911,
-        "Iterative algorithms": 0.126255,
-        "Linear and nonlinear algorithms": 0.245719,
-        "Memorization": 0.148278,
-        "Benign overfitting": 0.169733,
-        "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.313271,
+        "Spectral inference": 0.012406,
+        "Matrix perturbation": 0.046912,
+        "Random matrix theory": 0.074471,
+        "State evolution": 0.133694,
+        "High-dimensional asymptotics": 0.12703,
+        "Iterative algorithms": 0.13459,
+        "Linear and nonlinear algorithms": 0.26058,
+        "Memorization": 0.158358,
+        "Benign overfitting": 0.180236,
+        "Model and data aggregation": 0.022386,
+        "Conformal prediction": 0.331066,
         "Stochastic optimization": 1.0,
-        "Optimality and lower bounds": 0.456952,
-        "Concentration inequalities": 0.073722
+        "Optimality and lower bounds": 0.462341,
+        "Concentration inequalities": 0.078583
       }
     },
     {
@@ -1316,30 +1344,31 @@
       ],
       "paper_scores": {
         "P1": 1.0,
-        "P2": 0.624308,
-        "P3": 0.570451,
+        "P2": 0.620871,
+        "P3": 0.556747,
         "P4": 0.0,
-        "P5": 0.591448,
-        "P6": 0.473868,
-        "P7": 0.116514,
-        "P8": 0.519968,
-        "P9": 0.766106,
-        "P10": 0.765277,
-        "P11": 0.193601,
-        "P12": 0.256908,
-        "P13": 0.165241,
-        "P14": 0.136531,
-        "P15": 0.580075,
+        "P5": 0.58032,
+        "P6": 0.474663,
+        "P7": 0.10694,
+        "P8": 0.527855,
+        "P9": 0.752172,
+        "P10": 0.752215,
+        "P11": 0.177278,
+        "P12": 0.235291,
+        "P13": 0.150896,
+        "P14": 0.125206,
+        "P15": 0.558867,
         "P16": 0.0,
-        "P17": 0.157
+        "P17": 0.143403,
+        "P18": 0.196788
       },
-      "prevalence": 0.4069,
+      "prevalence": 0.38664,
       "alias_document_frequency": {
         "information theoretic limit": 0,
         "fundamental limit": 1,
         "oracle complexity": 0,
-        "lower bound": 13,
-        "optimality": 11,
+        "lower bound": 14,
+        "optimality": 12,
         "minimax": 9
       },
       "alias_papers": {
@@ -1361,7 +1390,8 @@
           "P11",
           "P12",
           "P14",
-          "P15"
+          "P15",
+          "P18"
         ],
         "optimality": [
           "P2",
@@ -1374,7 +1404,8 @@
           "P12",
           "P13",
           "P15",
-          "P17"
+          "P17",
+          "P18"
         ],
         "minimax": [
           "P1",
@@ -1389,28 +1420,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.216135,
-        "High dimensional statistics": 0.06095,
-        "Linear regression & linear methods": 0.131557,
-        "Machine learning theory": 0.170815,
-        "Information theory & optimality": 0.371518,
-        "Probability & its applications": 0.049025
+        "Random matrices & spectral methods": 0.220873,
+        "High dimensional statistics": 0.058986,
+        "Linear regression & linear methods": 0.129433,
+        "Machine learning theory": 0.171465,
+        "Information theory & optimality": 0.372003,
+        "Probability & its applications": 0.047239
       },
       "theme_similarities": {
-        "Spectral inference": 0.578715,
-        "Matrix perturbation": 0.558415,
-        "Random matrix theory": 0.294331,
-        "State evolution": 0.071543,
-        "High-dimensional asymptotics": 0.12607,
-        "Iterative algorithms": 0.173179,
-        "Linear and nonlinear algorithms": 0.297459,
-        "Memorization": 0.281537,
-        "Benign overfitting": 0.223349,
-        "Model and data aggregation": 0.317325,
-        "Conformal prediction": 0.20485,
-        "Stochastic optimization": 0.456952,
+        "Spectral inference": 0.582291,
+        "Matrix perturbation": 0.572346,
+        "Random matrix theory": 0.288331,
+        "State evolution": 0.066119,
+        "High-dimensional asymptotics": 0.122957,
+        "Iterative algorithms": 0.1656,
+        "Linear and nonlinear algorithms": 0.287796,
+        "Memorization": 0.273514,
+        "Benign overfitting": 0.214892,
+        "Model and data aggregation": 0.323974,
+        "Conformal prediction": 0.202952,
+        "Stochastic optimization": 0.462341,
         "Optimality and lower bounds": 1.0,
-        "Concentration inequalities": 0.12613
+        "Concentration inequalities": 0.120026
       }
     },
     {
@@ -1437,17 +1468,18 @@
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
-        "P9": 0.133946,
+        "P9": 0.135208,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
         "P13": 1.0,
         "P14": 0.0,
         "P15": 0.0,
-        "P16": 0.203907,
-        "P17": 0.0
+        "P16": 0.205606,
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.078697,
+      "prevalence": 0.07449,
       "alias_document_frequency": {
         "concentration inequality": 1,
         "bounded differences": 0,
@@ -1473,27 +1505,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.070038,
+        "Random matrices & spectral methods": 0.070414,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.018368,
-        "Machine learning theory": 0.117295,
-        "Information theory & optimality": 0.108697,
-        "Probability & its applications": 0.685602
+        "Linear regression & linear methods": 0.018535,
+        "Machine learning theory": 0.118824,
+        "Information theory & optimality": 0.106396,
+        "Probability & its applications": 0.685831
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.144085,
+        "Random matrix theory": 0.146973,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.032054,
+        "Iterative algorithms": 0.03232,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.1552,
-        "Benign overfitting": 0.058758,
+        "Memorization": 0.157812,
+        "Benign overfitting": 0.0593,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.32346,
-        "Stochastic optimization": 0.073722,
-        "Optimality and lower bounds": 0.12613,
+        "Conformal prediction": 0.32598,
+        "Stochastic optimization": 0.078583,
+        "Optimality and lower bounds": 0.120026,
         "Concentration inequalities": 1.0
       }
     },
@@ -1511,8 +1543,8 @@
         "spiked matrix"
       ],
       "paper_scores": {
-        "P1": 0.768766,
-        "P2": 0.803275,
+        "P1": 0.773244,
+        "P2": 0.807673,
         "P3": 0.0,
         "P4": 0.0,
         "P5": 0.0,
@@ -1527,9 +1559,10 @@
         "P14": 1.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.151297,
+      "prevalence": 0.143384,
       "alias_document_frequency": {
         "low rank structure": 1,
         "low rank matrix": 2,
@@ -1550,27 +1583,27 @@
         "spiked matrix": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.40787,
-        "High dimensional statistics": 0.102423,
+        "Random matrices & spectral methods": 0.408756,
+        "High dimensional statistics": 0.10536,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.185022,
-        "Information theory & optimality": 0.304685,
+        "Machine learning theory": 0.187665,
+        "Information theory & optimality": 0.298218,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.707268,
-        "Matrix perturbation": 0.665302,
-        "Random matrix theory": 0.15701,
+        "Spectral inference": 0.709306,
+        "Matrix perturbation": 0.654056,
+        "Random matrix theory": 0.160166,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.180872,
+        "High-dimensional asymptotics": 0.182571,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.406149,
-        "Benign overfitting": 0.342996,
+        "Memorization": 0.404419,
+        "Benign overfitting": 0.341788,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.45597,
+        "Optimality and lower bounds": 0.456671,
         "Concentration inequalities": 0.0
       }
     },
@@ -1603,9 +1636,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "small eigen gap": 1,
         "small eigengap": 0,
@@ -1623,17 +1657,17 @@
         "eigengap": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.569692,
+        "Random matrices & spectral methods": 0.574453,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.430308,
+        "Information theory & optimality": 0.425547,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.498922,
-        "Matrix perturbation": 0.337755,
-        "Random matrix theory": 0.063096,
+        "Spectral inference": 0.499819,
+        "Matrix perturbation": 0.359199,
+        "Random matrix theory": 0.064659,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
@@ -1643,7 +1677,7 @@
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.302599,
+        "Optimality and lower bounds": 0.303822,
         "Concentration inequalities": 0.0
       }
     },
@@ -1676,9 +1710,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "non symmetric perturbation": 0,
         "asymmetrically perturbed": 1,
@@ -1692,17 +1727,17 @@
         "asymmetric perturbation": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.586013,
+        "Random matrices & spectral methods": 0.588812,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.413987,
+        "Information theory & optimality": 0.411188,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.854465,
-        "Matrix perturbation": 0.941234,
-        "Random matrix theory": 0.134876,
+        "Spectral inference": 0.853969,
+        "Matrix perturbation": 0.893665,
+        "Random matrix theory": 0.138022,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
@@ -1712,7 +1747,7 @@
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.484695,
+        "Optimality and lower bounds": 0.489348,
         "Concentration inequalities": 0.0
       }
     },
@@ -1730,7 +1765,7 @@
         "variance profile"
       ],
       "paper_scores": {
-        "P1": 0.555014,
+        "P1": 0.556325,
         "P2": 1.0,
         "P3": 0.0,
         "P4": 0.0,
@@ -1746,9 +1781,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.091471,
+      "prevalence": 0.086462,
       "alias_document_frequency": {
         "heteroscedastic noise": 2,
         "heteroskedastic noise": 0,
@@ -1765,17 +1801,17 @@
         "variance profile": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.57753,
+        "Random matrices & spectral methods": 0.581362,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.42247,
+        "Information theory & optimality": 0.418638,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.850893,
-        "Matrix perturbation": 0.752082,
-        "Random matrix theory": 0.120621,
+        "Spectral inference": 0.85194,
+        "Matrix perturbation": 0.748355,
+        "Random matrix theory": 0.123604,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
@@ -1785,7 +1821,7 @@
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.499793,
+        "Optimality and lower bounds": 0.503401,
         "Concentration inequalities": 0.0
       }
     },
@@ -1802,13 +1838,13 @@
         "random design"
       ],
       "paper_scores": {
-        "P1": 0.896758,
+        "P1": 0.888811,
         "P2": 0.0,
         "P3": 0.0,
-        "P4": 0.863755,
+        "P4": 0.863768,
         "P5": 1.0,
         "P6": 0.0,
-        "P7": 0.52962,
+        "P7": 0.530933,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
@@ -1818,9 +1854,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.193537,
+      "prevalence": 0.182417,
       "alias_document_frequency": {
         "random data matrix": 1,
         "random covariates": 0,
@@ -1840,27 +1877,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.24293,
-        "High dimensional statistics": 0.234008,
-        "Linear regression & linear methods": 0.170303,
-        "Machine learning theory": 0.154043,
-        "Information theory & optimality": 0.198716,
+        "Random matrices & spectral methods": 0.240603,
+        "High dimensional statistics": 0.237129,
+        "Linear regression & linear methods": 0.172185,
+        "Machine learning theory": 0.155742,
+        "Information theory & optimality": 0.194341,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.455427,
-        "Matrix perturbation": 0.501675,
-        "Random matrix theory": 0.353723,
-        "State evolution": 0.332202,
-        "High-dimensional asymptotics": 0.66874,
-        "Iterative algorithms": 0.218258,
-        "Linear and nonlinear algorithms": 0.282053,
-        "Memorization": 0.463826,
-        "Benign overfitting": 0.420297,
+        "Spectral inference": 0.452151,
+        "Matrix perturbation": 0.473169,
+        "Random matrix theory": 0.358115,
+        "State evolution": 0.333109,
+        "High-dimensional asymptotics": 0.671276,
+        "Iterative algorithms": 0.219733,
+        "Linear and nonlinear algorithms": 0.282933,
+        "Memorization": 0.464747,
+        "Benign overfitting": 0.421599,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.130414,
-        "Optimality and lower bounds": 0.446504,
+        "Stochastic optimization": 0.13954,
+        "Optimality and lower bounds": 0.444814,
         "Concentration inequalities": 0.0
       }
     },
@@ -1895,9 +1932,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "partially observed data": 0,
         "structured missing data": 1,
@@ -1920,8 +1958,8 @@
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.612797,
-        "Information theory & optimality": 0.387203,
+        "Machine learning theory": 0.625316,
+        "Information theory & optimality": 0.374684,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
@@ -1934,10 +1972,10 @@
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
-        "Model and data aggregation": 0.667225,
+        "Model and data aggregation": 0.694265,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.252026,
+        "Optimality and lower bounds": 0.258305,
         "Concentration inequalities": 0.0
       }
     },
@@ -1972,13 +2010,14 @@
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
-        "P13": 0.158938,
+        "P13": 0.159865,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.068173,
+      "prevalence": 0.064437,
       "alias_document_frequency": {
         "multiple data sources": 0,
         "data across agents": 0,
@@ -2009,28 +2048,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.02149,
+        "Random matrices & spectral methods": 0.021449,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.4744,
-        "Information theory & optimality": 0.305556,
-        "Probability & its applications": 0.198553
+        "Machine learning theory": 0.485977,
+        "Information theory & optimality": 0.295587,
+        "Probability & its applications": 0.196986
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.02328,
+        "Random matrix theory": 0.023893,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.020424,
+        "Memorization": 0.020866,
         "Benign overfitting": 0.0,
-        "Model and data aggregation": 0.658954,
-        "Conformal prediction": 0.014128,
+        "Model and data aggregation": 0.68556,
+        "Conformal prediction": 0.014314,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.261473,
-        "Concentration inequalities": 0.152495
+        "Optimality and lower bounds": 0.266723,
+        "Concentration inequalities": 0.153287
       }
     },
     {
@@ -2055,17 +2094,18 @@
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
-        "P9": 0.181963,
+        "P9": 0.183284,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
         "P13": 1.0,
         "P14": 0.0,
         "P15": 0.0,
-        "P16": 0.613659,
-        "P17": 0.0
+        "P16": 0.615536,
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.105625,
+      "prevalence": 0.099934,
       "alias_document_frequency": {
         "exchangeable observations": 0,
         "exchangeable sequence": 1,
@@ -2090,28 +2130,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.054837,
+        "Random matrices & spectral methods": 0.054778,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.043281,
-        "Machine learning theory": 0.177135,
-        "Information theory & optimality": 0.142357,
-        "Probability & its applications": 0.58239
+        "Linear regression & linear methods": 0.043167,
+        "Machine learning theory": 0.17726,
+        "Information theory & optimality": 0.145592,
+        "Probability & its applications": 0.579204
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.124914,
+        "Random matrix theory": 0.127355,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.083633,
+        "Iterative algorithms": 0.083842,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.184712,
-        "Benign overfitting": 0.153305,
+        "Memorization": 0.187649,
+        "Benign overfitting": 0.153832,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.592458,
-        "Stochastic optimization": 0.192346,
-        "Optimality and lower bounds": 0.124365,
-        "Concentration inequalities": 0.940576
+        "Conformal prediction": 0.594154,
+        "Stochastic optimization": 0.203855,
+        "Optimality and lower bounds": 0.118894,
+        "Concentration inequalities": 0.940689
       }
     },
     {
@@ -2149,9 +2189,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "cartesian product sub sampling": 1,
         "multi factor response": 1,
@@ -2183,28 +2224,28 @@
         "nested sampling": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.086374,
+        "Random matrices & spectral methods": 0.087342,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.056554,
-        "Information theory & optimality": 0.059047,
-        "Probability & its applications": 0.798024
+        "Machine learning theory": 0.057927,
+        "Information theory & optimality": 0.052602,
+        "Probability & its applications": 0.80213
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.148311,
+        "Random matrix theory": 0.151358,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.130115,
+        "Memorization": 0.132177,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.090007,
+        "Conformal prediction": 0.090674,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.080092,
-        "Concentration inequalities": 0.971506
+        "Optimality and lower bounds": 0.073841,
+        "Concentration inequalities": 0.971032
       }
     },
     {
@@ -2238,9 +2279,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "tensor valued data": 1,
         "exchangeable tensor": 1,
@@ -2264,28 +2306,28 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.086374,
+        "Random matrices & spectral methods": 0.087342,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.056554,
-        "Information theory & optimality": 0.059047,
-        "Probability & its applications": 0.798024
+        "Machine learning theory": 0.057927,
+        "Information theory & optimality": 0.052602,
+        "Probability & its applications": 0.80213
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.148311,
+        "Random matrix theory": 0.151358,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.130115,
+        "Memorization": 0.132177,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.090007,
+        "Conformal prediction": 0.090674,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.080092,
-        "Concentration inequalities": 0.971506
+        "Optimality and lower bounds": 0.073841,
+        "Concentration inequalities": 0.971032
       }
     },
     {
@@ -2306,21 +2348,22 @@
         "P2": 0.0,
         "P3": 0.0,
         "P4": 0.0,
-        "P5": 0.648833,
+        "P5": 0.648577,
         "P6": 0.0,
         "P7": 1.0,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
-        "P11": 0.1666,
+        "P11": 0.166653,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.783286
+        "P17": 0.784074,
+        "P18": 0.0
       },
-      "prevalence": 0.152866,
+      "prevalence": 0.144406,
       "alias_document_frequency": {
         "tikhonov regularization": 2,
         "ridge regularization": 2,
@@ -2347,27 +2390,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.236775,
-        "High dimensional statistics": 0.176229,
-        "Linear regression & linear methods": 0.240119,
-        "Machine learning theory": 0.260435,
-        "Information theory & optimality": 0.086443,
+        "Random matrices & spectral methods": 0.235466,
+        "High dimensional statistics": 0.179642,
+        "Linear regression & linear methods": 0.241626,
+        "Machine learning theory": 0.262654,
+        "Information theory & optimality": 0.080612,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.016798,
+        "Spectral inference": 0.01678,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.767137,
-        "State evolution": 0.088449,
-        "High-dimensional asymptotics": 0.433208,
-        "Iterative algorithms": 0.459733,
-        "Linear and nonlinear algorithms": 0.615004,
-        "Memorization": 0.57234,
-        "Benign overfitting": 0.79389,
+        "Random matrix theory": 0.768177,
+        "State evolution": 0.088429,
+        "High-dimensional asymptotics": 0.438627,
+        "Iterative algorithms": 0.459008,
+        "Linear and nonlinear algorithms": 0.614709,
+        "Memorization": 0.574278,
+        "Benign overfitting": 0.793849,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.069899,
-        "Optimality and lower bounds": 0.22124,
+        "Stochastic optimization": 0.074564,
+        "Optimality and lower bounds": 0.213029,
         "Concentration inequalities": 0.0
       }
     },
@@ -2389,7 +2432,7 @@
         "P2": 0.0,
         "P3": 0.0,
         "P4": 0.0,
-        "P5": 0.881997,
+        "P5": 0.88201,
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
@@ -2398,12 +2441,13 @@
         "P11": 0.0,
         "P12": 0.0,
         "P13": 0.0,
-        "P14": 0.897671,
+        "P14": 0.897606,
         "P15": 0.0,
         "P16": 1.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.16351,
+      "prevalence": 0.154423,
       "alias_document_frequency": {
         "interpolation transition": 0,
         "interpolation threshold": 3,
@@ -2421,28 +2465,28 @@
         "interpolation regime": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.093816,
-        "High dimensional statistics": 0.12907,
-        "Linear regression & linear methods": 0.149303,
-        "Machine learning theory": 0.372674,
-        "Information theory & optimality": 0.183671,
-        "Probability & its applications": 0.071467
+        "Random matrices & spectral methods": 0.092406,
+        "High dimensional statistics": 0.13013,
+        "Linear regression & linear methods": 0.148198,
+        "Machine learning theory": 0.370512,
+        "Information theory & optimality": 0.187169,
+        "Probability & its applications": 0.071585
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.228185,
+        "Random matrix theory": 0.229524,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.292633,
-        "Iterative algorithms": 0.100667,
-        "Linear and nonlinear algorithms": 0.193261,
-        "Memorization": 0.814989,
-        "Benign overfitting": 0.713804,
+        "High-dimensional asymptotics": 0.296275,
+        "Iterative algorithms": 0.100713,
+        "Linear and nonlinear algorithms": 0.193043,
+        "Memorization": 0.815105,
+        "Benign overfitting": 0.713946,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.523694,
-        "Stochastic optimization": 0.305109,
-        "Optimality and lower bounds": 0.194257,
-        "Concentration inequalities": 0.123241
+        "Conformal prediction": 0.523288,
+        "Stochastic optimization": 0.323394,
+        "Optimality and lower bounds": 0.190042,
+        "Concentration inequalities": 0.124209
       }
     },
     {
@@ -2458,8 +2502,8 @@
         "side information"
       ],
       "paper_scores": {
-        "P1": 0.85755,
-        "P2": 0.884572,
+        "P1": 0.86314,
+        "P2": 0.890364,
         "P3": 0.0,
         "P4": 0.0,
         "P5": 0.0,
@@ -2474,9 +2518,10 @@
         "P14": 1.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.161301,
+      "prevalence": 0.152972,
       "alias_document_frequency": {
         "informative prior": 0,
         "prior information": 1,
@@ -2495,27 +2540,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.419445,
-        "High dimensional statistics": 0.095544,
+        "Random matrices & spectral methods": 0.420548,
+        "High dimensional statistics": 0.098259,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.172596,
-        "Information theory & optimality": 0.312414,
+        "Machine learning theory": 0.175016,
+        "Information theory & optimality": 0.306177,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.739915,
-        "Matrix perturbation": 0.696963,
-        "Random matrix theory": 0.158748,
+        "Spectral inference": 0.742053,
+        "Matrix perturbation": 0.684967,
+        "Random matrix theory": 0.161965,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.170458,
+        "High-dimensional asymptotics": 0.171918,
         "Iterative algorithms": 0.0,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.382763,
-        "Benign overfitting": 0.323246,
+        "Memorization": 0.380821,
+        "Benign overfitting": 0.321845,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.472339,
+        "Optimality and lower bounds": 0.473409,
         "Concentration inequalities": 0.0
       }
     },
@@ -2545,14 +2590,15 @@
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
-        "P12": 0.510314,
+        "P12": 0.511958,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.088842,
+      "prevalence": 0.083998,
       "alias_document_frequency": {
         "gold standard labels": 2,
         "gold standard label": 0,
@@ -2574,8 +2620,8 @@
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.561224,
-        "Information theory & optimality": 0.438776,
+        "Machine learning theory": 0.55305,
+        "Information theory & optimality": 0.44695,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
@@ -2588,10 +2634,10 @@
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
-        "Model and data aggregation": 0.55884,
+        "Model and data aggregation": 0.516583,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.261183,
+        "Optimality and lower bounds": 0.259225,
         "Concentration inequalities": 0.0
       }
     },
@@ -2619,14 +2665,15 @@
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
-        "P12": 0.719238,
+        "P12": 0.720336,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.101132,
+      "prevalence": 0.095574,
       "alias_document_frequency": {
         "label correction": 0,
         "cleaning labels": 0,
@@ -2648,8 +2695,8 @@
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
         "Linear regression & linear methods": 0.0,
-        "Machine learning theory": 0.591138,
-        "Information theory & optimality": 0.408862,
+        "Machine learning theory": 0.586235,
+        "Information theory & optimality": 0.413765,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
@@ -2662,10 +2709,10 @@
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
-        "Model and data aggregation": 0.626823,
+        "Model and data aggregation": 0.583606,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.259169,
+        "Optimality and lower bounds": 0.255766,
         "Concentration inequalities": 0.0
       }
     },
@@ -2698,9 +2745,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "entropic regularization": 0,
         "entropy regularization": 1,
@@ -2718,9 +2766,9 @@
       "family_weights": {
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.510942,
+        "Linear regression & linear methods": 0.526088,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.489058,
+        "Information theory & optimality": 0.473912,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
@@ -2729,14 +2777,14 @@
         "Random matrix theory": 0.0,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.310197,
+        "Iterative algorithms": 0.311912,
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.276494,
+        "Optimality and lower bounds": 0.272443,
         "Concentration inequalities": 0.0
       }
     },
@@ -2770,9 +2818,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.058824,
+      "prevalence": 0.055556,
       "alias_document_frequency": {
         "natural gradient policy": 0,
         "natural policy gradient": 1,
@@ -2792,9 +2841,9 @@
       "family_weights": {
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.510942,
+        "Linear regression & linear methods": 0.526088,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.489058,
+        "Information theory & optimality": 0.473912,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
@@ -2803,14 +2852,14 @@
         "Random matrix theory": 0.0,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.310197,
+        "Iterative algorithms": 0.311912,
         "Linear and nonlinear algorithms": 0.0,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
         "Stochastic optimization": 0.0,
-        "Optimality and lower bounds": 0.276494,
+        "Optimality and lower bounds": 0.272443,
         "Concentration inequalities": 0.0
       }
     },
@@ -2830,23 +2879,24 @@
       "paper_scores": {
         "P1": 0.0,
         "P2": 0.0,
-        "P3": 0.361826,
+        "P3": 0.361604,
         "P4": 0.0,
         "P5": 0.0,
         "P6": 0.0,
         "P7": 1.0,
         "P8": 0.0,
         "P9": 0.0,
-        "P10": 0.49835,
+        "P10": 0.500263,
         "P11": 0.0,
         "P12": 0.0,
         "P13": 0.0,
-        "P14": 0.557943,
+        "P14": 0.55974,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.976315
+        "P17": 0.97585,
+        "P18": 0.0
       },
-      "prevalence": 0.199673,
+      "prevalence": 0.188748,
       "alias_document_frequency": {
         "dimension independent": 0,
         "effective dimension": 4,
@@ -2869,27 +2919,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.221155,
-        "High dimensional statistics": 0.147183,
-        "Linear regression & linear methods": 0.247741,
-        "Machine learning theory": 0.261575,
-        "Information theory & optimality": 0.122345,
+        "Random matrices & spectral methods": 0.217881,
+        "High dimensional statistics": 0.149532,
+        "Linear regression & linear methods": 0.247664,
+        "Machine learning theory": 0.262116,
+        "Information theory & optimality": 0.122806,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.651584,
+        "Random matrix theory": 0.650617,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.404221,
-        "Iterative algorithms": 0.536855,
-        "Linear and nonlinear algorithms": 0.512684,
-        "Memorization": 0.466815,
-        "Benign overfitting": 0.754133,
+        "High-dimensional asymptotics": 0.409293,
+        "Iterative algorithms": 0.535365,
+        "Linear and nonlinear algorithms": 0.512001,
+        "Memorization": 0.46961,
+        "Benign overfitting": 0.754071,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.175254,
-        "Optimality and lower bounds": 0.278348,
+        "Stochastic optimization": 0.185289,
+        "Optimality and lower bounds": 0.269089,
         "Concentration inequalities": 0.0
       }
     },
@@ -2913,7 +2963,7 @@
         "nonasymptotic guarantees"
       ],
       "paper_scores": {
-        "P1": 0.270462,
+        "P1": 0.272319,
         "P2": 0.0,
         "P3": 0.0,
         "P4": 0.0,
@@ -2928,10 +2978,11 @@
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
-        "P16": 0.277422,
-        "P17": 0.0
+        "P16": 0.279298,
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.091052,
+      "prevalence": 0.086201,
       "alias_document_frequency": {
         "high probability guarantees": 0,
         "high probability guarantee": 2,
@@ -2964,28 +3015,28 @@
         "nonasymptotic guarantee": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.172702,
-        "High dimensional statistics": 0.341499,
-        "Linear regression & linear methods": 0.263074,
-        "Machine learning theory": 0.054231,
-        "Information theory & optimality": 0.139587,
-        "Probability & its applications": 0.028908
+        "Random matrices & spectral methods": 0.172361,
+        "High dimensional statistics": 0.341326,
+        "Linear regression & linear methods": 0.264082,
+        "Machine learning theory": 0.054738,
+        "Information theory & optimality": 0.138096,
+        "Probability & its applications": 0.029396
       },
       "theme_similarities": {
-        "Spectral inference": 0.350508,
-        "Matrix perturbation": 0.237374,
-        "Random matrix theory": 0.246785,
-        "State evolution": 0.710923,
+        "Spectral inference": 0.351394,
+        "Matrix perturbation": 0.226723,
+        "Random matrix theory": 0.251585,
+        "State evolution": 0.710059,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.321316,
-        "Linear and nonlinear algorithms": 0.480973,
-        "Memorization": 0.037599,
-        "Benign overfitting": 0.076729,
+        "Iterative algorithms": 0.322426,
+        "Linear and nonlinear algorithms": 0.481653,
+        "Memorization": 0.0384,
+        "Benign overfitting": 0.077285,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.217757,
-        "Stochastic optimization": 0.171085,
-        "Optimality and lower bounds": 0.209737,
-        "Concentration inequalities": 0.051245
+        "Conformal prediction": 0.218861,
+        "Stochastic optimization": 0.182331,
+        "Optimality and lower bounds": 0.204967,
+        "Concentration inequalities": 0.051949
       }
     },
     {
@@ -3010,7 +3061,7 @@
         "P6": 0.0,
         "P7": 0.0,
         "P8": 0.0,
-        "P9": 0.571146,
+        "P9": 0.572059,
         "P10": 0.0,
         "P11": 0.0,
         "P12": 0.0,
@@ -3018,9 +3069,10 @@
         "P14": 0.0,
         "P15": 0.0,
         "P16": 1.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.09242,
+      "prevalence": 0.087337,
       "alias_document_frequency": {
         "conditional coverage": 2,
         "coverage probability": 0,
@@ -3046,10 +3098,10 @@
       "family_weights": {
         "Random matrices & spectral methods": 0.0,
         "High dimensional statistics": 0.0,
-        "Linear regression & linear methods": 0.101479,
-        "Machine learning theory": 0.379555,
-        "Information theory & optimality": 0.314557,
-        "Probability & its applications": 0.20441
+        "Linear regression & linear methods": 0.099762,
+        "Machine learning theory": 0.373344,
+        "Information theory & optimality": 0.3244,
+        "Probability & its applications": 0.202494
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
@@ -3057,15 +3109,15 @@
         "Random matrix theory": 0.0,
         "State evolution": 0.0,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.140509,
+        "Iterative algorithms": 0.140515,
         "Linear and nonlinear algorithms": 0.0,
-        "Memorization": 0.126212,
-        "Benign overfitting": 0.257564,
+        "Memorization": 0.128099,
+        "Benign overfitting": 0.257815,
         "Model and data aggregation": 0.0,
-        "Conformal prediction": 0.994938,
-        "Stochastic optimization": 0.323156,
-        "Optimality and lower bounds": 0.184161,
-        "Concentration inequalities": 0.236556
+        "Conformal prediction": 0.994856,
+        "Stochastic optimization": 0.34165,
+        "Optimality and lower bounds": 0.182767,
+        "Concentration inequalities": 0.238491
       }
     },
     {
@@ -3087,21 +3139,22 @@
         "P2": 0.0,
         "P3": 0.0,
         "P4": 0.0,
-        "P5": 0.859041,
+        "P5": 0.857348,
         "P6": 1.0,
         "P7": 0.0,
         "P8": 0.0,
         "P9": 0.0,
         "P10": 0.0,
         "P11": 0.0,
-        "P12": 0.546158,
+        "P12": 0.546115,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.141482,
+      "prevalence": 0.133526,
       "alias_document_frequency": {
         "robust to label": 0,
         "corrupted labels": 0,
@@ -3123,27 +3176,27 @@
         ]
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.112967,
-        "High dimensional statistics": 0.093621,
-        "Linear regression & linear methods": 0.15069,
-        "Machine learning theory": 0.371611,
-        "Information theory & optimality": 0.27111,
+        "Random matrices & spectral methods": 0.114962,
+        "High dimensional statistics": 0.097641,
+        "Linear regression & linear methods": 0.15457,
+        "Machine learning theory": 0.367096,
+        "Information theory & optimality": 0.26573,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
         "Spectral inference": 0.0,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.201072,
+        "Random matrix theory": 0.20174,
         "State evolution": 0.0,
-        "High-dimensional asymptotics": 0.155333,
+        "High-dimensional asymptotics": 0.157058,
         "Iterative algorithms": 0.0,
-        "Linear and nonlinear algorithms": 0.212032,
-        "Memorization": 0.422808,
-        "Benign overfitting": 0.266413,
-        "Model and data aggregation": 0.457073,
+        "Linear and nonlinear algorithms": 0.211522,
+        "Memorization": 0.421319,
+        "Benign overfitting": 0.266093,
+        "Model and data aggregation": 0.422962,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.080732,
-        "Optimality and lower bounds": 0.381194,
+        "Stochastic optimization": 0.086036,
+        "Optimality and lower bounds": 0.377733,
         "Concentration inequalities": 0.0
       }
     },
@@ -3171,16 +3224,17 @@
         "P7": 0.0,
         "P8": 0.0,
         "P9": 0.0,
-        "P10": 0.59681,
-        "P11": 0.299628,
+        "P10": 0.600802,
+        "P11": 0.302237,
         "P12": 0.0,
         "P13": 0.0,
         "P14": 0.0,
         "P15": 0.0,
         "P16": 0.0,
-        "P17": 0.0
+        "P17": 0.0,
+        "P18": 0.0
       },
-      "prevalence": 0.111555,
+      "prevalence": 0.105724,
       "alias_document_frequency": {
         "computational lower bound": 0,
         "computational complexity": 2,
@@ -3201,27 +3255,27 @@
         "query complexity": []
       },
       "family_weights": {
-        "Random matrices & spectral methods": 0.038529,
-        "High dimensional statistics": 0.154619,
-        "Linear regression & linear methods": 0.422732,
+        "Random matrices & spectral methods": 0.038474,
+        "High dimensional statistics": 0.153397,
+        "Linear regression & linear methods": 0.419794,
         "Machine learning theory": 0.0,
-        "Information theory & optimality": 0.384119,
+        "Information theory & optimality": 0.388335,
         "Probability & its applications": 0.0
       },
       "theme_similarities": {
-        "Spectral inference": 0.03608,
+        "Spectral inference": 0.036272,
         "Matrix perturbation": 0.0,
-        "Random matrix theory": 0.056857,
-        "State evolution": 0.189975,
+        "Random matrix theory": 0.0583,
+        "State evolution": 0.191148,
         "High-dimensional asymptotics": 0.0,
-        "Iterative algorithms": 0.332642,
-        "Linear and nonlinear algorithms": 0.252746,
+        "Iterative algorithms": 0.334281,
+        "Linear and nonlinear algorithms": 0.254468,
         "Memorization": 0.0,
         "Benign overfitting": 0.0,
         "Model and data aggregation": 0.0,
         "Conformal prediction": 0.0,
-        "Stochastic optimization": 0.303786,
-        "Optimality and lower bounds": 0.437415,
+        "Stochastic optimization": 0.321912,
+        "Optimality and lower bounds": 0.431339,
         "Concentration inequalities": 0.0
       }
     }
