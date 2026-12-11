@@ -23,19 +23,13 @@ My research studies foundational problems in modern machine learning and statist
 - How do iterative and dynamic procedures shape learning?
 - How to calibrate predictions and quantify uncertainty under above considerations?
 
+In a nutshell: **why large models work? what understanding we can have? how we can deploy them with statistical guarantees?**
+
 {% include research-program-diamond.html %}
 
 To address these questions, I develop and use tools from high-dimensional probability and statistics, random matrix theory, information theory, optimization, and the analysis of iterative algorithms.
 
 {% include research-theme-map.html %}
-
-In a nutshell, it is always about:
-
-$$
-y = f_\theta(X; \epsilon) \in \mathbb{R}^n, \qquad X \in \mathbb{R}^{n \times d}, \qquad \theta \in \Theta. 
-$$
-
-But at least one of the above is unusual --- Explore my research themes above!
 
 ## Contact
 chcheng (at) illinois (dot) edu
