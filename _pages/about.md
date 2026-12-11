@@ -23,7 +23,7 @@ My research studies foundational problems in modern machine learning and statist
 - How do iterative and dynamic procedures shape learning?
 - How to calibrate predictions and quantify uncertainty under above considerations?
 
-In a nutshell: **why large models work? what understanding we can have? how we can deploy them with statistical guarantees?**
+In a nutshell: **Why do large models work? What can we understand about them? How can we deploy them with statistical guarantees?**
 
 {% include research-program-diamond.html %}
 
