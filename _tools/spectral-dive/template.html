@@ -1,0 +1,154 @@
+<link rel="stylesheet" href="{{ '/assets/css/spectral-dive.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
+<script defer src="{{ '/assets/js/spectral-dive.js' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}"></script>
+
+<dialog id="paper-dive" class="tex2jax_ignore" aria-labelledby="dive-title">
+  <aside class="dv-paper">
+    <div class="dv-bar">
+      <button type="button" class="dv-back" autofocus><i class="fas fa-arrow-left" aria-hidden="true"></i> Publications</button>
+      <a class="dv-pdf" target="_blank" rel="noopener">Paper PDF <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+    </div>
+    <h1 id="dive-title"></h1>
+    <div class="dv-author"></div>
+    <details class="dv-abstract" open>
+      <summary>Abstract</summary>
+      <p></p>
+    </details>
+    <nav class="dv-contents" aria-label="Walkthrough contents">
+      <div class="dv-label">Contents</div>
+    </nav>
+  </aside>
+  <div class="dv-map">
+    <div class="dv-bar">
+      <span class="dv-map-name"><i class="fas fa-project-diagram" aria-hidden="true"></i> Paper roadmap</span>
+      <button class="dv-menu" type="button" aria-expanded="false"><i class="fas fa-list-ul" aria-hidden="true"></i> Contents</button>
+      <span class="dv-position"></span>
+      <button class="dv-prev" type="button" aria-label="Previous node"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+      <button class="dv-next" type="button" aria-label="Next node"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+      <button class="dv-theme" type="button">
+        <span class="dv-night" title="Switch to dark mode"><i class="fas fa-moon" aria-hidden="true"></i><span class="screen-reader-text">Switch to dark mode</span></span>
+        <span class="dv-day" title="Switch to light mode"><i class="fas fa-sun" aria-hidden="true"></i><span class="screen-reader-text">Switch to light mode</span></span>
+      </button>
+    </div>
+    <div class="dv-scroll" tabindex="0" role="region" aria-label="Paper roadmap">
+      <div class="dv-tree">
+        <svg class="dv-links" aria-hidden="true"></svg>
+        <section data-title="Motivation" data-kind="Overview" data-group="Main ideas" class="dv-wide" data-page="1">
+          <div class="dv-reveal"><div>
+            <dl>
+              <dt>Why do we study this?</dt><dd>In deep learning and random feature models, the number of features can far exceed the sample size. How does the feature spectrum shape generalization?</dd>
+              <dt>What is missing?</dt><dd>Classical random matrix theory often assumes that dimension and sample size grow proportionally. Earlier dimension-free analyses of prediction risk focused on ridge regression.</dd>
+              <dt>How do we fix it?</dt><dd>We obtain dimension-free deterministic equivalents for general spectral laws and for the prediction risk of analytic spectral filters, with explicit finite-sample error bounds.</dd>
+            </dl>
+          </div></div>
+        </section>
+        <section data-title="The sample spectrum" data-kind="Theorem 1" data-page="9" data-from="1" data-summary="The population eigenvalues and sample size predict where the sample eigenvalues concentrate.">
+          <div class="dv-reveal"><div>
+            <p>Let $\bx_1,\ldots,\bx_n\in\mc H$ be i.i.d. centered features with trace-class covariance $\bSigma$. The Gram matrix $\bX\bX^*$ has $n$ eigenvalues even when $\mc H$ is infinite-dimensional.</p>
+            <div class="dv-formula">$\displaystyle\what{\mu}_n(E)\approx\mu_n(E)$</div>
+            <p>For $E=[a,b]$, $\what{\mu}_n(E)$ is the fraction of those eigenvalues in $E$. The deterministic law $\mu_n$ depends only on $n$ and $\bSigma$. Theorem 1 bounds the error under feature concentration and spectral stability.</p>
+          </div></div>
+        </section>
+        <section data-title="Prediction risk" data-kind="Theorem 2" data-page="13" data-from="1" data-branch="risk" data-summary="For analytic filters, we can predict how much error comes from fitting noise and how much from missing signal.">
+          <div class="dv-reveal"><div>
+            <p>In the linear model $\by=\bX\bbeta+\bvarepsilon$, condition on $\bX$ and average over the noise and a new test feature. For an analytic spectral filter $\upphi$, Theorem 2 approximates variance and squared bias separately.</p>
+            <div class="dv-formula">$\displaystyle\sampleVariance[\upphi]\approx\effectiveVariance[\upphi]$<br>$\displaystyle\sampleBias[\upphi]\approx\effectiveBias[\upphi]$</div>
+            <p>For fixed signal $\bbeta=\bSigma^{1/2}\btheta$ and noise level $\tau$, these approximations give a deterministic prediction for the conditional excess risk $\sampleRisk[\upphi]$.</p>
+          </div></div>
+        </section>
+        <section data-title="Where is the bulk?" data-kind="Proposition 2" data-group="Examples" data-page="10" data-from="2" data-summary="Two populations can have infinitely many features and still require different centering of the sample spectrum.">
+          <div class="dv-reveal"><div>
+            <p>Let $\sigma_j$ be the ordered eigenvalues of $\bSigma$. Compare power and critical decay for $\alpha,\beta>0$.</p>
+            <div class="dv-formula">$\displaystyle\sigma_j=\frac{1}{j^{1+\alpha}}$<br>$\displaystyle\sigma_j=\frac{1}{j(1+\log j)^{1+\beta}}$</div>
+            <p>For both laws, divide the eigenvalues of $\bX\bX^*$ by $a_n=n\sigma_n$. Under critical decay, first subtract $b_n=\tau_1(n)=\sum_{j>n}\sigma_j$. The many weak directions shift the whole bulk.</p>
+          </div></div>
+        </section>
+        <section data-title="How does tuning affect risk?" data-kind="Ridge and gradient flow" data-page="14" data-from="3" data-branch="risk" data-summary="Compare the deterministic risk curves for ridge and gradient flow as the spectrum, signal and sample size change.">
+          <div class="dv-reveal"><div>
+            <div class="dv-methods" role="group" aria-label="Spectral filter">
+              <button type="button" aria-pressed="true">Ridge</button>
+              <button type="button" aria-pressed="false">Gradient flow</button>
+            </div>
+            <div class="dv-formula dv-filter">$\displaystyle\upphi_{1,\lambda}(x)=\frac{1}{x+\lambda}$</div>
+            <div class="dv-formula dv-filter" hidden>$\displaystyle\upphi_t(x)=\frac{1-e^{-tx}}{x}$</div>
+            <div class="dv-settings">
+              <label>Spectrum<select id="dv-law"><option value="power">Power</option><option value="critical">Critical</option></select></label>
+              <label><span>Decay <span class="dv-exponent">$\alpha$</span><span class="dv-exponent" hidden>$\beta$</span></span><select id="dv-decay"><option>0.2</option><option>0.05</option></select></label>
+              <label><span>Sample $n$</span><select id="dv-n"><option>64</option><option>128</option><option>192</option><option selected>256</option><option>384</option><option>512</option></select></label>
+              <label><span>Source $q$</span><select id="dv-q"><option>16</option><option>24</option></select></label>
+            </div>
+            <div class="dv-demo" data-curves="{{ '/assets/js/spectral-risk.json' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
+              <p class="dv-loading" role="status">Loading risk curves…</p>
+              <div class="dv-chart" hidden>
+                <div class="dv-key">
+                  <span class="dv-total">Risk $\effectiveRisk$<b></b></span>
+                  <span class="dv-bias">Bias² $\effectiveBias$<b></b></span>
+                  <span class="dv-variance">Variance $\effectiveVariance$<b></b></span>
+                </div>
+                <svg class="dv-risk" viewBox="0 0 342 200" role="img" aria-label="Deterministic prediction risk, squared bias and variance">
+                  <g class="dv-grid"></g>
+                  <path class="dv-bias"></path><path class="dv-variance"></path><path class="dv-total"></path>
+                  <line class="dv-marker" y1="12" y2="172"></line>
+                  <circle class="dv-total" r="4"></circle><circle class="dv-bias" r="3"></circle><circle class="dv-variance" r="3"></circle>
+                </svg>
+                <label for="dv-parameter"><span class="dv-axis">Penalty $\lambda/\kappa_n$</span><span class="dv-axis" hidden>Time $\wt t=t\tau_1(n)/n$</span><output for="dv-parameter"></output></label>
+                <input type="range" id="dv-parameter" min="0" step="1">
+                <div class="dv-raw"><span class="dv-axis">$\lambda=$</span><span class="dv-axis" hidden>$t=$</span> <output for="dv-parameter"></output></div>
+                <label for="dv-noise"><span>Noise $\tau$</span><output for="dv-noise"></output></label>
+                <input type="range" id="dv-noise" min="0.001" step="0.001" max="0.05" value="0.01">
+                <p class="dv-min"></p>
+                <details><summary>How the curves are computed</summary>
+                  <p>$\effectiveRisk[\upphi]=\effectiveVariance[\upphi]+\effectiveBias[\upphi]$ from Propositions 4 and 5. As in Section 4, $d=2^{24}$ and $(\btheta_q)_j\propto q^{j-1}/(j-1)!$ with $\norm{\btheta_q}_2=1$.</p>
+                  <p>Ridge uses $\kappa_n=n^{-1}\inf\supp\mu_n$ and the displayed filter on the positive spectrum. Gradient flow uses the time scale of Figure 8. The plot shows absolute excess risk on a log scale. Zero variance at $t=0$ is omitted from the log axis.</p>
+                </details>
+              </div>
+            </div>
+          </div></div>
+        </section>
+        <section data-title="The lower spectral edge" data-kind="Figure 6" data-group="Numerical evidence" data-page="18" data-from="4" data-summary="The predicted bulk tracks the simulations. The largest discrepancies appear near the lower edge at small sample sizes.">
+          <div class="dv-reveal"><div>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 6">
+              <img loading="lazy" width="1476" height="798" src="{{ '/assets/images/spectral-dive/spectrum.png' | relative_url }}" alt="Figure 6. Densities and cumulative distributions under power and critical decay. Solid curves give predictions and error bars show the simulations.">
+            </button>
+            <p>Read down each column from density to cumulative distribution. Across 2,000 Gaussian designs, the estimates approach the solid curves as $n$ grows from 2 to 128.</p>
+          </div></div>
+        </section>
+        <section data-title="When should training stop?" data-kind="Figure 8" data-page="21" data-from="5" data-branch="risk" data-summary="The predicted optimum can move from early stopping to full convergence as the spectrum or signal changes.">
+          <div class="dv-reveal"><div>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 8">
+              <img loading="lazy" width="1518" height="690" src="{{ '/assets/images/spectral-dive/stopping.png' | relative_url }}" alt="Figure 8. Mean risk over 400 designs and the theoretical mesh. Red curves mark finite optimal stopping times.">
+            </button>
+            <p>Compare the theoretical mesh with the average risk over 400 designs. Red curves mark finite optimal times. For power decay with $\alpha=0.05$ (third column), the calculation favors convergence at every sample size tested.</p>
+          </div></div>
+        </section>
+        <section data-title="Why work backward?" data-kind="Shared proof strategy" data-group="Inside the proof" class="dv-wide" data-page="23" data-from="6 7" data-summary="Both results require control of the same random inverse. Removing one observation at a time turns that problem into a deterministic calculation.">
+          <div class="dv-reveal"><div>
+            <p>Write $\bT_k=\bX_k^*\bX_k$ for the sum of the first $k$ feature outer products. We want to control weighted traces of $(\bT_n-z\bI)^{-1}$. Removing an observation shifts the trace. To cancel the leading drift in expectation, start at $w_n=0$ and update</p>
+            <div class="dv-formula">$\displaystyle w_{k-1}:=w_k-\frac{1}{1+\wb{G}_k(z,w_k)}$</div>
+            <p>Here $\wb{G}_k(z,w_k)$ is the expected trace of $\bSigma(\bT_{k-1}-w_k\bSigma-z\bI)^{-1}$. Taking the expectation makes every shift deterministic. At $k=0$ the data are gone. Stability along the path controls the accumulated error for both single and paired resolvents.</p>
+          </div></div>
+        </section>
+        <section data-title="From a trace to a law" data-kind="Proof of Theorem 1" data-page="8" data-from="8" data-summary="A scalar fixed point determines the spectral law. Its imaginary part measures local eigenvalue density.">
+          <div class="dv-reveal"><div>
+            <p>For $z\in\C_+$, the empirical Stieltjes transform is</p>
+            <div class="dv-formula">$\displaystyle\what{s}_n(z)=\frac1n\Tr\prn{(\bX\bX^*-z\bI_n)^{-1}}$</div>
+            <p>Its deterministic equivalent $s_n(z)$ is the unique solution in $\C_+$ of</p>
+            <div class="dv-formula">$\displaystyle s_n(z)^{-1}=-z+\sum_{j\geq1}\frac{\sigma_j}{1+n\sigma_j s_n(z)}$</div>
+            <p>Integrate $\Im s_n(t+\iu\eta)/\pi$ over the interval. A smaller $\eta$ sharpens the approximation at the endpoints but makes resolvent control harder. Theorem 1 balances both errors.</p>
+          </div></div>
+        </section>
+        <section data-title="From resolvents to risk" data-kind="Proof of Theorem 2" data-page="12" data-from="8" data-branch="risk" data-summary="Eigenvalues alone miss how the signal aligns with the covariance. Squared bias requires a pair of resolvents.">
+          <div class="dv-reveal"><div>
+            <p>Write $\what{\bSigma}=\bX^*\bX/n$ and $\uppsi(x)=1-x\upphi(x)$. The squared bias in Eq. (13) is</p>
+            <div class="dv-formula">$\displaystyle\sampleBias[\upphi]=\norm{\bSigma^{1/2}\uppsi(\what{\bSigma})\bbeta}^2$</div>
+            <p>Cauchy’s formula represents $\uppsi(\what{\bSigma})$ as an integral of resolvents. Expanding the squared norm puts $\bSigma$ between two resolvents. Theorem 5 controls this product. Theorem 4 gives the single-resolvent estimate for variance.</p>
+          </div></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <dialog class="dv-lightbox" aria-label="Enlarged paper figure">
+    <button type="button" aria-label="Close figure">×</button>
+    <div><img alt=""></div>
+    <p></p>
+  </dialog>
+</dialog>

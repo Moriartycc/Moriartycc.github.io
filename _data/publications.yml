@@ -20,6 +20,7 @@ years:
             type: paper
             url: https://arxiv.org/abs/2612.10912
       - title: "Dimension-free spectral laws and the risk of spectral filters"
+        deep_dive: spectral-filters
         type: preprints
         topics: [models, generalization, procedures]
         authors:
