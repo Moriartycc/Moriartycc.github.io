@@ -3,6 +3,8 @@ years:
   - year: 2026
     papers:
       - title: "Population Robustness and Uncertainty Quantification under Local Tilts"
+        deep_dive: local-tilts
+        dive_dialog: tilts-dive
         type: preprints
         topics: [uncertainty]
         authors:

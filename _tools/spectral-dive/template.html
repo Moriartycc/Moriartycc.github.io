@@ -1,37 +1,3 @@
-<link rel="stylesheet" href="{{ '/assets/css/spectral-dive.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
-<script defer src="{{ '/assets/js/spectral-dive.js' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}"></script>
-
-<dialog id="paper-dive" class="tex2jax_ignore" aria-labelledby="dive-title">
-  <aside class="dv-paper">
-    <div class="dv-bar">
-      <button type="button" class="dv-back" autofocus><i class="fas fa-arrow-left" aria-hidden="true"></i> Publications</button>
-      <a class="dv-pdf" target="_blank" rel="noopener">Paper PDF <i class="fas fa-arrow-up" aria-hidden="true"></i></a>
-    </div>
-    <h1 id="dive-title"></h1>
-    <div class="dv-author"></div>
-    <details class="dv-abstract" open>
-      <summary>Abstract</summary>
-      <p></p>
-    </details>
-    <nav class="dv-contents" aria-label="Walkthrough contents">
-      <div class="dv-label">Contents</div>
-    </nav>
-  </aside>
-  <div class="dv-map">
-    <div class="dv-bar">
-      <span class="dv-map-name"><i class="fas fa-project-diagram" aria-hidden="true"></i> Paper roadmap</span>
-      <button class="dv-menu" type="button" aria-expanded="false"><i class="fas fa-list-ul" aria-hidden="true"></i> Contents</button>
-      <span class="dv-position"></span>
-      <button class="dv-prev" type="button" aria-label="Previous node"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
-      <button class="dv-next" type="button" aria-label="Next node"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
-      <button class="dv-theme" type="button">
-        <span class="dv-night" title="Switch to dark mode"><i class="fas fa-moon" aria-hidden="true"></i><span class="screen-reader-text">Switch to dark mode</span></span>
-        <span class="dv-day" title="Switch to light mode"><i class="fas fa-sun" aria-hidden="true"></i><span class="screen-reader-text">Switch to light mode</span></span>
-      </button>
-    </div>
-    <div class="dv-scroll" tabindex="0" role="region" aria-label="Paper roadmap">
-      <div class="dv-tree">
-        <svg class="dv-links" aria-hidden="true"></svg>
         <section data-title="Motivation" data-kind="Overview" data-group="Main ideas" class="dv-wide" data-page="1">
           <div class="dv-reveal"><div>
             <dl>
@@ -143,12 +109,3 @@
             <p>Cauchy’s formula represents $\uppsi(\what{\bSigma})$ as an integral of resolvents. Expanding the squared norm puts $\bSigma$ between two resolvents. Theorem 5 controls this product. Theorem 4 gives the single-resolvent estimate for variance.</p>
           </div></div>
         </section>
-      </div>
-    </div>
-  </div>
-  <dialog class="dv-lightbox" aria-label="Enlarged paper figure">
-    <button type="button" aria-label="Close figure">×</button>
-    <div><img alt=""></div>
-    <p></p>
-  </dialog>
-</dialog>

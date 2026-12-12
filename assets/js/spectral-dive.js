@@ -1,7 +1,7 @@
 (() => {
-  const trigger = document.getElementById('spectral-filters');
-  const dive = document.getElementById('paper-dive');
-  if (!trigger || !dive?.showModal) return;
+document.querySelectorAll('.publication-link--dive').forEach(trigger => {
+  const dive = document.getElementById(trigger.getAttribute('aria-controls'));
+  if (!dive?.showModal) return;
   document.body.append(dive);
   const get = selector => dive.querySelector(selector);
   const card = trigger.closest('article');
@@ -18,12 +18,15 @@
   const anchor = '#deep-dive-' + trigger.id;
   const number = n => String(n).padStart(2, '0');
   const pdf = card.querySelector('[data-pdf-url]').dataset.pdfUrl;
+  const demo = get('[data-curves]');
+  const loadRisk = demo && setupRisk(get, dive, demo, pdf);
+  if (get('.dv-tilts')) setupTilts(get);
   const shared = [
-    ['.publication-card__title', '#dive-title'],
+    ['.publication-card__title', '.dv-title'],
     ['.publication-card__authors', '.dv-author'],
     ['.publication-card__abstract p', '.dv-abstract p']
   ].map(([a, b]) => [card.querySelector(a), get(b)]);
-  shared.forEach(([from, to]) => { to.textContent = from.textContent.trim(); });
+  shared.forEach(([from, to]) => { to.textContent = from.textContent.trim().replace(/\s+/g, ' '); });
   get('.dv-pdf').href = pdf;
 
   let active = 0;
@@ -83,7 +86,7 @@
   function expand(i, open = true) {
     select(i);
     const node = nodes[i];
-    if (open && node.contains(demo)) loadRisk();
+    if (open && demo && node.contains(demo)) loadRisk();
     node.querySelector('.dv-header').setAttribute('aria-expanded', open);
     node.querySelector('.dv-reveal').inert = !open;
     node.classList.toggle('dv-open', open);
@@ -126,13 +129,13 @@
     const header = document.createElement('button');
     header.type = 'button';
     header.className = 'dv-header';
-    header.setAttribute('aria-controls', 'dv-content-' + i);
+    header.setAttribute('aria-controls', dive.id + '-content-' + i);
     header.setAttribute('aria-expanded', 'false');
     header.innerHTML = '<span class="dv-kicker">' + number(i+1) + ' &nbsp; / &nbsp; ' + kind +
       '</span><span class="dv-name">' + title + '</span>' + (summary ? '<span class="dv-summary">' + summary + '</span>' : '') + '<span class="dv-toggle" aria-hidden="true"></span>';
     node.prepend(header);
     const panel = node.querySelector('.dv-reveal');
-    panel.id = 'dv-content-' + i;
+    panel.id = dive.id + '-content-' + i;
     panel.inert = true;
     const source = document.createElement('a');
     source.href = pdf + '#page=' + page;
@@ -200,10 +203,210 @@
   get('.dv-next').onclick = () => jump(active + 1);
   get('.dv-theme').onclick = () => document.getElementById('theme-toggle').click();
 
+  const lightbox = get('.dv-lightbox');
+  dive.querySelectorAll('.dv-zoom').forEach(button => {
+    button.onclick = () => {
+      const img = button.querySelector('img');
+      get('.dv-lightbox img').src = img.src;
+      get('.dv-lightbox p').textContent = img.alt;
+      lightbox.showModal();
+      get('.dv-lightbox div').scrollLeft = 0;
+    };
+  });
+  get('.dv-lightbox button').onclick = () => lightbox.close();
+  lightbox.onclick = e => { if (e.target === lightbox) lightbox.close(); };
+
+  const paper = get('.dv-paper');
+  const map = get('.dv-map');
+  const root = document.documentElement;
+  let motion, returnY;
+
+  // All tracks share one clock so even a mid-entrance Back can retrace
+  // the exact frames already shown. Only the visible tree needs animating.
+  function transition(opening) {
+    const rate = opening ? 1 : -1.55;
+    if (motion) {
+      motion.forEach(animation => animation.updatePlaybackRate(rate));
+      return;
+    }
+    if (reduce.matches || !dive.animate) {
+      if (!opening) closeDialog();
+      return;
+    }
+    const tracks = [];
+    const layers = [];
+    const ease = 'cubic-bezier(.35,0,.34,1)';
+    function play(el, frames) {
+      if (frames[0].offset > 0) frames.unshift({...frames[0], offset: 0});
+      const last = frames[frames.length - 1];
+      if (last.offset < 1) frames.push({...last, offset: 1});
+      const animation = el.animate(frames, {duration: 1100, fill: 'both'});
+      if (!opening) {
+        animation.currentTime = 1100;
+        animation.playbackRate = rate;
+      }
+      tracks.push(animation);
+    }
+    function fade(el, start, end) {
+      play(el, [{opacity: 0, offset: start}, {opacity: 1, offset: end}]);
+    }
+    function layer(className) {
+      const el = document.createElement('div');
+      el.className = className;
+      el.setAttribute('aria-hidden', 'true');
+      dive.append(el);
+      layers.push(el);
+      return el;
+    }
+
+    const frame = scroll.getBoundingClientRect();
+    const barHeight = get('.dv-bar').offsetHeight;
+    const bounds = nodes.map(node => node.getBoundingClientRect());
+    const visible = rect => rect.top < frame.bottom && rect.bottom > frame.top;
+    const rows = [...new Set(bounds.filter(visible).map(rect => rect.top))];
+    const start = rect => .51 + Math.min(.3, Math.max(0, rows.indexOf(rect.top)) * .15);
+    const cardRect = card.getBoundingClientRect();
+    const texts = shared.map(([source, target]) => ({
+      source, target, from: source.getBoundingClientRect(), to: target.getBoundingClientRect()
+    }));
+
+    dive.classList.add('dv-moving');
+    fade(layer('dv-soften'), 0, .22);
+    fade(layer('dv-veil'), .08, .48);
+    play(card, [{scale: '1'}, {scale: '1.025', offset: .26, easing: ease}, {scale: '1.025'}]);
+    fade(paper, .49, .72);
+    fade(contents, .66, .85);
+    fade(get('.dv-abstract summary'), .61, .76);
+    fade(map, .4, .72);
+
+    // A title can wrap to three lines in the sidebar. Move both typesettings
+    // along the same path and exchange them without stretching the letters.
+    texts.forEach(({source, target, from, to}, i) => {
+      if (!from.width || !to.width || to.top < barHeight ||
+          to.top >= innerHeight || from.bottom < 0 || from.top >= innerHeight) return;
+      if (i === 2 && (!abstract.open || !card.classList.contains('dv-keep') || narrow.matches)) return;
+      const dx = (from.left - cardRect.left - cardRect.width/2) * .025;
+      const dy = (from.top - cardRect.top - cardRect.height/2) * .025;
+      const delay = i * .035;
+      const ratio = parseFloat(getComputedStyle(source).fontSize) / parseFloat(getComputedStyle(target).fontSize);
+      const move = (x,y,s) => 'translate('+x+'px,'+y+'px) scale('+s+')';
+      [source, target].forEach((el, dest) => {
+        play(el, [{opacity: 0}, {opacity: 0}]);
+        // Keep a single short byline visible throughout the move.
+        const single = i === 1 && source.children.length === 1 && source.firstElementChild.textContent.trim() === target.textContent;
+        if (single && !dest) return;
+        const style = getComputedStyle(i === 1 && !single ? el : el.firstElementChild || el);
+        const copy = layer('dv-copy');
+        copy.textContent = el.textContent.trim();
+        for (const key of ['fontFamily','fontSize','fontWeight','lineHeight','color','letterSpacing','textWrap']) {
+          copy.style[key] = style[key];
+        }
+        copy.style.width = (dest ? to : from).width + 'px';
+        const size = dest ? ratio : 1;
+        play(copy, [
+          {transform: move(from.left, from.top, size)},
+          {transform: move(from.left+dx, from.top+dy, size*1.025), offset: .16+delay, easing: ease},
+          {transform: move(to.left, to.top, dest ? 1 : 1/ratio), offset: .67+delay}
+        ]);
+        // Keep differently wrapped paragraphs from printing over one another.
+        if (single) {
+          play(copy, [{color: getComputedStyle(source.firstElementChild || source).color}, {color: style.color, offset: .6}]);
+        } else if (dest) fade(copy, i === 0 ? .29 : .32+delay, .43+delay);
+        else play(copy, [{opacity: 1, offset: .23+delay}, {opacity: 0, offset: i === 0 ? .36 : .33+delay}]);
+      });
+    });
+
+    bounds.forEach((rect, i) => {
+      if (!visible(rect)) return;
+      const at = start(rect);
+      play(nodes[i], [
+        {opacity: 0, transform: 'translateY(10px)', offset: at, easing: 'ease-out'},
+        {opacity: 1, transform: 'none', offset: at+.19}
+      ]);
+    });
+    edges.forEach(({a,b,path}) => {
+      if (bounds[a].bottom > frame.bottom || bounds[b].top < frame.top) return;
+      const length = path.getTotalLength();
+      const at = visible(bounds[b]) ? start(bounds[b]) : .84;
+      play(path, [
+        {strokeDasharray: String(length), strokeDashoffset: length, opacity: 0, offset: at-.07},
+        {strokeDasharray: String(length), strokeDashoffset: 0, opacity: 1, offset: at+.14}
+      ]);
+    });
+
+    motion = tracks;
+    tracks[0].onfinish = () => {
+      motion = null;
+      tracks.forEach(track => track.cancel());
+      layers.forEach(el => el.remove());
+      dive.classList.remove('dv-moving');
+      if (location.hash !== anchor) closeDialog();
+      else connect();
+    };
+  }
+
+  function show(animate = true) {
+    if (dive.open) return transition(true);
+    returnY = animate ? scrollY : null;
+    card.classList.toggle('dv-keep', !narrow.matches && card.classList.contains('is-abstract-open'));
+    layout();
+    nodes.forEach(node => {
+      node.classList.remove('dv-open');
+      node.querySelector('.dv-header').setAttribute('aria-expanded', 'false');
+      node.querySelector('.dv-reveal').inert = true;
+    });
+    expand(0);
+    dive.showModal();
+    root.classList.add('dv-lock');
+    scroll.scrollTop = paper.scrollTop = 0;
+    connect();
+    if (animate) transition(true);
+  }
+
+  function closeDialog() {
+    dive.close();
+    root.classList.remove('dv-lock');
+    card.classList.remove('dv-keep');
+    trigger.focus({preventScroll: true});
+    if (returnY == null) trigger.scrollIntoView({block: 'center', behavior: 'instant'});
+    else window.scrollTo({top: returnY, behavior: 'instant'});
+  }
+  function hide() {
+    if (lightbox.open) lightbox.close();
+    if (returnY == null) closeDialog();
+    else transition(false);
+  }
+  function exit() {
+    if (location.hash !== anchor) return;
+    if (history.state?.paperDive === trigger.id) history.back();
+    else {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      hide();
+    }
+  }
+  trigger.hidden = false;
+  if (location.hash === '#' + trigger.id) trigger.scrollIntoView({block: 'center', behavior: 'instant'});
+  trigger.onclick = () => {
+    history.pushState({paperDive: trigger.id}, '', anchor);
+    show();
+  };
+  get('.dv-back').onclick = exit;
+  dive.oncancel = event => {
+    event.preventDefault();
+    if (dive.classList.contains('dv-browsing')) setMenu(false);
+    else exit();
+  };
+  window.addEventListener('hashchange', () => {
+    if (location.hash === anchor) show();
+    else if (dive.open) hide();
+  });
+  if (location.hash === anchor) show(false);
+});
+
+function setupRisk(get, dive, demo, pdf) {
   // Static grids are generated by _tools/spectral-dive/risk.py. Variance is
   // proportional to tau squared, while bias is independent of the noise.
   const methods = [...dive.querySelectorAll('.dv-methods button')];
-  const demo = get('.dv-demo');
   const graph = get('.dv-risk');
   const parameter = get('#dv-parameter');
   const noise = get('#dv-noise');
@@ -319,202 +522,80 @@
     pick(event);
   };
   graph.onpointermove = event => { if (graph.hasPointerCapture(event.pointerId)) pick(event); };
+  return loadRisk;
+}
 
-  const lightbox = get('.dv-lightbox');
-  dive.querySelectorAll('.dv-zoom').forEach(button => {
-    button.onclick = () => {
-      const img = button.querySelector('img');
-      get('.dv-lightbox img').src = img.src;
-      get('.dv-lightbox p').textContent = img.alt;
-      lightbox.showModal();
-      get('.dv-lightbox div').scrollLeft = 0;
-    };
-  });
-  get('.dv-lightbox button').onclick = () => lightbox.close();
-  lightbox.onclick = e => { if (e.target === lightbox) lightbox.close(); };
+function setupTilts(get) {
+  const budget = get('#tilt-budget');
+  const support = get('#tilt-support');
+  const density = get('.tilt-density');
+  const chart = get('.tilt-max');
+  const X = g => 39 + 280*g;
+  const Y = effect => 139 - 800*effect;
+  const line = (x,y,u,v,cls='') => '<line class="'+cls+'" x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'"/>';
+  const label = (x,y,text,anchor='middle') => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+text+'</text>';
 
-  const paper = get('.dv-paper');
-  const map = get('.dv-map');
-  const root = document.documentElement;
-  let motion, returnY;
-
-  // All tracks share one clock so even a mid-entrance Back can retrace
-  // the exact frames already shown. Only the visible tree needs animating.
-  function transition(opening) {
-    const rate = opening ? 1 : -1.55;
-    if (motion) {
-      motion.forEach(animation => animation.updatePlaybackRate(rate));
-      return;
+  function draw() {
+    const k = +support.value, g = +budget.value;
+    const D = 1 + k*k;
+    const mean = (1 + k**4)/(2*D);
+    // Section 7.1. In the coordinate u = x², either tail has mass du / D.
+    function tail(lo,hi) {
+      return Math.max(0, hi-lo) * ((hi+lo)/2 - mean)/D;
     }
-    if (reduce.matches || !dive.animate) {
-      if (!opening) closeDialog();
-      return;
+    function extrema(gamma) {
+      const a = Math.max(mean, 1-D*gamma);
+      const b = Math.max(a, D*(1-gamma)/2);
+      return {a: Math.sqrt(a), b: Math.sqrt(b),
+        one: tail(a,1), two: tail(b,1) + tail(b,k*k)};
     }
-    const tracks = [];
-    const layers = [];
-    const ease = 'cubic-bezier(.35,0,.34,1)';
-    function play(el, frames) {
-      if (frames[0].offset > 0) frames.unshift({...frames[0], offset: 0});
-      const last = frames[frames.length - 1];
-      if (last.offset < 1) frames.push({...last, offset: 1});
-      const animation = el.animate(frames, {duration: 1100, fill: 'both'});
-      if (!opening) {
-        animation.currentTime = 1100;
-        animation.playbackRate = rate;
-      }
-      tracks.push(animation);
+    const {a,b,one,two} = extrema(g);
+    get('output[for="tilt-budget"]').value = g.toFixed(2);
+    get('output[for="tilt-support"]').value = k.toFixed(2);
+    get('.tilt-values .dv-bias b').textContent = one.toFixed(4);
+    get('.tilt-values .dv-variance b').textContent = two.toFixed(4);
+
+    const x = z => 16 + 296*(z+k)/(1+k);
+    const y = z => 120 - 99*Math.abs(z);
+    function shade(l,r) {
+      return '<polygon points="'+x(l)+',120 '+x(l)+','+y(l)+' '+x(r)+','+y(r)+' '+x(r)+',120"/>';
     }
-    function fade(el, start, end) {
-      play(el, [{opacity: 0, offset: start}, {opacity: 1, offset: end}]);
+    density.innerHTML = line(16,120,312,120) + shade(b,1) + (b<k ? shade(-k,-b) : '') +
+      line(16,y(-k),x(0),120,'tilt-outline') + line(x(0),120,312,y(1),'tilt-outline') +
+      line(x(a),131,312,131,'dv-bias') + line(x(b),140,312,140,'dv-variance') +
+      (b<k ? line(16,140,x(-b),140,'dv-variance') : '') +
+      label(16,159,'−'+k.toFixed(2),'start') + label(x(0),159,0) + label(312,159,1);
+    const left = b<k ? '[−'+k.toFixed(2)+', −'+b.toFixed(3)+'] and ' : '';
+    density.setAttribute('aria-label','One interval ['+a.toFixed(3)+', 1]. Two intervals select '+left+'['+b.toFixed(3)+', 1].');
+
+    let plot = '';
+    for (const v of [0,.05,.10,.15]) plot += line(39,Y(v),319,Y(v)) + label(32,Y(v)+4,v.toFixed(2),'end');
+    for (const u of [0,.25,.5,.75,1]) plot += label(X(u),159,u);
+    const grid = Array.from({length:201},(_,i)=>extrema(i/200));
+    for (const [key,cls] of [['two','dv-variance'],['one','dv-bias']]) {
+      const d = grid.map((v,i)=>X(i/200)+','+Y(v[key]).toFixed(3)).join(' L');
+      plot += '<path class="'+cls+'" d="M'+d+'"/>';
     }
-    function layer(className) {
-      const el = document.createElement('div');
-      el.className = className;
-      el.setAttribute('aria-hidden', 'true');
-      dive.append(el);
-      layers.push(el);
-      return el;
-    }
-
-    const frame = scroll.getBoundingClientRect();
-    const barHeight = get('.dv-bar').offsetHeight;
-    const bounds = nodes.map(node => node.getBoundingClientRect());
-    const visible = rect => rect.top < frame.bottom && rect.bottom > frame.top;
-    const rows = [...new Set(bounds.filter(visible).map(rect => rect.top))];
-    const start = rect => .51 + Math.min(.3, Math.max(0, rows.indexOf(rect.top)) * .15);
-    const cardRect = card.getBoundingClientRect();
-    const texts = shared.map(([source, target]) => ({
-      source, target, from: source.getBoundingClientRect(), to: target.getBoundingClientRect()
-    }));
-
-    dive.classList.add('dv-moving');
-    fade(layer('dv-soften'), 0, .22);
-    fade(layer('dv-veil'), .08, .48);
-    play(card, [{scale: '1'}, {scale: '1.025', offset: .26, easing: ease}, {scale: '1.025'}]);
-    fade(paper, .49, .72);
-    fade(contents, .66, .85);
-    fade(get('.dv-abstract summary'), .61, .76);
-    fade(map, .4, .72);
-
-    // A title can wrap to three lines in the sidebar. Move both typesettings
-    // along the same path and exchange them without stretching the letters.
-    texts.forEach(({source, target, from, to}, i) => {
-      if (!from.width || !to.width || to.top < barHeight ||
-          to.top >= innerHeight || from.bottom < 0 || from.top >= innerHeight) return;
-      if (i === 2 && (!abstract.open || !card.classList.contains('dv-keep') || narrow.matches)) return;
-      const dx = (from.left - cardRect.left - cardRect.width/2) * .025;
-      const dy = (from.top - cardRect.top - cardRect.height/2) * .025;
-      const delay = i * .035;
-      const ratio = parseFloat(getComputedStyle(source).fontSize) / parseFloat(getComputedStyle(target).fontSize);
-      const move = (x,y,s) => 'translate('+x+'px,'+y+'px) scale('+s+')';
-      [source, target].forEach((el, dest) => {
-        play(el, [{opacity: 0}, {opacity: 0}]);
-        // The byline fits on one line in both layouts.
-        if (i === 1 && !dest) return;
-        const style = getComputedStyle(el.firstElementChild || el);
-        const copy = layer('dv-copy');
-        copy.textContent = el.textContent.trim();
-        for (const key of ['fontFamily','fontSize','fontWeight','lineHeight','color','letterSpacing','textWrap']) {
-          copy.style[key] = style[key];
-        }
-        copy.style.width = (dest ? to : from).width + 'px';
-        const size = dest ? ratio : 1;
-        play(copy, [
-          {transform: move(from.left, from.top, size)},
-          {transform: move(from.left+dx, from.top+dy, size*1.025), offset: .16+delay, easing: ease},
-          {transform: move(to.left, to.top, dest ? 1 : 1/ratio), offset: .67+delay}
-        ]);
-        // Keep differently wrapped paragraphs from printing over one another.
-        if (i === 1) {
-          play(copy, [{color: getComputedStyle(source.firstElementChild || source).color}, {color: style.color, offset: .6}]);
-        } else if (dest) fade(copy, i === 0 ? .29 : .32+delay, .43+delay);
-        else play(copy, [{opacity: 1, offset: .23+delay}, {opacity: 0, offset: i === 0 ? .36 : .33+delay}]);
-      });
-    });
-
-    bounds.forEach((rect, i) => {
-      if (!visible(rect)) return;
-      const at = start(rect);
-      play(nodes[i], [
-        {opacity: 0, transform: 'translateY(10px)', offset: at, easing: 'ease-out'},
-        {opacity: 1, transform: 'none', offset: at+.19}
-      ]);
-    });
-    edges.forEach(({a,b,path}) => {
-      if (bounds[a].bottom > frame.bottom || bounds[b].top < frame.top) return;
-      const length = path.getTotalLength();
-      const at = visible(bounds[b]) ? start(bounds[b]) : .84;
-      play(path, [
-        {strokeDasharray: String(length), strokeDashoffset: length, opacity: 0, offset: at-.07},
-        {strokeDasharray: String(length), strokeDashoffset: 0, opacity: 1, offset: at+.14}
-      ]);
-    });
-
-    motion = tracks;
-    tracks[0].onfinish = () => {
-      motion = null;
-      tracks.forEach(track => track.cancel());
-      layers.forEach(el => el.remove());
-      dive.classList.remove('dv-moving');
-      if (location.hash !== anchor) closeDialog();
-      else connect();
-    };
+    chart.innerHTML = plot + line(X(g),15,X(g),139,'tilt-guide') +
+      '<circle class="dv-variance" r="4.5" cx="'+X(g)+'" cy="'+Y(two)+'"/>' +
+      '<circle class="dv-bias" r="3.5" cx="'+X(g)+'" cy="'+Y(one)+'"/>';
+    chart.setAttribute('aria-label','At budget '+g+', maximum influence is '+one.toFixed(4)+' for one interval and '+two.toFixed(4)+' for two.');
+    const split = (1-k*k)/D;
+    let note = 'The left tail starts to contribute when the budget exceeds '+split.toFixed(3)+'.';
+    if (k*k <= mean) note = 'Only the right tail helps. On the entire left side, the squared value is below the mean.';
+    else if (b < k) note = 'Both tails contribute. The second interval raises the maximum by '+(two-one).toFixed(4)+'.';
+    if (b*b <= mean+1e-10) note += ' The maximum has plateaued. Adding more mass would lower the mean.';
+    get('.tilt-caption').textContent = note;
   }
 
-  function show(animate = true) {
-    if (dive.open) return transition(true);
-    returnY = animate ? scrollY : null;
-    card.classList.toggle('dv-keep', !narrow.matches && card.classList.contains('is-abstract-open'));
-    layout();
-    nodes.forEach(node => {
-      node.classList.remove('dv-open');
-      node.querySelector('.dv-header').setAttribute('aria-expanded', 'false');
-      node.querySelector('.dv-reveal').inert = true;
-    });
-    expand(0);
-    dive.showModal();
-    root.classList.add('dv-lock');
-    scroll.scrollTop = paper.scrollTop = 0;
-    connect();
-    if (animate) transition(true);
+  function pick(event) {
+    const box = chart.getBoundingClientRect();
+    budget.value = (330*(event.clientX-box.left)/box.width-39)/280;
+    draw();
   }
-
-  function closeDialog() {
-    dive.close();
-    root.classList.remove('dv-lock');
-    card.classList.remove('dv-keep');
-    trigger.focus({preventScroll: true});
-    if (returnY == null) trigger.scrollIntoView({block: 'center', behavior: 'instant'});
-    else window.scrollTo({top: returnY, behavior: 'instant'});
-  }
-  function hide() {
-    if (lightbox.open) lightbox.close();
-    if (returnY == null) closeDialog();
-    else transition(false);
-  }
-  function exit() {
-    if (location.hash !== anchor) return;
-    if (history.state?.spectralDive) history.back();
-    else {
-      history.replaceState(history.state, '', location.pathname + location.search);
-      hide();
-    }
-  }
-  trigger.hidden = false;
-  if (location.hash === '#' + trigger.id) trigger.scrollIntoView({block: 'center', behavior: 'instant'});
-  trigger.onclick = () => {
-    history.pushState({spectralDive: true}, '', anchor);
-    show();
-  };
-  get('.dv-back').onclick = exit;
-  dive.oncancel = event => {
-    event.preventDefault();
-    if (dive.classList.contains('dv-browsing')) setMenu(false);
-    else exit();
-  };
-  window.addEventListener('hashchange', () => {
-    if (location.hash === anchor) show();
-    else if (dive.open) hide();
-  });
-  if (location.hash === anchor) show(false);
+  chart.onpointerdown = event => { chart.setPointerCapture(event.pointerId); pick(event); };
+  chart.onpointermove = event => { if (chart.hasPointerCapture(event.pointerId)) pick(event); };
+  support.oninput = budget.oninput = draw;
+  draw();
+}
 })();

@@ -47,7 +47,7 @@
                 {% endfor %}
               </div>
               {% if paper.deep_dive %}
-                <button class="publication-link publication-link--dive" type="button" id="{{ paper.deep_dive }}" aria-haspopup="dialog" aria-controls="paper-dive" hidden>
+                <button class="publication-link publication-link--dive" type="button" id="{{ paper.deep_dive }}" aria-haspopup="dialog" aria-controls="{{ paper.dive_dialog | default: 'paper-dive' }}" hidden>
                   <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="4" r="2.4"/><circle cx="4" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><path d="M10 6v2c0 3-6 0-6 6M10 8c0 3 6 0 6 6"/></svg>
                   <span>Deep Dive</span>
                 </button>
@@ -184,7 +184,10 @@
 </script>
 
 {% include pdf-reader.html %}
+<link rel="stylesheet" href="{{ '/assets/css/spectral-dive.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">
+<script defer src="{{ '/assets/js/spectral-dive.js' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}"></script>
 {% include spectral-dive.html %}
+{% include tilts-dive.html %}
 
 <script>
   (() => {

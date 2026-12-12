@@ -1,0 +1,105 @@
+        <section data-title="Motivation" data-kind="Overview" data-group="Population shifts" class="dv-wide" data-page="3">
+          <div class="dv-reveal"><div>
+            <dl>
+              <dt>Why do we study this?</dt>
+              <dd>A trial estimates an average treatment effect. How much would that effect change if older participants made up a larger share of the population?</dd>
+              <dt>What is missing?</dt>
+              <dd>Deleting observations measures sensitivity to the sample at hand. A change in the age distribution can affect an entire population, including people we never observed.</dd>
+              <dt>How do we fix it?</dt>
+              <dd>We map each population tilt to the first-order change in the parameter. We can then search for the most influential tilt and quantify uncertainty in its effect.</dd>
+            </dl>
+            <button type="button" class="dv-zoom dv-intro" aria-label="Enlarge Figure 1">
+              <img src="{{ '/assets/images/tilts-dive/leave-one-out-and-local-tilt.png' | relative_url }}" width="950" height="330" loading="lazy" alt="Deleting trial participants changes the sample. A local tilt changes the population weight above age 50.">
+            </button>
+          </div></div>
+        </section>
+        <section data-title="What moves the estimate?" data-kind="Equation 1 · Corollary 3.1" data-page="10" data-from="1" data-summary="A direction specifies whom to upweight. The influence functional gives the initial rate of change.">
+          <div class="dv-reveal"><div>
+            <p>Give each observation weight $1+th(Z)$ and normalize to obtain $P_{th}$. The initial slope of $\theta(th)=\theta(P_{th})$ is</p>
+            <div class="dv-formula">$\displaystyle \nabla\theta_0[h]\defeq\lim_{t\downarrow0}\frac{\theta(th)-\theta(0)}{t}.$</div>
+            <p>At a smooth interior minimum of $L(\theta)=P\ell_\theta(Z)$ with positive definite Hessian, Corollary 3.1 gives</p>
+            <div class="dv-formula">$\displaystyle \nabla\theta_0[h]=-\nabla^2L(\theta_0)^{-1}P[h(Z)\nabla\ell_{\theta_0}(Z)].$</div>
+            <p>The weighted gradient gives the direction of the perturbation. Curvature determines how far the minimizer moves. With active constraints, Theorem 1 allows a nonlinear directional response.</p>
+          </div></div>
+        </section>
+        <section data-title="Which tilt matters most?" data-kind="Extremal tilts" data-from="1" data-branch="risk" data-page="13" data-summary="The answer depends on the shifts we allow and which change in the parameter we care about.">
+          <div class="dv-reveal"><div>
+            <p>Choose a class $\mc H$ of plausible tilts and a score $\varphi$ for the resulting change. We seek</p>
+            <div class="dv-formula">$\displaystyle h^\varphi\in\underset{h\in\mc H}{\arg\max}\;\varphi(\nabla\theta_0[h]).$</div>
+            <p>For a classifier, a tilt can rotate the coefficient vector or change its length. The age interval that maximizes one effect may have little impact on the other.</p>
+          </div></div>
+        </section>
+        <section data-title="When does a second interval help?" data-kind="Interactive · Figure 2" data-group="A worked example" class="dv-wide" data-page="27" data-from="2 3" data-summary="Upweight at most a fraction of the population. Watch the optimal tilt split between the two tails.">
+          <div class="dv-reveal"><div>
+            <p>Let $X$ have density $p(x)\propto |x|$ on $[-\kappa,1]$ and set $Y=X^2$. To increase $\theta_0=\E[X^2]$, choose an indicator $h$ of one or two intervals with $Ph\leq\gamma$.</p>
+            <div class="dv-formula">$\displaystyle \nabla\theta_0[h]=P[h(X)(X^2-\theta_0)]$</div>
+            <div class="dv-tilts dv-demo">
+              <div class="tilt-controls">
+                <div><label for="tilt-budget"><span>Mass budget $\gamma$</span><output for="tilt-budget"></output></label>
+                  <input id="tilt-budget" type="range" min="0" max="1" step=".01" value=".30"></div>
+                <div><label for="tilt-support"><span>Left extent $\kappa$</span><output for="tilt-support"></output></label>
+                  <input id="tilt-support" type="range" min=".50" max=".99" step=".01" value=".96"></div>
+              </div>
+              <div class="tilt-plots">
+                <div>
+                  <b>Selected tails under $p(x)$</b>
+                  <svg class="tilt-density" viewBox="0 0 330 170" role="img"></svg>
+                </div>
+                <div>
+                  <b>Maximum influence by budget $\gamma$</b>
+                  <svg class="tilt-max" viewBox="0 0 330 170" role="img"></svg>
+                </div>
+              </div>
+              <div class="tilt-values" aria-live="polite">
+                <span class="dv-bias">One interval <b></b></span>
+                <span class="dv-variance">Two intervals <b></b></span>
+              </div>
+              <p class="tilt-caption"></p>
+            </div>
+          </div></div>
+        </section>
+        <section data-title="Can we trust the search?" data-kind="Theorem 2 · Lemma 4.2" data-page="13" data-from="4" data-group="Estimation and inference" data-summary="Searching many tilts requires a guarantee that holds across the entire class.">
+          <div class="dv-reveal"><div>
+            <p>Fit $\theta_n$ once. Estimate the Hessian by $H_n$ and reuse it for every tilt.</p>
+            <div class="dv-formula">$\displaystyle \nabla\theta_n[h]:=-H_n^{-1}\cdot P_n[h(Z)\nabla\ell_{\theta_n}(Z)].$</div>
+            <p>Under the smoothness and uniform law of large numbers conditions of Theorem 2, with a consistent Hessian estimate,</p>
+            <div class="dv-formula">$\displaystyle \sup_{h\in\mc H_b^p}\|\nabla\theta_n[h]-\nabla\theta_0[h]\|\cp 0.$</div>
+            <p>For a compact tilt class and continuous score, empirical maximizers approach the set of population maximizers. Ties are allowed.</p>
+          </div></div>
+        </section>
+        <section data-title="How uncertain is the effect?" data-kind="Theorem 3" data-page="19" data-from="4" data-branch="risk" data-summary="A Gaussian process describes how estimation errors co-vary across tilt directions.">
+          <div class="dv-reveal"><div>
+            <p>Two overlapping age intervals share observations. Their estimated effects can move together across samples.</p>
+            <div class="dv-formula">$\displaystyle \left\{\sqrt n(\nabla\theta_n-\nabla\theta_0)\right\}_{\mc H_b^p}\cd\mathbb G(0,\Sigma).$</div>
+            <p>Under Assumption A6, the proof expands the plug-in estimator uniformly in $h$. It accounts for fitting $\theta_n$, estimating curvature and averaging the tilted gradient. Their joint fluctuations determine $\Sigma[h,h']$.</p>
+          </div></div>
+        </section>
+        <section data-title="Test one specified tilt" data-kind="Lemma 5.1" data-page="18" data-from="5" data-summary="If we choose a group in advance, we can test whether its local effect vanishes.">
+          <div class="dv-reveal"><div>
+            <p>With a nonsingular Hessian, $H_0:\nabla\theta_0[h]=0$ is equivalent to a zero population tilted gradient. Use</p>
+            <div class="dv-formula">$\displaystyle T_n:=\sqrt n\,P_n h\nabla\ell_{\theta_n}.$</div>
+            <p>Under the null and the conditions of Lemma 5.1, compare $T_n$ with a Gaussian reference region using the estimated covariance $\Sigma_n$. The test accounts for estimating $\theta_0$ from the same sample.</p>
+          </div></div>
+        </section>
+        <section data-title="Quantify a maximum" data-kind="Example 5 · Figure 2" data-page="21" data-from="5 6" data-branch="risk" data-summary="Repeat the search inside each bootstrap sample to capture uncertainty in the two maxima.">
+          <div class="dv-reveal"><div>
+            <p>For the interval example, record the two optimal values in each resample. Their joint distribution determines the radius of a confidence ball around the observed pair.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 2, panel c"><img loading="lazy" src="{{ '/assets/images/tilts-dive/mean-joint-set.png' | relative_url }}" alt="Joint 90% confidence set for the one- and two-interval maxima at n = 2,500 and a mass budget of 0.15."></button>
+            <p>The bootstrap argument requires a uniform bootstrap expansion and Hadamard differentiability of $\varphi$. At $\kappa=1$, the two tails tie for the one-interval maximum. This breaks the usual delta-method argument.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 2, panel d"><img loading="lazy" src="{{ '/assets/images/tilts-dive/mean-coverage.png' | relative_url }}" alt="Empirical coverage across mass budgets and sample sizes. The target is 90%."></button>
+          </div></div>
+        </section>
+        <section data-title="Which age group matters?" data-kind="Pima diabetes · Figure 3" data-group="Applications" data-page="29" data-from="8" data-summary="Different age intervals have the largest effects on direction and magnitude.">
+          <div class="dv-reveal"><div>
+            <p>In a regularized logistic model, search over age intervals containing at most 20% of the sample. Each point represents one interval.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 3, panel a"><img loading="lazy" src="{{ '/assets/images/tilts-dive/age-interval-effects.png' | relative_url }}" alt="Ages 42–62 maximize estimated radial sensitivity. Ages 55–81 maximize estimated angular sensitivity."></button>
+            <p>Ages <strong>42–62</strong> change the coefficient norm most. Ages <strong>55–81</strong> rotate the vector most, with little change in length.</p>
+          </div></div>
+        </section>
+        <section data-title="Which image class matters?" data-kind="CIFAR-10 · Figure 4" data-page="30" data-from="8" data-branch="risk" data-summary="For a classifier fitted on frozen ResNet18 features, the same class leads on both measures.">
+          <div class="dv-reveal"><div>
+            <p>Upweight each of the ten classes in turn. Aggregate the angular and radial effects across the ten coefficient vectors.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 4, panel a"><img loading="lazy" src="{{ '/assets/images/tilts-dive/class-effects.png' | relative_url }}" alt="The deer class has the largest estimated angular and radial sensitivities on CIFAR-10."></button>
+            <p><strong>Deer</strong> gives the largest estimated angular effect (0.528) and radial effect (0.238). For small tilts, weighted refits closely follow both first-order predictions.</p>
+          </div></div>
+        </section>
