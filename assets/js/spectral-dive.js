@@ -21,6 +21,7 @@ document.querySelectorAll('.publication-link--dive').forEach(trigger => {
   const demo = get('[data-curves]');
   const loadRisk = demo && setupRisk(get, dive, demo, pdf);
   if (get('.dv-tilts')) setupTilts(get);
+  if (get('.rc-stream')) setupRolling(get);
   const shared = [
     ['.publication-card__title', '.dv-title'],
     ['.publication-card__authors', '.dv-author'],
@@ -597,5 +598,127 @@ function setupTilts(get) {
   chart.onpointermove = event => { if (chart.hasPointerCapture(event.pointerId)) pick(event); };
   support.oninput = budget.oninput = draw;
   draw();
+}
+// Equation (4) with constant features. Each center uses only earlier responses.
+// Compare integer hundredths after clearing the running mean's denominator.
+function setupRolling(get) {
+  const responses = [-90, 120, 50, 150, -70, 30, 95, -35, 110, 5, 65, -60];
+  const candidate = get('#rc-y');
+  const count = get('#rc-n');
+  const level = get('#rc-alpha');
+  const chart = get('.rc-rows');
+  const pct = x => (x+300)/6 + '%';
+  const number = x => x.toFixed(2).replace('-', '−');
+  let sum = 0;
+  const rows = responses.map((y,i) => {
+    const d = Math.max(i,1);
+    const radius = Math.abs(d*y-sum);
+    const lo = sum-radius, hi = sum+radius;
+    const row = document.createElement('div');
+    row.className = 'rc-row';
+    row.innerHTML = '<span>'+(i+1)+'</span><div class="rc-track"><i style="left:'+pct(lo/d)+
+      ';right:'+pct(-hi/d)+'"></i><b style="left:'+pct(sum/d)+'"></b><em style="left:'+pct(y)+
+      '"></em></div><span></span>';
+    chart.append(row);
+    sum += y;
+    return {row,lo,hi,d};
+  });
+  const axis = document.createElement('div');
+  axis.className = 'rc-axis';
+  axis.innerHTML = '<span>−3</span><span>−2</span><span>−1</span><span>0</span><span>1</span><span>2</span><span>3</span>';
+  const accepted = document.createElement('div');
+  accepted.className = 'rc-track rc-accepted';
+  chart.append(accepted, axis);
+
+  // Equation (4) requires at least floor(alpha*(n+1)) closed intervals.
+  // At a shared endpoint, count starts before ends to preserve ties.
+  function predictionSet(n, required) {
+    if (!required) return [[-300,300]];
+    const events = rows.slice(0,n).flatMap(({lo,hi,d}) => [[lo/d,1],[hi/d,-1]]);
+    events.sort(([u,a],[v,b]) => u-v || b-a);
+    const parts = [];
+    let depth = 0, left;
+    for (const [x,change] of events) {
+      depth += change;
+      if (change > 0 && depth === required) left = x;
+      if (change < 0 && depth === required-1) parts.push([left,x]);
+    }
+    return parts;
+  }
+  let lastSet;
+
+  function draw() {
+    const n = +count.value, y = Math.round(100*candidate.value);
+    const alpha = Math.round(100*level.value);
+    get('output[for="rc-n"]').value = n;
+    get('output[for="rc-y"]').value = number(y/100);
+    get('output[for="rc-alpha"]').value = number(alpha/100);
+    chart.style.setProperty('--candidate', pct(y));
+    let against = 0;
+    rows.forEach(({row,lo,hi,d},i) => {
+      row.hidden = i >= n;
+      if (row.hidden) return;
+      const outside = y*d < lo || y*d > hi;
+      row.classList.toggle('rc-out',outside);
+      row.lastChild.textContent = outside ? '+1' : '0';
+      if (outside) against++;
+    });
+    const cutoff = (100-alpha)*(n+1);
+    const included = 100*against < cutoff;
+    const required = Math.floor(alpha*(n+1)/100);
+    const key = n+':'+required;
+    if (lastSet !== key) {
+      lastSet = key;
+      const parts = predictionSet(n, required);
+      accepted.innerHTML = parts.map(([lo,hi]) =>
+        '<i style="left:'+pct(lo)+';right:'+pct(-hi)+'"></i>').join('');
+      accepted.title = !required ? 'All responses' : parts.map(([lo,hi]) =>
+        '['+number(lo/100)+', '+number(hi/100)+']').join(' ∪ ') || 'Empty set';
+    }
+    const text = (included ? 'Included' : 'Excluded')+' · '+against+' of '+n+
+      ' comparisons against the candidate. The count must be below '+Number((cutoff/100).toFixed(2))+'.';
+    get('.rc-result').textContent = text + (cutoff > 100*n ? ' Every response qualifies.' : '');
+    chart.setAttribute('aria-label','Candidate '+number(y/100)+'. '+text+' Prediction set: '+accepted.title);
+  }
+  function pick(event) {
+    const bounds = axis.getBoundingClientRect();
+    candidate.value = 6*(event.clientX-bounds.left)/bounds.width-3;
+    draw();
+  }
+  chart.onpointerdown = event => {chart.setPointerCapture(event.pointerId); pick(event);};
+  chart.onpointermove = event => {if (chart.hasPointerCapture(event.pointerId)) pick(event);};
+  candidate.oninput = level.oninput = count.oninput = draw;
+  draw();
+
+  // Proposition 1, the branch 0 < nu < alpha with r = 1.
+  const error = get('#rc-error'), gap = get('#rc-gap');
+  const scores = get('.rc-scores');
+  const x = z => 24+262*z, y = s => 160-146*s;
+  function reflect() {
+    const a = +error.value, nu = +gap.value, l = 1-2*a+nu;
+    const mid = (l+1)/2;
+    get('output[for="rc-error"]').value = a.toFixed(2);
+    get('output[for="rc-gap"]').value = nu.toFixed(3);
+    const point = (z,s) => x(z)+' '+y(s);
+    const start = 'M'+point(0,0)+' L'+point(l,l);
+    scores.innerHTML = '<rect class="rc-zone" x="'+x(l)+'" y="14" width="'+(x(1)-x(l))+'" height="146"/>'+
+      '<path class="rc-frame" d="M24 14V160H286"/>'+
+      '<path class="rc-cut" d="M24 '+y(1-a)+'H286"/>'+
+      '<path class="rc-odd" d="M'+point(0,0)+' L'+point(1,1)+'"/>'+
+      '<path class="rc-even" d="M'+point(l,1)+' L'+point(1,l)+'"/>'+
+      '<path class="rc-average" d="'+start+' M'+point(l,mid)+'H286"/>'+
+      '<text x="3" y="18">1</text><text x="20" y="178">0</text><text x="282" y="178">1</text>'+
+      '<text x="'+x(l)+'" y="178" text-anchor="middle">'+l.toFixed(3)+'</text>'+
+      '<text x="28" y="'+(y(1-a)-5)+'">'+(1-a).toFixed(2)+'</text>';
+    const summary = 'Target '+((1-a)*100).toFixed(0)+'% · Limiting coverage '+(100*l).toFixed(1)+
+      '% · Lower bound '+(100*(1-2*a)).toFixed(0)+'%';
+    scores.setAttribute('aria-label','Reflection starts at '+l.toFixed(3)+'. Average score on the shaded interval is '+mid.toFixed(4)+'. '+summary);
+    get('.rc-limit').innerHTML = summary.split(' · ').map(item => {
+      const at = item.lastIndexOf(' ');
+      return '<span>'+item.slice(0,at)+'<strong>'+item.slice(at+1)+'</strong></span>';
+    }).join('');
+  }
+  error.oninput = gap.oninput = reflect;
+  reflect();
 }
 })();

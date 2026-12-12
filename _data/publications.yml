@@ -37,6 +37,8 @@ years:
             type: paper
             url: https://arxiv.org/abs/2611.21254
       - title: "Rolling Conformal Prediction in Sequential Model Training"
+        deep_dive: rolling-cp
+        dive_dialog: rolling-dive
         type: preprints
         topics: [uncertainty, procedures]
         authors:

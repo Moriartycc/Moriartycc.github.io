@@ -490,3 +490,82 @@ html.dv-lock, .dv-lock body { overflow: hidden; }
 .tilt-values .dv-bias::before { border-top-style: dashed; }
 .tilt-values b { margin-left: 5px; }
 .tilt-caption { min-height: 3.1em; }
+
+/* Rolling-CP. The comparison rows and axis share one response scale. */
+.rc-history {
+  display: grid;
+  grid-template-columns: 1fr 2.4fr 2fr;
+  margin: 18px auto 0;
+  max-width: 490px;
+  text-align: center;
+  font-size: 14px;
+}
+.rc-history b { font-size: 12px; font-weight: 600; }
+.rc-history > * { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.rc-history span:nth-child(3n) { color: var(--rose); }
+.rc-history span:nth-child(3n+2) { color: var(--alt); }
+.rc-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+.rc-key, .rc-score-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.rc-key span::before, .rc-score-key span::before {
+  display: inline-block;
+  content: '';
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.rc-key span:first-child::before { height: 11px; border-left: 2px solid var(--ink); }
+.rc-key span:nth-child(2)::before { width: 8px; height: 8px; background: var(--alt); border-radius: 50%; }
+.rc-rows { margin: 10px 0; touch-action: pan-y; cursor: crosshair; user-select: none; font-size: 12px; }
+.rc-row { display: grid; grid-template-columns: 26px 1fr 26px; align-items: center; height: 21px; }
+.rc-row > span:last-child { text-align: right; font-weight: 650; }
+.rc-track { position: relative; height: 100%; }
+.rc-track::before, .rc-track::after, .rc-track > * { content: ''; position: absolute; }
+.rc-track::before { inset: 50% 0 auto; height: 1px; background: var(--line); }
+.rc-track i { top: 26%; bottom: 26%; border-radius: 5px; background: color-mix(in srgb, var(--alt) 34%, var(--card)); }
+.rc-track b { top: 20%; bottom: 20%; width: 2px; margin-left: -1px; background: var(--ink); }
+.rc-track em { top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--alt); }
+.rc-track::after { left: var(--candidate); top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--rose); }
+.rc-out .rc-track i { background: var(--line); }
+.rc-out span:last-child { color: var(--rose); }
+.rc-accepted { margin: 5px 26px 0; height: 22px; border-top: 1px solid var(--line); }
+.rc-accepted i { background: var(--ink); min-width: 2px; }
+.rc-key span:nth-child(3)::before { height: 14px; border-left: 2px solid var(--rose); }
+.rc-key span:last-child::before { height: 7px; width: 12px; border-radius: 2px; background: var(--ink); }
+.rc-axis { margin: 3px 26px; display: flex; justify-content: space-between; }
+.rc-axis span { width: 0; display: flex; justify-content: center; }
+.rc-result, .paper-dive .rc-sharp .rc-limit {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-result { text-align: center; padding: 8px; background: color-mix(in srgb, var(--rose) 6%, transparent); border-radius: 10px; }
+.rc-sharp { margin-top: 14px; }
+.rc-limit { display: flex; justify-content: space-between; gap: 4px; text-align: center; }
+.rc-limit span { font-size: 11px; font-weight: 500; color: var(--muted); }
+.rc-limit strong { display: block; color: var(--ink); font-size: 15px; }
+.rc-limit span:nth-child(2) strong { color: var(--alt); }
+.rc-scores { display: block; width: 100%; font: 12px Inter,sans-serif; fill: var(--muted); }
+.rc-scores path { stroke-width: 2; fill: none; }
+.rc-zone { fill: var(--alt); opacity: .09; }
+.rc-scores .rc-frame { stroke: var(--edge); stroke-width: 1; }
+.rc-scores .rc-cut { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.rc-odd { stroke: var(--rose); }
+.rc-even { stroke: var(--alt); }
+.rc-scores .rc-average { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 6 2; }
+.rc-score-key span::before { width: 13px; border-top: 2px solid var(--rose); }
+.rc-score-key span:nth-child(2)::before { border-color: var(--alt); }
+.rc-score-key span:last-child::before { border-top: 2px dashed var(--ink); }
+@media (max-width: 600px) {
+  .rc-controls { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .rc-controls div:first-child { grid-column: 1/-1; }
+  .rc-history b, .rc-key { font-size: 11px; }
+  .rc-history span { font-size: 12px; }
+  .rc-row { height: 17px; }
+  .rc-result { font-size: 13px; }
+}

@@ -1,0 +1,105 @@
+        <section data-title="Motivation" data-kind="Overview" data-group="The rolling idea" data-page="3" class="dv-wide">
+          <div class="dv-reveal"><div>
+            <dl>
+              <dt>Why do we study this?</dt>
+              <dd>Imagine training a model in one pass. Can we give a prediction set for the next response while still using every observation to improve the model?</dd>
+              <dt>What is missing?</dt>
+              <dd>Split conformal prediction reserves data for calibration. If we train on those points as they arrive, the model changes and the usual single-model rank argument breaks down.</dd>
+              <dt>How do we fix it?</dt>
+              <dd>Compare the candidate $z$ and the incoming $Z_i$ using the same score $s_i(\cdot;Z_{<i})$. Only then add $Z_i$ to the training history. Rolling-CP combines these comparisons across time.</dd>
+            </dl>
+            <div class="rc-history" role="img" aria-label="At step 2 train on the first observation and compare the second with the candidate. At each subsequent step the previous calibration point joins training.">
+              <b>Step</b><b>Training history</b><b>Compare</b>
+              <span>2</span><span>$Z_1$</span><span>$Z_2$ &nbsp; vs. &nbsp; $z$</span>
+              <span>3</span><span>$Z_1, Z_2$</span><span>$Z_3$ &nbsp; vs. &nbsp; $z$</span>
+              <span>4</span><span>$Z_1, Z_2, Z_3$</span><span>$Z_4$ &nbsp; vs. &nbsp; $z$</span>
+            </div>
+          </div></div>
+        </section>
+        <section data-title="Build a prediction set" data-kind="Interactive · Equation 4" data-page="3" data-from="1" class="dv-wide" data-summary="Move the candidate response across a short stream. Each row uses the model fitted before that observation arrived.">
+          <div class="dv-reveal"><div>
+            <p>A candidate $z$ belongs to $\mc C_n$ when</p>
+            <div class="dv-formula">$\displaystyle \sum_{i=1}^n\ind\{s_i(z;Z_{<i})>s_i(Z_i;Z_{<i})\}<(1-\alpha)(n+1).$</div>
+            <div class="rc-stream dv-demo">
+              <div class="rc-controls">
+                <div><label for="rc-y"><span>Candidate $y$</span><output for="rc-y"></output></label><input type="range" min="-3" max="3" step=".01" value=".65" id="rc-y"></div>
+                <div><label for="rc-n"><span>Steps $n$</span><output for="rc-n"></output></label><input type="range" min="4" max="12" value="9" id="rc-n"></div>
+                <div><label for="rc-alpha"><span>Level $\alpha$</span><output for="rc-alpha"></output></label><input type="range" min=".1" max=".4" step=".05" value=".2" id="rc-alpha"></div>
+              </div>
+              <div class="rc-key"><span>Fitted mean</span><span>Incoming response</span><span>Candidate</span><span>Prediction set</span></div>
+              <div class="rc-rows" role="img"></div>
+              <div class="rc-result" aria-live="polite"></div>
+              <p>In this illustrative stream, set every feature to one and use squared residuals. The fit starts at zero and then equals the mean of earlier responses. Each bar spans responses scoring no worse than the incoming point. Ties favor inclusion.</p>
+            </div>
+          </div></div>
+        </section>
+        <section data-title="What is guaranteed?" data-kind="Theorem 1" data-group="Coverage guarantees" data-page="6" data-from="2" data-summary="Exchangeability alone gives a finite-sample lower bound, even if the model changes at every step.">
+          <div class="dv-reveal"><div>
+            <p>For exchangeable $Z_1,\ldots,Z_{n+1}$ and any sequence of scores based on the past,</p>
+            <div class="dv-formula">$\displaystyle \P(Z_{n+1}\in\mc C_n)\geq 1-2\alpha.$</div>
+            <p>At a nominal 90%, the worst-case guarantee is 80%. This averages over the training stream and the next observation. Proposition 1 shows that the factor of two is sharp.</p>
+          </div></div>
+        </section>
+        <section data-title="After seeing the data" data-kind="Theorem 3" data-page="10" data-from="2" data-branch="risk" data-summary="For i.i.d. data, a single high-probability statement controls training-conditional error at every time.">
+          <div class="dv-reveal"><div>
+            <p>Given the realized history, the next observation has miscoverage probability</p>
+            <div class="dv-formula">$\displaystyle \alpha_P(Z_{<n+1})=\P(Z_{n+1}\notin\mc C_n\mid Z_1,\ldots,Z_n).$</div>
+            <p>With probability at least $1-\delta$ over the stream, simultaneously for all $n\geq 0$,</p>
+            <div class="dv-formula">$\displaystyle \alpha_P(Z_{<n+1})\leq 2\alpha+\sqrt{\frac{2\log((n+1)^2/\delta)}{\alpha^2(n+1)}}.$</div>
+            <p>Because the bound holds at every time, it also applies when we choose when to predict based on the observations so far.</p>
+          </div></div>
+        </section>
+        <section data-title="When do we approach nominal coverage?" data-kind="Theorem 4 · Score comparison stability" class="dv-wide" data-page="11" data-from="3 4" data-summary="A model can change its scores substantially while preserving the order of two fresh observations.">
+          <div class="dv-reveal"><div>
+            <p>For i.i.d. data, compare the rankings from $s_m,\ldots,s_n$ with a reference score $s_\star(\cdot;Z_{<m})$. Suppose the probability of disagreeing on a fresh pair, averaged over these steps, is at most $\nu$. Then</p>
+            <div class="dv-formula">$\displaystyle \P(Z_{n+1}\in\mc C_n)\geq 1-\alpha\cdot\frac{n+1}{n-m+2}-2\sqrt{\nu}.$</div>
+            <p>For example, rescaling every score by a positive factor preserves every comparison. When $m$ is small relative to $n$ and $\nu$ is small, the lower bound approaches $1-\alpha$. A tie-free reference also gives a matching upper bound in the limit.</p>
+          </div></div>
+        </section>
+        <section data-title="Least squares through interpolation" data-kind="Figures 1 and 2" data-page="14" data-group="Experiments" data-from="5" data-summary="The least-squares fit can become unstable near interpolation. What happens to coverage?">
+          <div class="dv-reveal"><div>
+            <p>Fit minimum-norm least squares after each observation. In dimension $d=200$, the stream crosses the interpolation threshold near $i=200$. Empirical coverage stays close to nominal.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 1, panel b"><img loading="lazy" src="{{ '/assets/images/rolling-dive/interpolation.png' | relative_url }}" alt="Rolling-CP coverage as least squares crosses the interpolation threshold, averaged over 100 independent streams."></button>
+            <p>In a separate comparison, split-CP freezes the fit after 1,000 points. Rolling-CP keeps learning after the same burn-in and yields shorter prediction sets at similar empirical coverage.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 2, panel a"><img loading="lazy" src="{{ '/assets/images/rolling-dive/length.png' | relative_url }}" alt="Average prediction-set length for rolling-CP and split-CP with a fixed cutoff of 1,000 observations."></button>
+          </div></div>
+        </section>
+        <section data-title="One pass through the data" data-kind="Figures 3 and 4" data-page="18" data-from="5" data-branch="risk" data-summary="Multiclass SGD and MNIST illustrate the difference between averaging across fits and evaluating one fitted trajectory.">
+          <div class="dv-reveal"><div>
+            <p>In five-class logistic regression, we can repeat training. Across 100 independent streams, empirical marginal coverage tracks the target for several learning-rate schedules.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 3, panel a"><img loading="lazy" src="{{ '/assets/images/rolling-dive/multiclass.png' | relative_url }}" alt="End-of-stream coverage with cross-entropy scores for multiclass logistic regression."></button>
+            <p>On MNIST, a convolutional network sees each of 60,000 images once. The 1,000 held-out images estimate coverage for this particular run. Verifying a high-probability guarantee would require independent training runs.</p>
+            <button type="button" class="dv-zoom" aria-label="Enlarge Figure 4, panel b"><img loading="lazy" src="{{ '/assets/images/rolling-dive/mnist.png' | relative_url }}" alt="Held-out coverage during one pass of SGD on MNIST. Dashed lines show the nominal levels."></button>
+          </div></div>
+        </section>
+        <section data-title="Why a factor of two?" data-kind="Theorem 2 · Proof of Theorem 1" data-group="Inside the proof" class="dv-wide" data-page="9" data-from="6 7" data-summary="A different model makes each comparison. A weaker ordering than the usual conformal rank still controls the lower tail.">
+          <div class="dv-reveal"><div>
+            <p>To bound miscoverage, count comparisons in which the test point scores no worse than its calibration partner. Equation (4) excludes the test point exactly when $p_{\mathsf{rolling}}\leq\alpha$, where</p>
+            <div class="dv-formula">$\displaystyle p_{\mathsf{rolling}}=\frac{1+\sum_{i=1}^n\ind\{s_i(Z_i;Z_{<i})\geq s_i(Z_{n+1};Z_{<i})\}}{n+1}.$</div>
+            <p>Theorem 2 implies $p_{\mathsf{rolling}}\dcx U$ for $U\sim\mathsf{Unif}(0,1)$. Thus every decreasing convex function has smaller or equal expectation under the rolling statistic. Choose $f(t)=(2-t/\alpha)_+$, which dominates $\ind\{t\leq\alpha\}$.</p>
+            <div class="dv-formula">$\displaystyle \P(p_{\mathsf{rolling}}\leq\alpha)\leq\E[f(p_{\mathsf{rolling}})]\leq\E[f(U)]\leq 2\alpha.$</div>
+            <p>For $\alpha\leq 1/2$, the last expectation is the area of a triangle of height two and base $2\alpha$.</p>
+          </div></div>
+        </section>
+        <section data-title="Where does the ordering come from?" data-kind="Appendix A.1" data-page="27" data-from="8" data-summary="Condition on the first observation and the unordered sample. The remaining observations are still exchangeable.">
+          <div class="dv-reveal"><div>
+            <p>The goal is to compare the count with a discrete uniform rank. Separate the first comparison $A$ from the statistic on the shorter stream.</p>
+            <div class="dv-formula">$\displaystyle p_{\mathsf{rolling}}=\frac{A+n\,\widetilde p_{\mathsf{rolling}}}{n+1}.$</div>
+            <p>Induction controls the second term. The two terms can depend on each other, so we align their quantiles to bound the sum in decreasing convex order. Averaging over the first observation recovers the uniform rank comparison.</p>
+          </div></div>
+        </section>
+        <section data-title="Can the bound be sharp?" data-kind="Interactive · Proposition 1" data-page="31" data-from="8" data-branch="risk" data-summary="Two alternating scores each look uniform on their own. Together they can almost double miscoverage.">
+          <div class="dv-reveal"><div>
+            <p>For uniform data on $[0,1]$, odd steps use $s_i(z)=z$. Even steps reflect the interval $[l,1]$ and leave the rest unchanged. Set $l=1-2\alpha+\nu$ with $0<\nu<\alpha$.</p>
+            <div class="rc-sharp dv-demo">
+              <label for="rc-error"><span>Level $\alpha$</span><output for="rc-error"></output></label>
+              <input id="rc-error" type="range" min=".10" max=".40" step=".01" value=".25">
+              <label for="rc-gap"><span>Gap $\nu$</span><output for="rc-gap"></output></label>
+              <input id="rc-gap" type="range" min=".001" max=".099" step=".001" value=".05">
+              <svg class="rc-scores" viewBox="0 0 300 188" role="img"></svg>
+              <div class="rc-score-key"><span>Odd</span><span>Even</span><span>Average</span></div>
+              <p class="rc-limit" aria-live="polite"></p>
+            </div>
+            <p>The fraction of comparisons against $z$ converges to the average score. On the reflected interval this average is $1-\alpha+\nu/2$, above the dashed cutoff. The limiting set is $[0,l)$. Shrink $\nu$ to approach the worst case.</p>
+          </div></div>
+        </section>
