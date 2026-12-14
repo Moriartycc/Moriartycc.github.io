@@ -17,8 +17,9 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Thoughts & Posts"
-    url: /thoughts-on-ai/
+  - title: "Substack"
+    url: https://moriartycccc.substack.com/
+    substack_icon: /assets/images/substack.jpg
 
   - title: "Cycling"
     url: /cycling/    

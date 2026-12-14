@@ -13,7 +13,19 @@
             {% else %}
               {% assign domain = base_path %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            <li class="masthead__menu-item">
+              {% if link.substack_icon %}
+                <a class="substack-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.title }} (opens in a new tab)">
+                  <svg aria-hidden="true" width="16" height="18" viewBox="0 0 20 22" fill="#ff6719">
+                    <path d="M0 0h20v2.5H0zM0 5h20v2.5H0zM0 10h20v12L10 16.4 0 22z"/>
+                  </svg>
+                  {{ link.title }}
+                  <img src="{{ link.substack_icon | relative_url }}" alt="" width="84" height="84">
+                </a>
+              {% else %}
+                <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+              {% endif %}
+            </li>
           {% endfor %}
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-moon" aria-hidden="true" title="toggle theme"></i></a>
