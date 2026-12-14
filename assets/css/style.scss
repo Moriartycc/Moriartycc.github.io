@@ -1872,6 +1872,17 @@ body {
   line-height: 1.35;
 }
 
+#site-nav a[href]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Keep the keyboard ring on the control, excluding its floating preview. */
+#site-nav a[href]:focus-visible,
+#site-nav button:focus-visible {
+  outline: 2px solid var(--global-masthead-link-color);
+  outline-offset: 2px;
+}
+
 #site-nav .substack-link {
   display: flex;
   align-items: center;
@@ -1895,17 +1906,19 @@ body {
   border: 2px solid var(--global-bg-color);
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   transform: translate(-50%, -4px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   #site-nav .visible-links .substack-link img {
-    transition: opacity 150ms ease, transform 150ms ease;
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
   }
 }
 
 #site-nav .visible-links .substack-link:is(:hover, :focus-visible) img {
+  visibility: visible;
   opacity: 1;
   transform: translate(-50%, 0);
 }

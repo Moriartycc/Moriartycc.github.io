@@ -4,9 +4,10 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button type="button" tabindex="0" aria-label="Toggle navigation"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          {% comment %}Explicit tab stops keep navigation links reachable with Tab in WebKit.{% endcomment %}
+          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/" tabindex="0">{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
               {% assign domain = '' %}
@@ -15,7 +16,7 @@
             {% endif %}
             <li class="masthead__menu-item">
               {% if link.substack_icon %}
-                <a class="substack-link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ link.title }} (opens in a new tab)">
+                <a class="substack-link" href="{{ link.url }}" tabindex="0" target="_blank" rel="noopener noreferrer" aria-label="{{ link.title }} (opens in a new tab)">
                   <svg aria-hidden="true" width="16" height="18" viewBox="0 0 20 22" fill="#ff6719">
                     <path d="M0 0h20v2.5H0zM0 5h20v2.5H0zM0 10h20v12L10 16.4 0 22z"/>
                   </svg>
@@ -23,7 +24,7 @@
                   <img src="{{ link.substack_icon | relative_url }}" alt="" width="84" height="84">
                 </a>
               {% else %}
-                <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
+                <a href="{{ domain }}{{ link.url }}" tabindex="0">{{ link.title }}</a>
               {% endif %}
             </li>
           {% endfor %}
