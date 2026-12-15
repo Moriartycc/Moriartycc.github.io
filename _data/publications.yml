@@ -158,7 +158,7 @@ years:
             self: true
           - name: J. Duchi
           - name: D. Levy
-        venue: "Accepted to Mathematics of Operations Research, 2026"
+        venue: "Accepted to Mathematics of Operations Research, 2025"
         abstract: >-
           We study how constraint and gradient geometry determine the computational and statistical limits of stochastic optimization. Diagonally preconditioned stochastic gradient methods are minimax optimal for quadratically convex constraints, while departures from quadratic convexity quantify when nonlinear updates such as mirror descent are needed; the results include \(\ell_p\)-balls with \(p<2\).
         pdf_url: https://arxiv.org/pdf/1909.10455
