@@ -5,6 +5,7 @@ const panel = document.getElementById('topic-papers');
 const title = panel.querySelector('h2');
 const list = panel.querySelector('.topic-papers__list');
 const mapHost = map.querySelector('#vos-keyword-map');
+const themeSelect = map.querySelector('#vos-term-select');
 const cards = [...list.querySelectorAll('[data-paper-topics]')];
 const byId = new Map(cards.map(card => [card.dataset.paperId, card]));
 const revision = new URL(import.meta.url).search;
@@ -45,6 +46,7 @@ let activeStar;
 let leaveTimer;
 let pendingDive;
 let usingKeyboard = false;
+let layoutPending = false;
 for (const button of list.querySelectorAll('.publication-link--dive')) {
   button.hidden = false;
   button.addEventListener('pointerenter', e => {
@@ -65,14 +67,19 @@ for (const button of list.querySelectorAll('.publication-link--dive')) {
 if (location.hash.startsWith('#deep-dive-')) prepare();
 
 function positionSource() {
-  if (!selected || reading()) return;
+  if (!selected) return;
+  if (reading()) {
+    layoutPending = true;
+    return;
+  }
+  layoutPending = false;
   const top = document.querySelector('.masthead').getBoundingClientRect().bottom;
   const mobile = stacked.matches && !activeStar?.pointer;
   const floating = selected === map && !mobile;
   panel.classList.toggle('is-floating', floating);
   if (floating) {
     // Anchor beside the pointer, leaving a short path into the scrollable list.
-    const sky = map.querySelector('#vos-keyword-map svg').getBoundingClientRect();
+    const sky = (mapHost.querySelector('svg') || themeSelect).getBoundingClientRect();
     const x = activeStar.pointer?.x ?? sky.left + sky.width * activeStar.x;
     let y = activeStar.pointer?.y ?? sky.top + sky.height * activeStar.y;
     // A rotation can restore the portrait scroll offset far below the star.
@@ -89,19 +96,35 @@ function positionSource() {
       labelX > sky.left + sky.width / 2 && innerWidth - rightEdge >= 296;
     const room = toRight ? innerWidth - rightEdge : leftEdge;
     const width = Math.min(470, innerWidth - 20, Math.max(286, room - 10));
-    const left = Math.max(10, Math.min(innerWidth - width - 10, toRight ? rightEdge : leftEdge - width));
-    if (activeStar.pointer) activeStar.pointer.edge = toRight ? left : left + width;
+    let left = Math.max(10, Math.min(innerWidth - width - 10, toRight ? rightEdge : leftEdge - width));
+    const ceiling = Math.max(60, top + 8);
+    const height = Math.min(570, innerHeight - 88);
+    let y0 = Math.max(ceiling, Math.min(innerHeight - height - 10, y - height * .40));
+    // At high zoom neither side may have enough space. Keep the trigger
+    // uncovered so the next click cannot accidentally activate a paper link.
+    const vertical = activeStar.pointer && x > left - 20 && x < left + width + 20 &&
+      (!activeStar.pointer.clicked || innerHeight >= 501);
+    panel.style.removeProperty('--papers-height');
+    if (vertical) {
+      const above = y - ceiling, below = innerHeight - y - 10;
+      const available = Math.min(height, Math.max(above, below) - 22);
+      left = (innerWidth - width) / 2;
+      y0 = above > below ? y - 22 - available : y + 22;
+      panel.style.setProperty('--papers-height', available + 'px');
+    }
+    if (activeStar.pointer) {
+      activeStar.pointer.vertical = vertical;
+      activeStar.pointer.edge = vertical ? (y0 > y ? y0 : y - 22) : (toRight ? left : left + width);
+    }
     panel.style.setProperty('--papers-width', width + 'px');
     panel.style.setProperty('--papers-left', (scrollX + left) + 'px');
-    const height = Math.min(570, innerHeight - 88);
-    const y0 = Math.max(60, top + 8, Math.min(innerHeight - height - 10, y - height * .40));
     panel.style.setProperty('--papers-top', (scrollY + y0) + 'px');
     return;
   }
   const box = panel.getBoundingClientRect();
   const bottom = mobile ? box.top : innerHeight;
   if (selected === map) {
-    const sky = map.querySelector('#vos-keyword-map svg').getBoundingClientRect();
+    const sky = (mapHost.querySelector('svg') || themeSelect).getBoundingClientRect();
     const start = top + map.querySelector('.map-controls').offsetHeight;
     const y = sky.top + sky.height * activeStar.y;
     // Leave the background still if the new star and its label are already clear.
@@ -154,13 +177,19 @@ function closePapers(restoreFocus = false) {
   if (!selected) return;
   stayInPreview();
   pendingDive = null;
+  const fromNode = activeStar?.fromNode;
   activeStar = null;
+  layoutPending = false;
   panel.hidden = true;
   panel.classList.remove('is-floating');
   if (selected === map) {
     setClickSelection(false);
     map.classList.remove('is-browsing');
-    if (restoreFocus) map.querySelector('select').focus({preventScroll: true});
+    if (restoreFocus) {
+      const node = fromNode && mapHost.querySelector('[aria-pressed="true"]');
+      (node || themeSelect).focus({preventScroll: true});
+    }
+    themeSelect.value = '';
     map.dispatchEvent(new Event('papers-closed'));
   } else {
     diamond.classList.remove('is-browsing');
@@ -202,6 +231,7 @@ function showPapers(source, label, matches, keyboard, star) {
   positionSource();
   if (keyboard) list.focus({preventScroll: true});
   if (!reduceMotion.matches && !coarse.matches) {
+    list.getAnimations?.().forEach(animation => animation.cancel());
     list.animate?.([{opacity: .45, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}],
       {duration: 170, easing: 'ease-out'});
   }
@@ -220,6 +250,7 @@ map.addEventListener('theme-papers', ({detail}) => {
     // Promote the existing preview without resetting its scroll or open abstracts.
     stayInPreview();
     activeStar.pointer.clicked = true;
+    if (activeStar.pointer.vertical && innerHeight < 501) positionSource();
     setClickSelection(true);
     return;
   }
@@ -242,6 +273,10 @@ panel.querySelector('header').addEventListener('click', event => {
 });
 list.addEventListener('keydown', event => {
   if (!activeStar || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === ' ' && event.target === list && atLimit(!event.shiftKey)) {
+    event.preventDefault();
+    return;
+  }
   const down = ['PageDown', 'End', 'ArrowDown'].includes(event.key);
   const up = ['PageUp', 'Home', 'ArrowUp'].includes(event.key);
   if ((down || up) && atLimit(down)) event.preventDefault();
@@ -266,8 +301,9 @@ document.addEventListener('pointermove', event => {
   if (panel.contains(event.target) || event.target.closest('.vos-node-wrap, .vos-label') ||
       Math.hypot(event.clientX - anchor.x, event.clientY - anchor.y) < 18) return stayInPreview();
   // Give slower pointers time to cross the label-sized gap in either direction.
-  const progress = (event.clientX - anchor.x) / (anchor.edge - anchor.x);
-  if (progress > 0 && progress < 1 && Math.abs(event.clientY - anchor.y) < 120) {
+  const dx = event.clientX - anchor.x, dy = event.clientY - anchor.y;
+  const progress = anchor.vertical ? dy / (anchor.edge - anchor.y) : dx / (anchor.edge - anchor.x);
+  if (progress > 0 && progress < 1 && Math.abs(anchor.vertical ? dx : dy) < 120) {
     stayInPreview();
     leavePreview(650);
   } else leavePreview();
@@ -282,15 +318,54 @@ window.addEventListener('wheel', event => {
 let width = innerWidth;
 window.addEventListener('resize', () => {
   if (width !== innerWidth || !stacked.matches || panel.classList.contains('is-floating')) {
-    if (activeStar?.pointer && !reading()) closePapers();
-    else positionSource();
+    if (activeStar?.pointer) {
+      if (!activeStar.pointer.clicked && !reading()) {
+        closePapers();
+        width = innerWidth;
+        return;
+      }
+      // A pointer in the previous viewport is no longer a useful anchor.
+      activeStar.pointer = null;
+      map.classList.add('is-browsing');
+    }
+    positionSource();
   }
   width = innerWidth;
 }, {passive: true});
+
+// A reader may have hidden the map during rotation. Restore the panel only
+// after its reader has released scroll lock and restored the page position.
+const readerLayout = new MutationObserver(() => {
+  if (!layoutPending || reading()) return;
+  requestAnimationFrame(() => {
+    if (!layoutPending || reading()) return;
+    positionSource();
+    const focus = document.activeElement;
+    if (list.contains(focus) && focus !== list) {
+      const item = focus.getBoundingClientRect(), frame = list.getBoundingClientRect();
+      if (item.top < frame.top || item.bottom > frame.bottom) {
+        list.scrollTop += item.top - frame.top - (frame.height - item.height) / 2;
+      }
+    }
+  });
+});
+for (const el of [document.documentElement, document.body]) {
+  readerLayout.observe(el, {attributes:true, attributeFilter:['class']});
+}
+if ('IntersectionObserver' in window) {
+  // Scrolling the page away must not leave the map routing wheel events
+  // to a list that can no longer be seen.
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting || !activeStar || layoutPending || reading() ||
+        !panel.classList.contains('is-floating')) return;
+    const bounds = panel.getBoundingClientRect();
+    if (bounds.bottom <= 0 || bounds.top >= innerHeight) closePapers();
+  }).observe(panel);
+}
 // The PDF reader and Deep Dives live outside the panel and manage their own Escape.
 function dismissOutside(event) {
   if (!selected || panel.contains(event.target) || buttons.some(b => b.contains(event.target))) return;
-  if (!event.target.closest('[data-pdf-reader], dialog, #vos-term-select, .vos-node-wrap, .vos-label')) closePapers();
+  if (!event.target.closest('[data-pdf-reader], dialog, #theme-toggle, #vos-term-select, .vos-node-wrap, .vos-label')) closePapers();
 }
 document.addEventListener('click', dismissOutside);
 // WebKit can omit click on plain page backgrounds. Scrolling cancels the pointer.
@@ -317,14 +392,43 @@ function loadD3() {
 }
 
 async function startMap() {
+  const {papers, families, concepts} = JSON.parse(map.querySelector('script[type="application/json"]').textContent);
+  const themes = concepts.filter(c => c.kind === 'theme').sort((a,b) => a.label.localeCompare(b.label));
+  // The dropdown and the animated map share the same ordered paper IDs.
+  themeSelect.add(new Option('Show all themes', ''));
+  for (const theme of themes) {
+    const scores = theme.paper_scores;
+    theme.paperIds = papers.filter(p => scores[p.id] >= .12)
+      .sort((a,b) => scores[b.id]-scores[a.id] || b.year-a.year || a.id.localeCompare(b.id))
+      .map(p => p.id);
+    themeSelect.add(new Option(theme.label, theme.label));
+  }
+  // Allow a selection even before the visualization finishes downloading.
+  const selectWithoutMap = () => {
+    const theme = themes.find(t => t.label === themeSelect.value);
+    if (!theme) return closePapers();
+    map.dispatchEvent(new CustomEvent('theme-papers', {detail:{
+      title:theme.label, paperIds:theme.paperIds, x:.5, y:.5, labelX:.5, labelHalfWidth:0
+    }}));
+  };
+  themeSelect.onchange = selectWithoutMap;
+  let timer;
   try {
-    const [{initializeResearchThemeMap}, d3] = await Promise.all([
-      import('./research-theme-map.js' + revision), loadD3()
+    const [{initializeResearchThemeMap}, d3] = await Promise.race([
+      Promise.all([import('./research-theme-map.js' + revision), loadD3()]),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('Map loading timed out')), 12000);
+      })
     ]);
-    initializeResearchThemeMap(map, d3);
+    initializeResearchThemeMap(map, d3, {papers, families, concepts});
   } catch (error) {
-    console.error('Unable to load the research map', error);
-    map.querySelector('#vos-selection').textContent = 'The research map could not load. Please refresh to try again.';
+    console.warn('Using the theme selector without the animation', error);
+    mapHost.closest('.map-shell').hidden = true;
+    map.querySelector('#vos-selection').textContent = 'Choose a research theme above to browse its papers.';
+    themeSelect.onchange = selectWithoutMap;
+    if (activeStar) positionSource();
+  } finally {
+    clearTimeout(timer);
   }
 }
 if ('IntersectionObserver' in window) {

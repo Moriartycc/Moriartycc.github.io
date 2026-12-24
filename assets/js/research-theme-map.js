@@ -1,4 +1,4 @@
-export function initializeResearchThemeMap(root, d3) {
+export function initializeResearchThemeMap(root, d3, {papers, families, concepts}) {
   const css = name => {
     const probe = document.createElement('span');
     probe.style.cssText = `display:none;color:var(${name})`;
@@ -14,7 +14,6 @@ export function initializeResearchThemeMap(root, d3) {
   root.dataset.systemSeed = entropy[0].toString(16).padStart(8,'0');
   const seededRandom = salt => d3.randomLcg((loadSeed + salt*.61803398875) % 1);
 
-  const {papers, families, concepts} = JSON.parse(root.querySelector('script[type="application/json"]').textContent);
   const themeConcepts = concepts.filter(concept=>concept.kind==='theme');
   const keywordConcepts = concepts.filter(concept=>concept.kind==='keyword');
   const keywordData = keywordConcepts.map(concept=>({
@@ -56,9 +55,6 @@ export function initializeResearchThemeMap(root, d3) {
 
   const nodes = themeConcepts.map(concept => {
     const scores = concept.paper_scores;
-    const paperIds = papers.filter(p => scores[p.id] >= .12)
-      .sort((a,b) => scores[b.id]-scores[a.id] || b.year-a.year || a.id.localeCompare(b.id))
-      .map(p=>p.id);
     return {
       id:concept.label,
       labelLines:concept.lines,
@@ -66,7 +62,7 @@ export function initializeResearchThemeMap(root, d3) {
       familyWeights:concept.family_weights,
       prevalence:concept.prevalence,
       weight:d3.sum(papers,p=>scores[p.id]),
-      scores, paperIds
+      scores, paperIds:concept.paperIds
     };
   }).sort((a,b)=>b.weight-a.weight || a.id.localeCompare(b.id));
 
@@ -126,9 +122,6 @@ export function initializeResearchThemeMap(root, d3) {
   keywordData.forEach(recolorConcept);
 
   const select = document.getElementById('vos-term-select');
-  select.innerHTML = '<option value="">Show all themes</option>' + nodes
-    .slice().sort((a,b)=>a.id.localeCompare(b.id))
-    .map(d=>`<option value="${d.id}">${d.id}</option>`).join('');
 
   const legend = document.getElementById('vos-legend');
   const shortFamilyLabel = {
@@ -148,7 +141,7 @@ export function initializeResearchThemeMap(root, d3) {
   const legendItems=d3.select(legend).selectAll('.legend-item').data(families);
 
   const selectionText = document.getElementById('vos-selection');
-  let currentSelection = '';
+  let currentSelection = select.value;
   const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
   let shapeAnimationFrame = 0;
   let animationVisibilityObserver = null;
@@ -229,9 +222,17 @@ export function initializeResearchThemeMap(root, d3) {
     applyHighlight(theme);
   }
 
-  let hoverTimer;
-  function renderMap() {
+  let hoverTimer, pendingTheme='';
+  function cancelHover() {
     clearTimeout(hoverTimer);
+    pendingTheme='';
+  }
+  document.addEventListener('keydown', event=>{
+    if (event.key==='Escape') cancelHover();
+  });
+  window.addEventListener('blur',cancelHover);
+  function renderMap() {
+    cancelHover();
     cancelAnimationFrame(shapeAnimationFrame);
     shapeAnimationFrame=0;
     readerObserver?.disconnect();
@@ -411,12 +412,7 @@ export function initializeResearchThemeMap(root, d3) {
 
     /* Only real pointer motion should change a hover. Animated nodes can pass
        under a stationary pointer and generate spurious pointerenter events. */
-    let pendingTheme='';
     let lastTouch=-Infinity;
-    function cancelHover() {
-      clearTimeout(hoverTimer);
-      pendingTheme='';
-    }
     const themePosition=d=>({
       x:d.targetBaseX/width, y:d.targetBaseY/height,
       labelX:d.targetLabelX/width, labelHalfWidth:d.labelWidth*.6+14
@@ -428,6 +424,7 @@ export function initializeResearchThemeMap(root, d3) {
       focusNode(d,hover);
       root.dispatchEvent(new CustomEvent('theme-papers',{detail:{
         title:d.id, paperIds:d.paperIds, keyboard:event.type==='keydown',
+        fromNode:event.type!=='change',
         ...themePosition(d),
         pointer:hover ? {x:event.clientX,y:event.clientY,clicked:event.type==='click'} : null
       }}));
@@ -811,7 +808,6 @@ export function initializeResearchThemeMap(root, d3) {
   renderMap();
   if (motionPreference.addEventListener) motionPreference.addEventListener('change',renderMap);
   else motionPreference.addListener(renderMap);
-  showSelection('');
   const mapHost=document.getElementById('vos-keyword-map');
   const scheduleResizeRender=nextWidth=>{
     if (Math.abs(nextWidth-lastRenderedWidth)<2) return;

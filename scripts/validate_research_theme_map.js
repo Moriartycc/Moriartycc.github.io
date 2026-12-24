@@ -52,6 +52,13 @@ for (const name of ['research-theme-map.js', 'topic-papers.js']) {
 // Optionally verify the production Jekyll output, including Liquid serialization.
 if (process.argv[2]) {
   const html = fs.readFileSync(process.argv[2], 'utf8');
+  // Production HTML compression can collapse line breaks in inline scripts.
+  // Parse the rendered scripts without executing them.
+  const {Script} = require('node:vm');
+  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (!body.trim() || /\btype\s*=/.test(attrs) && !/javascript/i.test(attrs)) continue;
+    new Script(body, {filename: process.argv[2]});
+  }
   const payload = html.split('id="research-keyword-previews"')[1]?.match(/<script type="application\/json">([\s\S]*?)<\/script>/);
   if (!payload) fail('Missing research map JSON.');
   const rendered = JSON.parse(payload[1]);

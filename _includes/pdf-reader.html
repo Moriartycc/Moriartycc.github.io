@@ -33,24 +33,24 @@
       <div class="publication-pdf-reader__page-stage">
         <div class="publication-pdf-reader__pages" data-pdf-reader-pages></div>
       </div>
-      <nav class="publication-pdf-reader__page-controls" aria-label="PDF page and zoom controls" data-pdf-reader-page-controls hidden>
-        <button type="button" data-pdf-reader-previous aria-label="Previous page" title="Previous page">
-          <i class="fas fa-fw fa-chevron-left" aria-hidden="true"></i>
-        </button>
-        <span data-pdf-reader-page-status aria-live="polite">Page 1 / 1</span>
-        <button type="button" data-pdf-reader-next aria-label="Next page" title="Next page">
-          <i class="fas fa-fw fa-chevron-right" aria-hidden="true"></i>
-        </button>
-        <span class="publication-pdf-reader__page-divider" aria-hidden="true"></span>
-        <button type="button" data-pdf-reader-zoom-out aria-label="Zoom out" title="Zoom out">
-          <i class="fas fa-fw fa-minus" aria-hidden="true"></i>
-        </button>
-        <span data-pdf-reader-zoom-status aria-live="polite">100%</span>
-        <button type="button" data-pdf-reader-zoom-in aria-label="Zoom in" title="Zoom in">
-          <i class="fas fa-fw fa-plus" aria-hidden="true"></i>
-        </button>
-      </nav>
     </div>
+    <nav class="publication-pdf-reader__page-controls" aria-label="PDF page and zoom controls" data-pdf-reader-page-controls hidden>
+      <button type="button" data-pdf-reader-previous aria-label="Previous page" title="Previous page">
+        <i class="fas fa-fw fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <span data-pdf-reader-page-status aria-live="polite">Page 1 / 1</span>
+      <button type="button" data-pdf-reader-next aria-label="Next page" title="Next page">
+        <i class="fas fa-fw fa-chevron-right" aria-hidden="true"></i>
+      </button>
+      <span class="publication-pdf-reader__page-divider" aria-hidden="true"></span>
+      <button type="button" data-pdf-reader-zoom-out aria-label="Zoom out" title="Zoom out">
+        <i class="fas fa-fw fa-minus" aria-hidden="true"></i>
+      </button>
+      <span data-pdf-reader-zoom-status aria-live="polite">100%</span>
+      <button type="button" data-pdf-reader-zoom-in aria-label="Zoom in" title="Zoom in">
+        <i class="fas fa-fw fa-plus" aria-hidden="true"></i>
+      </button>
+    </nav>
   </div>
 </div>
 
@@ -84,6 +84,7 @@
     let readerLabel = 'Full-Text';
     let pdfDocument = null;
     let pdfLoadingTask = null;
+    let pendingRelease = null;
     let pageElements = [];
     let pageMetrics = [];
     const renderTasks = new Map();
@@ -112,12 +113,18 @@
 
     const updatePageControls = () => {
       const pageCount = pdfDocument?.numPages || 1;
+      const focused = document.activeElement;
       previousButton.disabled = !pdfDocument || currentPage <= 1;
       nextButton.disabled = !pdfDocument || currentPage >= pageCount;
       zoomOutButton.disabled = zoomLevel <= 0.75;
       zoomInButton.disabled = zoomLevel >= 2;
       pageStatus.textContent = `Page ${currentPage} / ${pageCount}`;
       zoomStatus.textContent = `${Math.round(zoomLevel * 100)}%`;
+      if (!reader.hidden && pageControls.contains(focused) && focused.disabled) {
+        const other = focused === previousButton ? nextButton : focused === nextButton ? previousButton :
+          focused === zoomInButton ? zoomOutButton : zoomInButton;
+        (other.disabled ? closeButton : other).focus({preventScroll: true});
+      }
     };
 
     const defaultPageMetrics = () => pageMetrics.find(Boolean) || { width: 612, height: 792 };
@@ -265,11 +272,18 @@
       currentPage = pageNumber;
       updatePageControls();
       renderPageWindow(currentPage);
-      pageElement.scrollIntoView({ block: 'start', inline: 'center', behavior });
+      const page = pageElement.getBoundingClientRect();
+      const frame = viewport.getBoundingClientRect();
+      viewport.scrollTo({
+        top: viewport.scrollTop + page.top - frame.top,
+        left: viewport.scrollLeft + page.left - frame.left + (page.width - viewport.clientWidth) / 2,
+        behavior
+      });
     };
 
     const refreshPageLayout = () => {
       if (!pdfDocument) return;
+      const page = currentPage;
       renderGeneration += 1;
       renderTasks.forEach(task => task.cancel());
       renderTasks.clear();
@@ -278,24 +292,36 @@
         setPageSize(pageElement, pageMetrics[index] || defaultPageMetrics());
         addPagePlaceholder(pageElement, index + 1);
       });
-      renderPageWindow(currentPage);
-      window.requestAnimationFrame(() => scrollToPage(currentPage, 'auto'));
+      scrollToPage(page, 'instant');
     };
 
-    const clearDocument = async () => {
+    /* A fast close/reopen can interrupt PDF.js while its worker is starting.
+       Allow one in-flight load to be reclaimed, with a bounded wait on slow links. */
+    const releaseLoadingTask = task => {
+      const release = () => {
+        if (!task.timer) return;
+        if (pendingRelease === task) pendingRelease = null;
+        clearTimeout(task.timer);
+        task.timer = null;
+        task.request.destroy().catch(() => {});
+      };
+      pendingRelease = task;
+      task.timer = setTimeout(release, 1500);
+      task.request.promise.then(release, release);
+    };
+
+    const clearDocument = () => {
       documentSequence += 1;
       renderGeneration += 1;
       renderTasks.forEach(task => task.cancel());
       renderTasks.clear();
       renderRequests.clear();
-      if (pdfLoadingTask) {
-        await pdfLoadingTask.destroy().catch(() => {});
-        pdfLoadingTask = null;
-      }
-      if (pdfDocument) {
-        await pdfDocument.destroy().catch(() => {});
-        pdfDocument = null;
-      }
+      /* Detach before cleanup. A previous PDF may finish closing after
+         another paper has already opened in the same reader. */
+      if (pdfLoadingTask) releaseLoadingTask(pdfLoadingTask);
+      pdfDocument?.destroy().catch(() => {});
+      pdfLoadingTask = null;
+      pdfDocument = null;
       if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
       scrollFrame = null;
       pagesContainer.replaceChildren();
@@ -309,18 +335,22 @@
     };
 
     const loadDocument = async pdfUrl => {
-      await clearDocument();
-      const sequence = ++documentSequence;
+      clearDocument();
+      const sequence = documentSequence;
       loading.hidden = false;
       try {
         const pdfjsLib = await loadPdfJs();
         if (sequence !== documentSequence) return;
-        pdfLoadingTask = pdfjsLib.getDocument({ url: pdfUrl });
-        const loadedDocument = await pdfLoadingTask.promise;
-        if (sequence !== documentSequence) {
-          await loadedDocument.destroy().catch(() => {});
-          return;
+        if (pendingRelease?.url === pdfUrl) {
+          clearTimeout(pendingRelease.timer);
+          pendingRelease.timer = null;
+          pdfLoadingTask = pendingRelease;
+          pendingRelease = null;
+        } else {
+          pdfLoadingTask = {url: pdfUrl, request: pdfjsLib.getDocument({url: pdfUrl})};
         }
+        const loadedDocument = await pdfLoadingTask.request.promise;
+        if (sequence !== documentSequence) return;
         pdfDocument = loadedDocument;
         pdfLoadingTask = null;
         eyebrow.textContent = `${readerLabel} · ${pdfDocument.numPages} pages`;
@@ -346,7 +376,7 @@
         renderPageWindow(1);
       } catch (error) {
         if (sequence !== documentSequence) return;
-        pdfLoadingTask = null;
+        clearDocument();
         loading.hidden = true;
         errorMessage.hidden = false;
       }
@@ -369,11 +399,12 @@
       reader.hidden = true;
       reader.classList.remove('is-reader-maximized');
       document.body.classList.remove('publication-pdf-reader-open');
-      await clearDocument();
+      clearDocument();
+      updateFullscreenControl();
       readerLabel = 'Full-Text';
       eyebrow.textContent = 'Full-Text';
       loading.hidden = false;
-      returnFocus?.focus();
+      returnFocus?.focus({preventScroll: true});
       returnFocus = null;
     };
 
@@ -440,10 +471,18 @@
       resizeTimer = window.setTimeout(refreshPageLayout, 180);
     }, { passive: true });
     viewport.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    /* Keep the backdrop in place through pointerup so the same gesture
+       cannot dismiss the paper list behind the reader. */
+    let pressedBackdrop = false;
     reader.addEventListener('pointerdown', event => {
-      if (event.target === reader) closeReader();
+      pressedBackdrop = event.target === reader;
     });
-    reader.addEventListener('keydown', event => {
+    reader.addEventListener('click', event => {
+      if (pressedBackdrop && event.target === reader) closeReader();
+      pressedBackdrop = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (reader.hidden) return;
       if (event.key === 'Escape' && reader.classList.contains('is-reader-maximized') && !document.fullscreenElement) {
         event.preventDefault();
         reader.classList.remove('is-reader-maximized');
@@ -461,7 +500,10 @@
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable.at(-1);
-      if (event.shiftKey && document.activeElement === first) {
+      if (!reader.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {

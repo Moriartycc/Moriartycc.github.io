@@ -48,5 +48,11 @@ bundle install
 bundle exec jekyll serve
 ```
 
+To run the optional starmap browser checks, install Playwright and its Chromium,
+Firefox and WebKit browsers in a development environment. Run
+`node scripts/check_starmap.js http://127.0.0.1:4000/` or substitute the deployed
+homepage URL. Set `CHROME_CHANNEL=chrome` to use installed Chrome for Chromium
+checks. The site itself has no Playwright dependency.
+
 Generated directories such as `_site`, `tmp`, `.sass-cache`, and `vendor` are ignored
 and should not be committed.

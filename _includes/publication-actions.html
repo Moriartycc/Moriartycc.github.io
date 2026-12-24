@@ -55,14 +55,20 @@
 
       toggle.addEventListener('click', () => {
         const pinned = card.classList.toggle('is-abstract-pinned');
-        if (pinned) open();
-        else close();
+        if (pinned) {
+          /* WebKit can leave focus on the page. Route the first Escape
+             to this abstract, then to the paper list. */
+          toggle.focus({preventScroll: true});
+          open();
+        } else close();
       });
 
-      toggle.addEventListener('keydown', event => {
-        if (event.key !== 'Escape') return;
+      card.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !card.classList.contains('is-abstract-open')) return;
+        if (!toggle.contains(event.target) && !panel.contains(event.target)) return;
+        event.preventDefault();
+        if (panel.contains(event.target)) toggle.focus({preventScroll: true});
         close();
-        toggle.focus();
       });
     });
   })();
