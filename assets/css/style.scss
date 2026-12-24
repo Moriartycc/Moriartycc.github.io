@@ -1496,6 +1496,12 @@ body.publication-pdf-reader-open {
     transition: none;
   }
 
+  /* Touch previews open instantly. Skip laying out collapsed text and
+     equations until the reader opens an abstract. */
+  .topic-papers .publication-card:not(.dv-keep) .publication-card__abstract[aria-hidden="true"] {
+    display: none;
+  }
+
   .publication-card:hover {
     transform: none;
   }
