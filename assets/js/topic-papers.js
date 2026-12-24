@@ -4,6 +4,7 @@ const buttons = [...diamond.querySelectorAll('button[data-topic]')];
 const panel = document.getElementById('topic-papers');
 const title = panel.querySelector('h2');
 const list = panel.querySelector('.topic-papers__list');
+const mapHost = map.querySelector('#vos-keyword-map');
 const cards = [...list.querySelectorAll('[data-paper-topics]')];
 const byId = new Map(cards.map(card => [card.dataset.paperId, card]));
 const revision = new URL(import.meta.url).search;
@@ -118,6 +119,37 @@ function positionSource() {
   }
 }
 
+// Keep native scrolling within the list. Some browsers chain input to the
+// document at its limits, even with overscroll-behavior: contain.
+function atLimit(down) {
+  return down ? list.scrollTop + list.clientHeight >= list.scrollHeight - 1 : list.scrollTop <= 0;
+}
+
+function scrollPapers(event) {
+  if (!activeStar || !event.cancelable || event.ctrlKey || event.metaKey || event.shiftKey ||
+      !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY) || reading()) return;
+  if (list.contains(event.target)) {
+    if (atLimit(event.deltaY > 0)) event.preventDefault();
+    return;
+  }
+  // Forward wheel input over the header or a click-selected map to the list.
+  const scale = event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? list.clientHeight :
+    event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 20 : 1;
+  event.preventDefault();
+  stayInPreview();
+  list.scrollTop += event.deltaY * scale;
+}
+
+function setClickSelection(enabled) {
+  map.classList.toggle('has-click-selection', enabled);
+  if (enabled) {
+    mapHost.addEventListener('wheel', scrollPapers, {passive: false});
+    list.focus({preventScroll: true});
+  } else {
+    mapHost.removeEventListener('wheel', scrollPapers);
+  }
+}
+
 function closePapers(restoreFocus = false) {
   if (!selected) return;
   stayInPreview();
@@ -126,6 +158,7 @@ function closePapers(restoreFocus = false) {
   panel.hidden = true;
   panel.classList.remove('is-floating');
   if (selected === map) {
+    setClickSelection(false);
     map.classList.remove('is-browsing');
     if (restoreFocus) map.querySelector('select').focus({preventScroll: true});
     map.dispatchEvent(new Event('papers-closed'));
@@ -182,8 +215,17 @@ buttons.forEach(button => button.addEventListener('click', event => {
 }));
 map.addEventListener('theme-papers', ({detail}) => {
   if (!detail) return closePapers();
+  const clicked = !!detail.pointer?.clicked;
+  if (clicked && activeStar?.pointer && activeStar.title === detail.title) {
+    // Promote the existing preview without resetting its scroll or open abstracts.
+    stayInPreview();
+    activeStar.pointer.clicked = true;
+    setClickSelection(true);
+    return;
+  }
   const matches = detail.paperIds.map(id => byId.get(id)).filter(Boolean);
   showPapers(map, detail.title, matches, detail.keyboard, detail);
+  setClickSelection(clicked);
 });
 map.addEventListener('theme-position', ({detail}) => {
   if (!activeStar || activeStar.pointer) return;
@@ -194,9 +236,19 @@ map.addEventListener('theme-position', ({detail}) => {
   });
 });
 panel.querySelector('.topic-papers__close').addEventListener('click', () => closePapers(true));
+panel.addEventListener('wheel', scrollPapers, {passive: false});
+panel.querySelector('header').addEventListener('click', event => {
+  if (activeStar && !event.target.closest('button')) list.focus({preventScroll: true});
+});
+list.addEventListener('keydown', event => {
+  if (!activeStar || event.ctrlKey || event.metaKey || event.altKey) return;
+  const down = ['PageDown', 'End', 'ArrowDown'].includes(event.key);
+  const up = ['PageUp', 'Home', 'ArrowUp'].includes(event.key);
+  if ((down || up) && atLimit(down)) event.preventDefault();
+});
 // A short grace period bridges the gap between the moving SVG target and the panel.
 function leavePreview(delay = 320) {
-  if (!activeStar?.pointer || leaveTimer || reading()) return;
+  if (!activeStar?.pointer || activeStar.pointer.clicked || leaveTimer || reading()) return;
   leaveTimer = setTimeout(() => {
     leaveTimer = null;
     if (activeStar?.pointer && !reading() && !pendingDive && !panel.matches(':hover') &&
@@ -208,7 +260,7 @@ function stayInPreview() {
   leaveTimer = null;
 }
 document.addEventListener('pointermove', event => {
-  if (!activeStar?.pointer || event.pointerType !== 'mouse') return;
+  if (!activeStar?.pointer || activeStar.pointer.clicked || event.pointerType !== 'mouse') return;
   usingKeyboard = false;
   const anchor = activeStar.pointer;
   if (panel.contains(event.target) || event.target.closest('.vos-node-wrap, .vos-label') ||

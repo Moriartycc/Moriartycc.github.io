@@ -429,12 +429,14 @@ export function initializeResearchThemeMap(root, d3) {
       root.dispatchEvent(new CustomEvent('theme-papers',{detail:{
         title:d.id, paperIds:d.paperIds, keyboard:event.type==='keydown',
         ...themePosition(d),
-        pointer:hover ? {x:event.clientX,y:event.clientY} : null
+        pointer:hover ? {x:event.clientX,y:event.clientY,clicked:event.type==='click'} : null
       }}));
     }
 
     function preview(event,d) {
       if (event.pointerType!=='mouse'||event.buttons||pendingTheme===d.id||performance.now()-lastTouch<600) return;
+      // Crossing another moving star on the way to a clicked list must not replace it.
+      if (root.classList.contains('has-click-selection')) return;
       cancelHover();
       if (currentSelection===d.id) return;
       pendingTheme=d.id;
@@ -460,7 +462,7 @@ export function initializeResearchThemeMap(root, d3) {
         },{passive:false})
         .on('click',(event,d)=>{
           event.stopPropagation();
-          if (performance.now()-lastTouch<600 || (event.detail && currentSelection===d.id)) return;
+          if (performance.now()-lastTouch<600) return;
           chooseTheme(event,d);
         });
     }
