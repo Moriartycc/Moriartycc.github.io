@@ -26,6 +26,7 @@ layout: compress
     {% include masthead.html %}
 
     {{ content }}
+    {% if page.url == "/" %}{% include topic-papers.html %}{% endif %}
 
     <div class="page__footer">
       <footer>

@@ -1,0 +1,72 @@
+<script>
+  (() => {
+    const cards = [...document.querySelectorAll('[data-abstract-card]')];
+    if (!cards.length) return;
+
+    const typesetAbstract = panel => {
+      if (panel.dataset.mathTypeset === 'true' || panel.querySelector('mjx-container')) return;
+      const render = () => {
+        if (!window.MathJax?.typesetPromise) return false;
+        window.MathJax.typesetPromise([panel]).then(() => {
+          panel.dataset.mathTypeset = 'true';
+        }).catch(() => {});
+        return true;
+      };
+      if (!render()) window.addEventListener('load', render, { once: true });
+    };
+
+    cards.forEach(card => {
+      const toggle = card.querySelector('.publication-abstract-toggle');
+      const panel = card.querySelector('.publication-card__abstract');
+      if (!toggle || !panel) return;
+
+      const open = () => {
+        card.classList.add('is-abstract-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        typesetAbstract(panel);
+      };
+
+      const close = () => {
+        card.classList.remove('is-abstract-open');
+        card.classList.remove('is-abstract-pinned');
+        toggle.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+      };
+
+      card.addEventListener('reset-abstract', close);
+      card.querySelectorAll('.publication-abstract-toggle, .publication-link--dive').forEach(trigger => {
+        trigger.addEventListener('pointerenter', event => {
+          if (event.pointerType === 'mouse') open();
+        });
+        trigger.addEventListener('focus', () => {
+          if (trigger.matches(':focus-visible')) open();
+        });
+      });
+
+      card.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse') return;
+        if (!card.classList.contains('is-abstract-pinned')) close();
+      });
+
+      card.addEventListener('focusout', event => {
+        if (!card.contains(event.relatedTarget) && !card.classList.contains('is-abstract-pinned')) close();
+      });
+
+      toggle.addEventListener('click', () => {
+        const pinned = card.classList.toggle('is-abstract-pinned');
+        if (pinned) open();
+        else close();
+      });
+
+      toggle.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        close();
+        toggle.focus();
+      });
+    });
+  })();
+</script>
+
+{% include pdf-reader.html %}
+<link rel="stylesheet" href="{{ '/assets/css/spectral-dive.css' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}">

@@ -1,0 +1,19 @@
+<aside id="topic-papers" class="topic-papers page__content" hidden aria-labelledby="topic-papers-title"
+       data-dives="{{ '/assets/paper-dives.html' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}"
+       data-publications="{{ '/publications/' | relative_url }}">
+  <header>
+    <h2 id="topic-papers-title" aria-live="polite"></h2>
+    <button type="button" class="topic-papers__close" aria-label="Close papers">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </header>
+  <div class="topic-papers__list" tabindex="0" role="region" aria-labelledby="topic-papers-title">
+    {% for year_group in site.data.publications.years %}
+      {% for paper in year_group.papers %}
+        {% include publication-card.html %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+</aside>
+{% include publication-actions.html %}
+<script type="module" src="{{ '/assets/js/topic-papers.js' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}"></script>

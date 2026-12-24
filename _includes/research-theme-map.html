@@ -29,9 +29,9 @@
     #research-keyword-previews .map-host { width: 100%; min-height: 560px; }
     #research-keyword-previews .map-controls { margin-bottom: 8px; }
     #research-keyword-previews .map-controls .form-label { min-width: min(100%, 320px); }
-    #research-keyword-previews .map-controls .form-select { width: min(100%, 360px); color: var(--foreground); background: linear-gradient(145deg, var(--glass-specular, rgba(255,255,255,.2)), transparent 42%), var(--glass-card-fill, var(--background)); border: 1px solid var(--glass-edge, var(--border)); border-radius: 10px; box-shadow: inset 0 1px 0 var(--glass-specular, rgba(255,255,255,.16)), 0 8px 20px color-mix(in srgb, var(--foreground) 7%, transparent); color-scheme: light dark; }
+    #research-keyword-previews .map-controls .form-select { width: min(100%, 360px); color: var(--foreground); background: linear-gradient(145deg, var(--glass-specular, rgba(255,255,255,.2)), transparent 42%), var(--glass-card-fill, var(--background)); border: 1px solid var(--glass-edge, var(--border)); border-radius: 10px; box-shadow: inset 0 1px 0 var(--glass-specular, rgba(255,255,255,.16)), 0 8px 20px color-mix(in srgb, var(--foreground) 7%, transparent); color-scheme: light; }
     html[data-theme="dark"] #research-keyword-previews .map-controls .form-select,
-    html[data-theme="dark"] #research-keyword-previews .map-controls .form-select option { color: #edf3f7; background-color: #263d54; border-color: #4c6b85; }
+    html[data-theme="dark"] #research-keyword-previews .map-controls .form-select option { color-scheme: dark; color: #edf3f7; background-color: #263d54; border-color: #4c6b85; }
     #research-keyword-previews .selected-line { color: var(--muted-foreground); min-height: 28px; margin-top: 6px; }
     #research-keyword-previews .selected-line strong { color: var(--foreground); font-weight: 500; }
     #research-keyword-previews .paper-link, #research-keyword-previews .tooltip a { white-space: nowrap; font-size: 11px; }
@@ -46,21 +46,11 @@
     #research-keyword-previews .tooltip { display: none; position: absolute; top: 0; left: 0; z-index: 20; width: min(340px, calc(100% - 8px)); padding: 9px 11px; border: 1px solid var(--glass-edge, var(--border)); border-radius: 12px; background: linear-gradient(145deg, var(--glass-specular, rgba(255,255,255,.18)), transparent 32%), var(--popover); color: var(--popover-foreground); box-shadow: inset 0 1px 0 var(--glass-specular, rgba(255,255,255,.18)), 0 16px 36px color-mix(in srgb, var(--foreground) 15%, transparent); cursor: pointer; pointer-events: none; opacity: 0; visibility: hidden; overflow-wrap: anywhere; will-change: transform; }
     #research-keyword-previews .tooltip::before { position: absolute; top: 0; right: 12px; left: 12px; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--viz-series-1) 70%, white), transparent); content: ""; opacity: .72; }
     #research-keyword-previews .tooltip.is-visible { display: block; pointer-events: auto; opacity: 1; visibility: visible; }
-    #research-keyword-previews .tooltip.is-pinned { border-color: color-mix(in srgb, var(--viz-series-1) 70%, var(--border)); transition: transform .22s cubic-bezier(.2,.72,.25,1); }
     #research-keyword-previews .tooltip-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     #research-keyword-previews .tooltip-pin-state { flex: 0 0 auto; color: var(--muted-foreground); font-size: 10px; font-weight: 500; letter-spacing: .025em; }
-    #research-keyword-previews .tooltip.is-pinned .tooltip-pin-state { color: var(--viz-series-1); }
     #research-keyword-previews .tooltip-family { color: var(--muted-foreground); margin: 2px 0 6px; }
     #research-keyword-previews .tooltip-paper { margin-top: 6px; font-size: 12px; line-height: 1.35; }
     #research-keyword-previews .paper-title { font-family: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif; font-size: 0.94em; font-weight: 500; letter-spacing: 0.005em; }
-    #research-keyword-previews .tooltip-more-group { margin-top: 7px; }
-    #research-keyword-previews .tooltip-more-toggle { display: flex; align-items: center; gap: 5px; width: 100%; padding: 3px 1px; color: var(--muted-foreground); background: transparent; border: 0; font: inherit; font-size: 11px; text-align: left; cursor: pointer; }
-    #research-keyword-previews .tooltip-more-toggle:hover, #research-keyword-previews .tooltip-more-toggle:focus-visible { color: var(--foreground); outline: none; }
-    #research-keyword-previews .tooltip-more-chevron { display: inline-block; color: var(--viz-series-1); font-size: 10px; transition: transform .18s ease; }
-    #research-keyword-previews .tooltip-more-group.is-expanded .tooltip-more-chevron { transform: rotate(90deg); }
-    #research-keyword-previews .tooltip-extra-papers { max-height: 0; padding-right: 3px; opacity: 0; visibility: hidden; overflow: hidden; transition: max-height .22s ease, opacity .16s ease; }
-    #research-keyword-previews .tooltip-more-group.is-expanded .tooltip-extra-papers { max-height: var(--tooltip-extra-height, min(58vh, 460px)); opacity: 1; visibility: visible; overflow-y: auto; scrollbar-width: thin; }
-    #research-keyword-previews .tooltip-extra-paper { padding-left: 14px; }
     #research-keyword-previews .map-shell { position: relative; contain: layout; isolation: isolate; overflow: visible; }
     #research-keyword-previews .link-particles { fill: none; stroke: var(--viz-series-1); stroke-width: 2.1; stroke-linecap: round; opacity: .78; pointer-events: none; }
     #research-keyword-previews .star-dust { fill: var(--foreground); pointer-events: none; }
@@ -99,7 +89,7 @@
       </label>
     </div>
     <div class="map-shell">
-      <div id="vos-keyword-map" class="map-host" role="img" aria-label="Network map of fourteen major research themes across {{ site.data.research_theme_scores.metadata.paper_order | size }} papers"></div>
+      <div id="vos-keyword-map" class="map-host" role="group" aria-label="Network map of fourteen major research themes across {{ site.data.research_theme_scores.metadata.paper_order | size }} papers"></div>
       <div id="vos-legend" class="legend" role="list" aria-label="Research theme family blend"></div>
       <div id="vos-tooltip" class="tooltip" role="tooltip" tabindex="-1"></div>
     </div>
@@ -302,11 +292,6 @@
       let animationVisibilityHandler = null;
       let lastRenderedWidth = 0;
       let resizeRenderTimer = null;
-      let pinnedTooltipPosition = null;
-      let pinnedTooltipAnchorPosition = null;
-      let expandTooltipAfterPin = '';
-      let expandedTooltipTheme = '';
-      let pinTooltipTheme = null;
       let keywordCloudSelection = null;
       let keywordCloudWidth = 0;
       let mapNodeWrapSelection = null;
@@ -343,7 +328,7 @@
       }
 
       function positionTooltip(event,immediate=false) {
-        if (currentSelection&&tooltip.classed('is-pinned')&&tooltip.attr('data-theme')===currentSelection) return;
+        if (currentSelection) return;
         let clientX=event?.clientX;
         let clientY=event?.clientY;
         if (!Number.isFinite(clientX)||!Number.isFinite(clientY)) {
@@ -371,45 +356,12 @@
         return match?{left:Number(match[1]),top:Number(match[2])}:null;
       }
 
-      function fitPinnedTooltip(expanded=false,extraNode=null) {
-        const tip=tooltip.node();
-        const current=tooltipPoint(tooltip.style('transform'));
-        const anchor=tooltipPoint(pinnedTooltipAnchorPosition)||current;
-        if (!anchor) {
-          const box=tip.parentElement.getBoundingClientRect();
-          placeTooltip(box.left+box.width/2,box.top+box.height/2);
-          pinnedTooltipPosition=tooltip.style('transform');
-          return;
-        }
-        const edge=12;
-        let targetHeight=tip.offsetHeight;
-        if (expanded&&extraNode) {
-          const baseHeight=Math.max(0,tip.offsetHeight-extraNode.offsetHeight);
-          const viewportAllowance=Math.max(0,window.innerHeight-edge*2-baseHeight);
-          const extraLimit=Math.min(extraNode.scrollHeight,460,viewportAllowance);
-          extraNode.style.setProperty('--tooltip-extra-height',`${extraLimit}px`);
-          targetHeight=baseHeight+extraLimit;
-        } else if (extraNode) {
-          targetHeight-=extraNode.offsetHeight;
-        }
-        const point=boundedTooltipPoint(anchor.left,anchor.top,targetHeight);
-        tooltip.style('transform',`translate3d(${point.left}px,${point.top}px,0)`);
-        pinnedTooltipPosition=tooltip.style('transform');
-      }
-
       function keepTooltipInViewport() {
         tooltipViewportFrame=0;
         const tip=tooltip.node();
         if (!tooltip.classed('is-visible')) return;
         const parentBox=tip.parentElement.getBoundingClientRect();
         if (parentBox.bottom<=0||parentBox.top>=window.innerHeight) return;
-        const group=tooltip.select('.tooltip-more-group');
-        const extraNode=group.empty()?null:group.select('.tooltip-extra-papers').node();
-        const expanded=!group.empty()&&group.classed('is-expanded');
-        if (tooltip.classed('is-pinned')) {
-          fitPinnedTooltip(expanded,extraNode);
-          return;
-        }
         const current=tooltipPoint(tooltip.style('transform'));
         if (!current) return;
         const point=boundedTooltipPoint(current.left,current.top,tip.offsetHeight);
@@ -421,70 +373,27 @@
         tooltipViewportFrame=requestAnimationFrame(keepTooltipInViewport);
       }
 
-      function setTooltipDisclosure(group,toggle,expanded) {
-        const extraNode=group.select('.tooltip-extra-papers').node();
-        const theme=tooltip.attr('data-theme')||'';
-        if (expanded) expandedTooltipTheme=theme;
-        else if (expandedTooltipTheme===theme) expandedTooltipTheme='';
-        group.classed('is-expanded',expanded);
-        toggle.attr('aria-expanded',String(expanded));
-        requestAnimationFrame(()=>fitPinnedTooltip(expanded,extraNode));
+      function hidePreview() {
+        clearTimeout(tooltipHideTimer);
+        tooltip.classed('is-visible',false).attr('tabindex','-1').attr('data-theme',null);
       }
 
-      function showPaperTooltip(event,node,preservePinnedPosition=false) {
+      function showPaperTooltip(event,node) {
         clearTimeout(tooltipHideTimer);
-        const firstThree=node.paperMatches.slice(0,3);
-        const extra=node.paperMatches.slice(3);
-        const remaining=extra.length;
-        const pinned=currentSelection===node.id;
+        const count=node.paperMatches.length;
         tooltip.html(
-          `<div class="tooltip-heading"><strong>${escapeHtml(node.id)}</strong><span class="tooltip-pin-state">${pinned?'Pinned':'Click to pin'}</span></div>`+
+          `<div class="tooltip-heading"><strong>${escapeHtml(node.id)}</strong><span class="tooltip-pin-state">View ${count} ${count===1?'paper':'papers'}</span></div>`+
           `<div class="tooltip-family">${escapeHtml(node.family)}</div>`+
-          firstThree.map(p=>`<div class="tooltip-paper">${paperLine(p)}</div>`).join('')+
-          (remaining>0
-            ? `<div class="tooltip-more-group"><button type="button" class="tooltip-more-toggle" aria-expanded="false"><span class="tooltip-more-chevron" aria-hidden="true">&#9656;</span><span>${remaining} more ${remaining===1?'paper':'papers'}</span></button><div class="tooltip-extra-papers">${extra.map(p=>`<div class="tooltip-paper tooltip-extra-paper">${paperLine(p)}</div>`).join('')}</div></div>`
-            : '')
-        ).classed('is-visible',true).classed('is-pinned',pinned).attr('tabindex','0').attr('data-theme',node.id);
-        const group=tooltip.select('.tooltip-more-group');
-        const toggle=tooltip.select('.tooltip-more-toggle');
-        if (!group.empty()) {
-          group
-            .on('pointerenter.expand',event=>{
-              if (event.pointerType==='touch'||event.pointerType==='pen') return;
-              if (currentSelection!==node.id) {
-                expandTooltipAfterPin=node.id;
-                pinTooltipTheme?.(event,node);
-                return;
-              }
-              setTooltipDisclosure(group,toggle,true);
-            });
-          toggle
-            .on('click.expand',event=>{
-              if (currentSelection!==node.id) {
-                expandTooltipAfterPin=node.id;
-                return;
-              }
-              event.preventDefault();
-              event.stopPropagation();
-              setTooltipDisclosure(group,toggle,!group.classed('is-expanded'));
-            });
-        }
-        if (preservePinnedPosition&&pinnedTooltipPosition) {
-          tooltip.style('transform',pinnedTooltipPosition);
-        } else {
-          positionTooltip(event,true);
-        }
-        if (pinned&&(expandTooltipAfterPin===node.id||expandedTooltipTheme===node.id)&&!group.empty()) {
-          if (expandTooltipAfterPin===node.id) expandTooltipAfterPin='';
-          setTooltipDisclosure(group,toggle,true);
-        }
+          node.paperMatches.slice(0,3).map(p=>`<div class="tooltip-paper">${paperLine(p)}</div>`).join('')
+        ).classed('is-visible',true).attr('tabindex','0').attr('data-theme',node.id);
+        positionTooltip(event,true);
       }
 
       function updatePaperDetails(theme) {
         if (!theme) {
           selectionText.innerHTML=coarsePointer
-            ? '<strong>All themes.</strong> Tap a node once to pin it and keep its papers open.'
-            : '<strong>All themes.</strong> Hover to preview; click a node or its paper window to pin it.';
+            ? '<strong>All themes.</strong> Tap a theme to see its papers.'
+            : '<strong>All themes.</strong> Hover to preview. Click a theme to see its papers.';
           return;
         }
         const node=nodes.find(d=>d.id===theme);
@@ -729,6 +638,7 @@
         let lastTouchPin=0;
         let touchStartPoint=null;
         function beginHover(event,d) {
+          if (currentSelection) return;
           if (event?.pointerType==='touch'||event?.pointerType==='pen') return;
           const now=performance.now();
           if (now<hoverLockUntil&&activeHoverId!==d.id) return;
@@ -764,9 +674,7 @@
           lastTouchPin=now;
           event.preventDefault?.();
           event.stopPropagation?.();
-          const touch=event.changedTouches?.[0];
-          const pointEvent=touch?{clientX:touch.clientX,clientY:touch.clientY,target:event.target}:event;
-          pinTheme(pointEvent,d);
+          pinTheme(event,d);
         }
 
         function pinFromPointer(event,d) {
@@ -781,37 +689,32 @@
         }
 
         function pinTheme(event,d) {
-          clearTimeout(tooltipHideTimer);
-          if (expandedTooltipTheme&&expandedTooltipTheme!==d.id) expandedTooltipTheme='';
+          hidePreview();
           activeHoverId=d.id;
           activeHoverTheme='';
           hoverLockUntil=0;
           showSelection(d.id);
           focusNode(d);
-          const clickedLink=event?.target?.closest?.('a');
-          if (clickedLink) {
-            tooltip.classed('is-pinned',true);
-            tooltip.select('.tooltip-pin-state').text('Pinned');
-          } else {
-            showPaperTooltip(event,d);
-          }
-          pinnedTooltipPosition=tooltip.style('transform');
-          pinnedTooltipAnchorPosition=pinnedTooltipPosition;
+          root.dispatchEvent(new CustomEvent('theme-papers', {detail:{
+            title:d.id, urls:d.paperMatches.map(p=>p.url), keyboard:event.type==='keydown', y:d.targetBaseY/height
+          }}));
         }
-        pinTooltipTheme=pinTheme;
 
         function clearPinnedTheme() {
-          clearTimeout(tooltipHideTimer);
+          hidePreview();
           activeHoverId='';
           activeHoverTheme='';
           hoverLockUntil=0;
-          pinnedTooltipPosition=null;
-          pinnedTooltipAnchorPosition=null;
-          expandedTooltipTheme='';
           showSelection('');
           focusNode(null);
-          tooltip.classed('is-visible',false).classed('is-pinned',false).attr('tabindex','-1');
         }
+
+        d3.select(root).on('papers-closed.map',clearPinnedTheme);
+        select.onchange=event=>{
+          const next=simNodes.find(d=>d.id===select.value);
+          if (next) pinTheme(event,next);
+          else root.dispatchEvent(new CustomEvent('theme-papers'));
+        };
 
         const ranked = simNodes.slice().sort((a,b)=>b.weight-a.weight);
         ranked.forEach((d,i)=>{
@@ -849,7 +752,7 @@
           .attr('class','vos-node').attr('d',d=>d.facetPath)
           .attr('data-polytope-sides',d=>d.polySides)
           .attr('fill',d=>d.blendColor).attr('fill-opacity',.72)
-          .attr('role','button').attr('tabindex',0)
+          .attr('role','button').attr('tabindex',0).attr('aria-controls','topic-papers')
           .attr('aria-pressed',d=>String(d.id===currentSelection))
           .attr('aria-label',d=>`${d.id}, connected to ${d.paperIds.length} papers`)
           .on('pointerenter',beginHover)
@@ -1069,11 +972,6 @@
           .on('touchend.touch-pin',pinFromTouch)
           .on('click',pinFromClick);
 
-        svg.on('click.clear-selection',event=>{
-          if (event.target.closest?.('.vos-node-wrap, .vos-label')) return;
-          clearPinnedTheme();
-        });
-
         function focusNode(focus) {
           const cx=width/2, cy=height/2;
           let positions=new Map(simNodes.map(d=>[d.id,{x:d.originX,y:d.originY}]));
@@ -1153,17 +1051,7 @@
         }
 
         function restoreMap() {
-          const selectedNode=simNodes.find(d=>d.id===currentSelection);
-          activeHoverId=selectedNode?.id||'';
-          activeHoverTheme='';
-          hoverLockUntil=0;
-          focusNode(selectedNode||null);
-          applyHighlight(currentSelection);
-          if (selectedNode) {
-            showPaperTooltip(null,selectedNode,true);
-          } else {
-            tooltip.classed('is-visible',false).classed('is-pinned',false).attr('tabindex','-1').attr('data-theme',null);
-          }
+          if (!currentSelection) clearPinnedTheme();
         }
         d3.select(host.parentElement).on('pointerleave.map',()=>{
           clearTimeout(tooltipHideTimer);
@@ -1172,6 +1060,7 @@
         tooltip
           .on('pointerenter',()=>clearTimeout(tooltipHideTimer))
           .on('click.pin',event=>{
+            if (event.target.closest('a')) return;
             const activeNode=simNodes.find(d=>d.id===activeHoverId);
             if (!activeNode) return;
             event.stopPropagation();
@@ -1196,7 +1085,6 @@
         }
       }
 
-      select.addEventListener('change', event => showSelection(event.target.value));
       window.addEventListener('scroll',scheduleTooltipViewportFit,{passive:true});
       window.visualViewport?.addEventListener('resize',scheduleTooltipViewportFit,{passive:true});
       window.visualViewport?.addEventListener('scroll',scheduleTooltipViewportFit,{passive:true});
