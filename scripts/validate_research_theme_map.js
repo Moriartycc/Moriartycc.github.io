@@ -5,10 +5,10 @@ const path = require('path');
 const crypto = require('crypto');
 
 const root = path.resolve(__dirname, '..');
-const includePath = path.join(root, '_includes', 'research-theme-map.html');
+const {execFileSync} = require('child_process');
 const dataPath = path.join(root, '_data', 'research_theme_scores.json');
 const configPath = path.join(root, 'scripts', 'research_theme_concepts.json');
-const include = fs.readFileSync(includePath, 'utf8');
+const publications = fs.readFileSync(path.join(root, '_data', 'publications.yml'), 'utf8');
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const configBytes = fs.readFileSync(configPath);
 const config = JSON.parse(configBytes);
@@ -33,23 +33,36 @@ data.concepts.forEach(concept => {
   const familyTotal = Object.values(concept.family_weights).reduce((sum, value) => sum + value, 0);
   if (Math.abs(familyTotal - 1) > 1e-5) fail(`Family weights do not sum to one: ${concept.label}`);
 });
-const rendered = include.replace(
-  /\{\{\s*site\.data\.research_theme_scores\s*\|\s*jsonify\s*\}\}/g,
-  JSON.stringify(data)
-);
-const scripts = [...rendered.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  .map(match => match[1])
-  .filter(script => script.trim());
+// A theme must always resolve to exactly one publication card per paper.
+const cardIds = [...publications.matchAll(/^\s*corpus_id:\s*(\S+)\s*$/gm)].map(m => m[1]);
+const expected = new Set(paperOrder);
+if (new Set(cardIds).size !== cardIds.length) fail('Duplicate publication corpus_id.');
+if (cardIds.length !== expected.size || cardIds.some(id => !expected.has(id))) {
+  fail('Publication corpus_id values must match the research corpus.');
+}
+if (data.sources.some((p,i) => p.id !== paperOrder[i] || !Number.isFinite(p.year))) {
+  fail('Invalid source identity, order or year.');
+}
 
-if (!scripts.length) throw new Error('No inline scripts found in research theme map.');
-scripts.forEach((script, index) => {
-  try {
-    new Function(script);
-    // The production HTML layout collapses line breaks inside inline scripts.
-    new Function(script.replace(/\r?\n/g, ' '));
-  } catch (error) {
-    throw new Error(`Inline script ${index + 1} failed to parse: ${error.message}`);
-  }
-});
+for (const name of ['research-theme-map.js', 'topic-papers.js']) {
+  const input = fs.readFileSync(path.join(root, 'assets', 'js', name));
+  execFileSync(process.execPath, ['--input-type=module', '--check'], {input});
+}
 
-console.log(`Validated ${scripts.length} map script(s), ${themes.length} themes, ${keywords.length} keywords, and ${data.metadata.families.length} family mixtures.`);
+// Optionally verify the production Jekyll output, including Liquid serialization.
+if (process.argv[2]) {
+  const html = fs.readFileSync(process.argv[2], 'utf8');
+  const payload = html.split('id="research-keyword-previews"')[1]?.match(/<script type="application\/json">([\s\S]*?)<\/script>/);
+  if (!payload) fail('Missing research map JSON.');
+  const rendered = JSON.parse(payload[1]);
+  const assert = require('node:assert/strict');
+  assert.deepEqual(rendered.families, data.metadata.families);
+  assert.deepEqual(rendered.papers, data.sources.map(({id,year}) => ({id,year})));
+  assert.deepEqual(rendered.concepts, data.concepts.map(concept => {
+    const {label, lines, kind, family = null, family_weights, prevalence} = concept;
+    const field = kind === 'theme' ? 'paper_scores' : 'theme_similarities';
+    return {label, lines, kind, family, family_weights, prevalence, [field]: concept[field]};
+  }));
+  assert.deepEqual([...html.matchAll(/data-paper-id="([^"]*)"/g)].map(m=>m[1]).sort(), cardIds.sort());
+}
+console.log(`Validated both modules, ${cardIds.length} papers, ${themes.length} themes, ${keywords.length} keywords, and ${data.metadata.families.length} family mixtures.`);

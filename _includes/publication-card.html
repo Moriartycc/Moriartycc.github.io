@@ -1,5 +1,5 @@
 {% assign abstract_id = 'publication-abstract-' | append: year_group.year | append: '-' | append: forloop.index %}
-<article class="publication-card" data-abstract-card data-paper-type="{{ paper.type }}" data-paper-topics="{{ paper.topics | join: ' ' }}">
+<article class="publication-card" data-abstract-card data-paper-id="{{ paper.corpus_id }}" data-paper-type="{{ paper.type }}" data-paper-topics="{{ paper.topics | join: ' ' }}">
   {% assign primary_url = paper.links.first.url %}
   {% for link in paper.links %}{% if link.type == "published" %}{% assign primary_url = link.url %}{% endif %}{% endfor %}
   <h3 class="publication-card__title"><a href="{{ primary_url }}" target="_blank" rel="noopener">{{ paper.title }}</a></h3>

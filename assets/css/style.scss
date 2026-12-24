@@ -519,10 +519,6 @@ body {
     background-image: none;
   }
 
-  #research-keyword-previews .map-shell .tooltip {
-    background: var(--popover);
-  }
-
   #research-keyword-previews .map-shell {
     --mobile-frame: color-mix(in srgb, var(--constellation-sky) 70%, var(--constellation-text));
     --corner-radius: 20px;
@@ -575,8 +571,7 @@ body {
     }
   }
 
-  #research-keyword-previews .legend .legend-item,
-  #research-keyword-previews .map-shell .tooltip {
+  #research-keyword-previews .legend .legend-item {
     box-shadow: none;
   }
 }
@@ -2876,8 +2871,40 @@ html[data-theme="dark"] .publication-layout {
   container-type: inline-size;
 }
 
-#research-keyword-previews.is-browsing .preview-section {
-  margin-left: var(--papers-inset);
+/* Hover cards move with the page, without resizing or resimulating the graph. */
+.topic-papers.is-floating {
+  position: absolute;
+  top: var(--papers-top);
+  left: var(--papers-left);
+  bottom: auto;
+  width: var(--papers-width);
+  height: auto;
+  max-height: min(570px, calc(100vh - 88px));
+  max-height: min(570px, calc(100dvh - 88px));
+  transform: none;
+  z-index: 950;
+  header { flex: none; }
+}
+
+/* On mobile WebKit the overlapping SVG can repaint the sheet every frame.
+   Keep opaque rounded surfaces and borders without the layered gradients. */
+@media (pointer: coarse), (max-width: 920px) {
+  .topic-papers {
+    background: var(--global-bg-color);
+    box-shadow: none;
+    isolation: isolate;
+    .publication-card, header {
+      background: color-mix(in srgb, var(--tech-surface-raised) 96%, var(--global-bg-color));
+      box-shadow: none;
+    }
+    .publication-card::before {
+      background: var(--tech-accent-bright);
+      box-shadow: none;
+    }
+    .publication-card::after { display: none; }
+    .publication-link { box-shadow: none; }
+    .publication-card:hover, .publication-link:hover { transform: none; }
+  }
 }
 
 .research-diamond.is-browsing .research-diamond__link:not(:last-child) {

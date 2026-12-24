@@ -10,7 +10,9 @@ Personal academic website published with GitHub Pages and Jekyll.
 - CV: `files/cv/cv.tex` and `files/cv/cv.pdf`
 - Thoughts & Posts: `_pages/thoughts-on-ai.md`
 - Cycling: `_pages/cycling.md`
-- Research-theme map: `_includes/research-theme-map.html`
+- Research-theme map markup and data in `_includes/research-theme-map.html`
+- Map rendering in `assets/js/research-theme-map.js`
+- Shared diamond and starmap paper window in `assets/js/topic-papers.js`
 
 ## Research-theme data
 
@@ -22,7 +24,11 @@ python scripts/build_research_theme_scores.py
 node scripts/validate_research_theme_map.js
 ```
 
-The rebuild writes `_data/research_theme_scores.json`. Review the homepage
+The rebuild writes `_data/research_theme_scores.json`. Each mapped paper in
+`_data/publications.yml` uses the matching `corpus_id` from the concept file.
+Keep this ID stable when updating titles, venues or links. After a Jekyll build,
+run `node scripts/validate_research_theme_map.js _site/index.html` to check
+the rendered map data and paper cards against the corpus. Review the homepage
 interactions before publishing changes to concepts, sources, or relevance
 scores.
 
@@ -42,5 +48,5 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Generated directories such as `_site`, `.sass-cache`, and `vendor` are ignored
+Generated directories such as `_site`, `tmp`, `.sass-cache`, and `vendor` are ignored
 and should not be committed.
