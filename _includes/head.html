@@ -11,6 +11,10 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  /* Drop only our cache key from the address bar, preserving deep links. */
+  if (/^\?nav=(?:[a-f0-9]{12}|local)$/.test(location.search)) {
+    history.replaceState(history.state, '', location.pathname + location.hash);
+  }
 </script>
 
 <!-- For all browsers -->

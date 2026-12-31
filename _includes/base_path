@@ -3,3 +3,5 @@
 {% else %}
   {% assign base_path = site.github.url %}
 {% endif %}
+{% comment %}Keep internal page requests on the same cached build as the navigation.{% endcomment %}
+{% assign nav_query = site.github.build_revision | default: 'local' | slice: 0, 12 | prepend: '?nav=' %}

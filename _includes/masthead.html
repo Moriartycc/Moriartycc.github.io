@@ -7,12 +7,12 @@
         <button type="button" tabindex="0" aria-label="Toggle navigation"><div class="navicon"></div></button>
         <ul class="visible-links">
           {% comment %}Explicit tab stops keep navigation links reachable with Tab in WebKit.{% endcomment %}
-          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/" tabindex="0">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg persist"><a href="{{ base_path }}/{{ nav_query }}" tabindex="0">{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
             {% if link.url contains 'http' %}
-              {% assign domain = '' %}
+              {% assign destination = link.url %}
             {% else %}
-              {% assign domain = base_path %}
+              {% assign destination = base_path | append: link.url | append: nav_query %}
             {% endif %}
             <li class="masthead__menu-item">
               {% if link.substack_icon %}
@@ -24,7 +24,7 @@
                   <img src="{{ link.substack_icon | relative_url }}" alt="" width="84" height="84">
                 </a>
               {% else %}
-                <a href="{{ domain }}{{ link.url }}" tabindex="0">{{ link.title }}</a>
+                <a href="{{ destination }}" tabindex="0">{{ link.title }}</a>
               {% endif %}
             </li>
           {% endfor %}

@@ -6,8 +6,10 @@
 {% endif %}
 {% assign seo_url = seo_url | default: site.github.url %}
 
-{% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+{% assign nav_item = site.data.navigation.main | where: "url", page.url | first %}
+{% assign seo_title = nav_item.title | default: page.title %}
+{% if seo_title and seo_title != site.title %}
+  {% assign seo_title = seo_title | append: " " | append: site.title_separator | append: " " | append: site.title %}
 {% endif %}
 
 {% if seo_title %}
