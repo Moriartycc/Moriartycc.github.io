@@ -732,6 +732,20 @@ body {
   max-width: 760px;
 }
 
+.page__content .expository-overleaf {
+  color: #fff;
+  background: #23723e;
+  border-color: transparent;
+  &:hover, &:focus-visible { background: #195831; }
+  .ai-overleaf { font-size: 1.25em; }
+}
+
+html[data-theme="dark"] .page__content .expository-overleaf {
+  color: #102c1c;
+  background: #97dda8;
+  &:hover, &:focus-visible { background: #b5edc2; }
+}
+
 .page__content .teaching-card__term {
   margin-top: 0.5rem;
   font-variant-numeric: tabular-nums;
@@ -1924,6 +1938,13 @@ body {
   visibility: visible;
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+#site-nav .hidden-links {
+  max-width: 100%;
+  background: var(--global-bg-color);
+  &::after { border-color: var(--global-bg-color) transparent; }
+  a { white-space: normal; }
 }
 
 #site-nav .hidden-links .substack-link img {

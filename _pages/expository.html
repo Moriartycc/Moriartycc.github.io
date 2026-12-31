@@ -1,0 +1,29 @@
+---
+layout: year-card
+year_id: expository
+card_year: 2026
+title: "Expository Mathematics"
+permalink: /expository/
+author_profile: true
+---
+
+{% assign statement = "Statement on Expository Mathematics" %}
+{% assign pdf = "/files/expository/statement-on-expository-mathematics.pdf" | relative_url %}
+<article class="publication-card expository-card">
+  <h3 class="publication-card__title"><a href="{{ pdf }}">{{ statement }}</a></h3>
+  <p class="publication-card__venue teaching-card__term"><time datetime="2026-12">December 2026</time></p>
+  <div class="publication-card__links">
+    <a class="publication-link expository-overleaf"
+       href="https://www.overleaf.com/project/6b36d21ac0a4e6026f2025f4/share#eee7c408b0f9de4034b742b8c2c157ccd5ab7da558dcfa8a"
+       target="_blank" rel="noopener noreferrer">
+      <i class="ai ai-overleaf" aria-hidden="true"></i>
+      <span>Overleaf</span>
+    </a>
+    <button type="button" class="publication-link publication-link--full-text teaching-link--logistics"
+            data-pdf-reader-open data-pdf-url="{{ pdf }}" data-paper-title="{{ statement }}"
+            data-reader-label="December 2026" aria-haspopup="dialog" aria-controls="publication-pdf-reader">
+      <i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i>
+      <span>Read PDF</span>
+    </button>
+  </div>
+</article>
