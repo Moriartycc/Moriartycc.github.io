@@ -11,52 +11,34 @@ var $vlinks = $('#site-nav .visible-links');
 var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
 var $hlinks = $('#site-nav .hidden-links');
 
-var breaks = [];
-
 function updateNav() {
+  var width = $nav.width();
+  if ($hlinks.children().length || $vlinks.width() > width) {
+    // Include the button padding and leave a gap beside the theme toggle.
+    $btn.removeClass('hidden');
+    var menuWidth = width - $btn.outerWidth() - 10;
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-  // The visible list is overflowing the nav
-  if ($vlinks.width() > availableSpace) {
-
-    while ($vlinks.width() > availableSpace && $vlinks.children("*:not(.persist)").length > 0) {
-      // Record the width of the list
-      breaks.push($vlinks.width());
-
-      // Move item to the hidden list
-      $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
-
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
-
-      // Show the dropdown btn
-      $btn.removeClass("hidden");
+    // Link widths change at responsive breakpoints. Try each link at its
+    // current size, reclaiming the button's space if the entire row fits.
+    while ($hlinks.children().length && $vlinks.width() < width) {
+      $hlinks.children().first().insertBefore($vlinks_persist_tail);
+      if ($vlinks.width() > menuWidth) break;
     }
-
-    // The visible list is not overflowing
-  } else {
-
-    // There is space for another item in the nav
-    while (breaks.length > 0 && availableSpace > breaks[breaks.length - 1]) {
-      // Move the item to the visible list
-      if ($vlinks_persist_tail.children().length > 0) {
-        $hlinks.children().first().insertBefore($vlinks_persist_tail);
-      } else {
-        $hlinks.children().first().appendTo($vlinks);
+    if ($hlinks.children().length || $vlinks.width() > width) {
+      while ($vlinks.width() > menuWidth) {
+        var last = $vlinks.children(':not(.persist)').last();
+        if (!last.length) break;
+        last.prependTo($hlinks);
       }
-      breaks.pop();
-    }
-
-    // Hide the dropdown btn if hidden list is empty
-    if (breaks.length < 1) {
-      $btn.addClass('hidden');
-      $btn.removeClass('close');
-      $hlinks.addClass('hidden');
     }
   }
 
-  // Keep counter updated
-  $btn.attr("count", breaks.length);
+  var count = $hlinks.children().length;
+  $btn.attr('count', count).toggleClass('hidden', !count);
+  if (!count) {
+    $btn.removeClass('close');
+    $hlinks.addClass('hidden');
+  }
 
   // update masthead height and the body/sidebar top padding
   var mastheadHeight = $('.masthead').height();
@@ -71,12 +53,9 @@ function updateNav() {
 
 // Window listeners
 
-$(window).on('resize', function () {
-  updateNav();
-});
-screen.orientation.addEventListener("change", function () {
-  updateNav();
-});
+$(window).on('resize', updateNav);
+screen.orientation?.addEventListener?.('change', updateNav);
+document.fonts?.ready.then(updateNav);
 
 $btn.on('click', function () {
   $hlinks.toggleClass('hidden');
