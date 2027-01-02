@@ -45,6 +45,9 @@ years:
           - label: arXiv
             type: paper
             url: https://arxiv.org/abs/2612.10912
+          - label: Code
+            type: code
+            url: https://github.com/Moriartycc/population-influence-functional-by-local-tilts
       - title: "Dimension-free spectral laws and the risk of spectral filters"
         corpus_id: P17
         deep_dive: spectral-filters
@@ -61,6 +64,9 @@ years:
           - label: arXiv
             type: paper
             url: https://arxiv.org/abs/2611.21254
+          - label: Code
+            type: code
+            url: https://github.com/Moriartycc/dimension-free-rmt
       - title: "Rolling Conformal Prediction in Sequential Model Training"
         corpus_id: P16
         deep_dive: rolling-cp
@@ -80,6 +86,9 @@ years:
           - label: arXiv
             type: paper
             url: https://arxiv.org/abs/2609.26951
+          - label: Code
+            type: code
+            url: https://github.com/Moriartycc/rolling-conformal
       - title: "Distributionally Robust Bidding in First-Price Auctions"
         corpus_id: P15
         type: conferences
