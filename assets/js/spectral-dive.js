@@ -26,7 +26,7 @@ document.querySelectorAll('.publication-link--dive').forEach(trigger => {
     ['.publication-card__title', '.dv-title'],
     ['.publication-card__authors', '.dv-author'],
     ['.publication-card__abstract p', '.dv-abstract p']
-  ].map(([a, b]) => [card.querySelector(a), get(b)]);
+  ].map(([a, b]) => [card.querySelector(a), get(b)]).filter(([, target]) => !target.hasChildNodes());
   shared.forEach(([from, to]) => { to.textContent = from.textContent.trim().replace(/\s+/g, ' '); });
   get('.dv-pdf').href = pdf;
 
@@ -357,6 +357,12 @@ document.querySelectorAll('.publication-link--dive').forEach(trigger => {
       node.querySelector('.dv-reveal').inert = true;
     });
     expand(0);
+    if (dive.id === 'calibration-dive' && !dive.dataset.loaded) {
+      dive.dataset.loaded = 'loading';
+      import(dive.querySelector('[data-rc-module]').dataset.rcModule)
+        .then(mod => {mod.mount(dive, jump); dive.dataset.loaded = 'ready';})
+        .catch(err => {delete dive.dataset.loaded; console.error(err);});
+    }
     dive.showModal();
     root.classList.add('dv-lock');
     scroll.scrollTop = paper.scrollTop = 0;

@@ -12,6 +12,9 @@ here = tools / (paper + '-dive')
 prefix = 'dv-' if paper == 'spectral' else paper + '-'
 dialog = 'paper-dive' if paper == 'spectral' else paper + '-dive'
 template = (tools/'dive-shell.html').read_text(encoding='utf8')
+abstract = here/'abstract.html'
+if abstract.exists():
+    template = template.replace('<p></p>', abstract.read_text(encoding='utf8').strip(), 1)
 template = template.replace('<!-- nodes -->', (here/'template.html').read_text(encoding='utf8').rstrip())
 template = template.replace('<!-- dialog -->', dialog).replace('<!-- title -->', dialog+'-title')
 pattern = re.compile(r'\$([^$\n]+)\$')

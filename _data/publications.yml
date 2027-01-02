@@ -1,5 +1,28 @@
 # Preserve title capitalization from the published record, or arXiv if unpublished.
 years:
+  - year: 2027
+    papers:
+      - title: "Rolling Calibration for Sequential Uncertainty Quantification in Foundation Models"
+        corpus_id: P19
+        deep_dive: rolling-calibration
+        dive_dialog: calibration-dive
+        type: preprints
+        topics: [uncertainty, procedures]
+        authors:
+          - name: Chen Cheng
+            self: true
+          - name: Hao Wang
+        venue: Preprint
+        abstract: >-
+          Can a foundation model learn from every observation and still give reliable prediction sets at the next round? Rolling calibration recovers past predictors by restoring their prompts. Under exchangeability, it guarantees marginal coverage at each round and extends to local calibration with kernel weights. In movie rating prediction, peer review and image segmentation, we find substantially fewer rounds of severe undercoverage and more stable prediction sets.
+        pdf_url: /files/rolling-calibration.pdf
+        links:
+          - label: Paper
+            type: paper
+            url: /files/rolling-calibration.pdf
+          - label: Code
+            type: code
+            url: https://github.com/Moriartycc/rolling-calibration
   - year: 2026
     papers:
       - title: "Population Robustness and Uncertainty Quantification under Local Tilts"

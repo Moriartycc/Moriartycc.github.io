@@ -1,0 +1,122 @@
+<section class="dv-wide" data-title="Motivation" data-kind="A growing prompt" data-group="The problem" data-page="2" data-rc-module="{{ '/assets/js/calibration-dive.js' | relative_url }}?v={{ site.github.build_revision | default: 'local' }}" data-rc-dir="{{ '/assets/images/calibration-dive/' | relative_url }}">
+  <div class="dv-reveal"><div>
+    <dl>
+      <dt>Why do we study this?</dt>
+      <dd>Given a viewer’s ratings of a few movies, one can directly ask a large language model (LLM) to predict how the viewer will rate a new movie. As the viewer rates more movies, we simply incorporate these additional ratings into the prompt.</dd>
+    </dl>
+    <p>Would an 80% prediction interval provided by the LLM indeed cover the viewer’s actual rating 80% of the time?</p>
+    <div class="rcx" data-lab="grow"></div>
+    <p>An LLM’s uncertainty estimates can be poorly calibrated for predicting human preferences. In our MovieLens experiment, the nominal 80% intervals cover <strong>73.34%</strong> of the held-out ratings on average over rounds 101–200.</p>
+    <dl>
+      <dt>What is missing from existing methods?</dt>
+      <dd>Split conformal prediction (CP) reserves a subset of the viewer’s ratings for calibration, leaving fewer examples for in-context learning. Online methods such as adaptive conformal inference (ACI) accommodate a continually updated predictor, but typically guarantee coverage on average over time, allowing substantial undercoverage at individual rounds.</dd>
+      <dt>Our approach: rolling calibration</dt>
+      <dd>Interestingly, in-context learning makes it as easy to recover a historical predictor as to update it. For example, by restoring the prompt for <em>Crank</em>, we can compare the prediction errors on <em>Crank</em> and <em>Iron Man</em> under the same prompt. Repeating this comparison for each of the first 100 movies allows us to use all 100 ratings for both learning and calibration, with a coverage guarantee at each round under exchangeability.</dd>
+    </dl>
+    <div class="rcx quick"><button data-go="2">Compare approaches →</button><button data-go="6">Explore the data</button><button data-go="9">Play the cell experiment</button></div>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="1" data-title="Per-round coverage without a data split" data-kind="Three approaches" data-page="2" data-summary="Rolling calibration uses all previous ratings for both in-context learning and calibration.">
+  <div class="dv-reveal"><div>
+    <div class="rcx" data-lab="contrast"></div>
+    <div class="rcx quick"><button data-go="3">Restore a prompt →</button><button data-go="8">See ACI on peer reviews</button></div>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="2" data-title="How rolling calibration works" data-kind="MovieLens · Figure 2.3" data-page="8" data-summary="At round 101, the agent predicts 4 stars for Iron Man and reports a range of 3.5 to 4.5 stars. We recalibrate this range using the viewer’s first 100 feedback ratings.">
+  <div class="dv-reveal"><div>
+    <div class="rcx" data-lab="movie"></div>
+    <details class="rcx note"><summary>From the prompt to Eq. (3)</summary>
+      <p>The score $s_i(x,y)$ measures how far we must expand the interval around the prediction to reach $y$. We divide the absolute error by the half-width on that side, using a minimum width of a quarter star. A higher score means a less plausible rating.</p>
+      <p>For $z=(X_{101},y)$, include $y$ precisely when</p>
+      <div class="dv-formula">$\displaystyle \sum_{i=1}^{100}\ind\{s_i(z)\ge s_i(Z_i)\} < 0.8(101).$</div>
+      <p>Both scores in a comparison use the same prompt. On a score tie we use the saved auxiliary uniform random variables. The threshold stays strict.</p>
+    </details>
+  </div></div>
+</section>
+<section data-from="3" data-title="Per-round coverage" data-kind="Theorem 1" data-rc-result="coverage" data-group="The guarantees" data-page="9" data-summary="Rolling calibration guarantees marginal coverage at each round. ACI controls the fraction of outcomes covered in the long run.">
+  <div class="dv-reveal"><div>
+    <div class="rcx" data-lab="averaging"></div>
+    <p>For instance, we bound the probability of covering the viewer’s 101st rating, averaging over possible sequences of movies and ratings. ACI’s long-run guarantee alone allows this probability to be zero.</p>
+    <p>At each round $i$, assume the remaining tasks $Z_i,\ldots,Z_{n+1}$ are exchangeable given the history $H_{<i}$ and side information $W_i$. The model may depend arbitrarily on both. At nominal coverage $1-\alpha$,</p>
+    <div class="dv-formula">$\displaystyle \P\{Z_{n+1}\in\mc C_n^{\mathsf{RC}}\}\ge 1-2\alpha.$</div>
+    <div class="rcx" data-lab="guarantee"></div>
+  </div></div>
+</section>
+<section data-from="3" data-title="Stability" data-kind="Proposition 1" data-rc-result="stability" data-page="9" data-summary="With i.i.d. tasks and a fixed score, doubling the window length roughly halves the expected absolute change in coverage between rounds.">
+  <div class="dv-reveal"><div>
+    <p>Consecutive windows of length $\ell$ share $\ell-1$ observations. We study how much the probability of covering a fresh task changes as the history grows. ACI’s long-run guarantee alone imposes no such restriction on round-to-round changes.</p>
+    <div class="rcx" data-lab="stability"></div>
+    <details class="rcx note"><summary>The exact calculation</summary>
+      <p>At 80% nominal coverage, write $k=\lceil 0.8(\ell+1)\rceil$. The expected absolute change in population coverage is</p>
+      <div class="dv-formula">$\displaystyle \frac{2k(\ell+1-k)}{(\ell+2)\ell(\ell+1)}.$</div>
+      <p>Use one fresh candidate for both windows. The two prediction sets are nested. They disagree exactly when the candidate ranks $k+1$ among the $\ell+2$ scores and lies between the scores of the observations leaving and entering the window. Exchangeability gives the expression above.</p>
+    </details>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="4 5" data-title="Reducing per-round undercoverage" data-kind="Three applications · Table 5.1" data-group="Experiments" data-page="16" data-summary="Across all three experiments, hold-out coverage falls below 70% in fewer than 3% of rounds with rolling calibration, compared with 6.67%–18.73% with ACI and 38.24%–100% with model predictions.">
+  <div class="dv-reveal"><div>
+    <p>All three methods target 80% coverage. Within each trajectory, we evaluate them on the same hold-out sample at every round. We report the percentage of rounds with coverage below the cutoff, averaged over trajectories.</p>
+    <div class="rcx" data-lab="under"></div>
+    <div class="rcx quick"><button data-go="7">Movies</button><button data-go="8">Peer review</button><button data-go="9">Segmentation</button></div>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="6" data-title="Predicting movie ratings" data-kind="01 · MovieLens 25M" data-page="17" data-summary="Averaging over trajectories can obscure substantial fluctuations in ACI. Along individual trajectories, rolling calibration is considerably more stable in both coverage and set size.">
+  <div class="dv-reveal"><div>
+    <p>For each of 250 viewers, we initialize the prompt of Qwen2.5-7B-Instruct with 20 ratings and randomly order the next 200 movies 50 times. Rolling calibration and ACI use up to 100 previous feedback rounds. At each round we evaluate all methods on the same 100 held-out movies.</p>
+    <div class="rcx" data-lab="ml"></div>
+    <details class="rcx note"><summary>Stability across ACI step sizes and decay rates (rounds 101–200)</summary><div data-lab="steps"></div></details>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="7" data-title="Predicting reviewer recommendations" data-kind="02 · ICLR 2026 peer review" data-page="20" data-summary="Whether the agent reads the full manuscript or just the abstract, rolling calibration yields more stable coverage and set size than ACI in all 100 trials.">
+  <div class="dv-reveal"><div>
+    <p>We ask Qwen3-8B to predict a human reviewer’s recommendation on a six-point scale. The agent drafts its own review, then predicts the recommendation using the ten most recent examples of human feedback. After prediction $i$, the reviewer’s written assessment accompanies the recommendation and serves as side information $W_{i+1}$ for the next round.</p>
+    <p>In each trial, both versions review the same 490 papers in the same order. Rolling calibration and ACI use up to 100 previous feedback rounds. We evaluate both versions on the same 150 held-out papers at each round.</p>
+    <div class="rcx" data-lab="review"></div>
+    <details class="rcx note"><summary>Coverage and prediction sets</summary>
+    <p>For each held-out paper we compute the fraction of human recommendations covered, then average across papers. Each paper carries equal weight.</p>
+    <p>We convert the six logits to probabilities by softmax and rank the ratings by decreasing probability. A rating's score is the probability mass of all ratings ahead of it.</p></details>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="8" data-title="Segmenting white blood cells" data-kind="03 · Raabin-WBC segmentation" data-page="22" data-summary="For both the nucleus and the whole cell, rolling calibration substantially reduces fluctuations in coverage and relative set size compared with ACI.">
+  <div class="dv-reveal"><div>
+    <p>As Tyche-TS receives annotated images, we evaluate it on the same 100 held-out images over 500 rounds. Rolling calibration and ACI use up to 100 previous feedback rounds. Coverage measures how often the prediction set contains the entire expert mask. Relative set size is the fraction of candidate masks included.</p>
+    <div class="rcx" data-lab="wbc"></div>
+    <details class="rcx note"><summary>Candidate masks and their boundaries</summary>
+    <p>Tyche-TS uses up to 16 recent annotated images and samples eight masks per query. The score is one minus the largest Dice similarity to these eight masks. We use 32 additional draws to construct the model baseline, with their 26th smallest score as the cutoff.</p>
+    <p>Each method accepts or rejects whole masks. To visualize them, we take masks from up to five prompts, shrink or expand each by up to eight pixels and overlay the boundaries of accepted candidates. Relative size is the fraction accepted from this common collection. The shading illustrates boundary positions and does not assign probabilities to pixels.</p>
+    <p>Images and annotations from <a href="https://raabindata.com/" rel="noopener" target="_blank">Raabin-WBC</a>. The replay uses the first paired trial. The six images stay fixed and are sorted by image ID.</p></details>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="9" data-title="Local coverage guarantees" data-kind="Theorems 2 and 3" data-rc-result="local" data-group="Locally weighted rolling calibration" data-page="12" data-summary="We establish per-round coverage guarantees within groups and, under additional regularity conditions, at a given test covariate.">
+  <div class="dv-reveal"><div>
+    <p>To adapt to a test covariate $x$, we give more weight to historical observations with covariates similar to $x$. For $0<\alpha<1/2$, we include $y$ in $\mc C_{n,\mathsf K}^{\mathsf{RC}}(x)$ precisely when</p>
+    <div class="dv-formula">$\displaystyle \sum_{i=1}^n w_i(x)\ind\{s_i(x,y)\ge s_i(Z_i)\} < 1-\alpha.$</div>
+    <p><strong>Group-conditional coverage (Theorem 2).</strong> For a fixed partition $g$, assign equal weight to all observations in the test group, including the test point, and zero weight elsewhere. Under the conditional exchangeability assumption of Theorem 1, for every group $k$ of positive probability,</p>
+    <div class="dv-formula">$\displaystyle \P\left\{Y_{n+1}\in\mc C_{n,\mathsf K}^{\mathsf{RC}}(X_{n+1})\mid g(X_{n+1})=k\right\}\ge 1-2\alpha.$</div>
+    <p><strong>Test-conditional coverage (Theorem 3).</strong> Under conditional exchangeability, any localization kernel preserves the marginal lower bound $1-2\alpha$. Suppose now that the remaining tasks are i.i.d. from a common distribution given the history and side information at each round. For almost every $x$ satisfying Assumption 1 and any kernel of bandwidth $h$ with finite moment of order $\gamma$, we have</p>
+    <div class="dv-formula">$\displaystyle \P\left\{Y_{n+1}\in\mc C_{n,\mathsf K_h}^{\mathsf{RC}}(x)\mid X_{n+1}=x\right\}\ge 1-2\alpha-Ch^\gamma.$</div>
+    <p>Assumption 1 imposes density bounds on the covariates and local Hölder continuity of the conditional score distributions with exponent $\gamma$. The constant $C$ is independent of $n$, $\alpha$ and $h$. A smaller bandwidth reduces the penalty but can yield larger prediction sets.</p>
+    <div class="rcx" data-lab="kernel"></div>
+    <details class="rcx note"><summary>Averaged kernel weights and regularity conditions</summary>
+      <p>Given $X_{n+1}=x$, we draw $V\sim\mathsf K(x,\cdot)$ and average the normalized weights over $V$.</p>
+      <div class="dv-formula">$\displaystyle w_i(x)=\E_V\left[\frac{\mathsf K(X_i,V)}{\sum_{j=1}^{n+1}\mathsf K(X_j,V)}\right],\qquad 1\le i\le n+1.$</div>
+      <p>For continuous covariates, $\mathsf K_h(x,v)=h^{-d}K((v-x)/h)$, where $K$ is a probability density. The covariate density is bounded above globally and bounded away from zero near $x$. For each historical model, let $F_i(t\mid x)$ be the conditional distribution function of its score at $x$. Almost surely, for all $i$ and all $x'$ near $x$,</p>
+      <div class="dv-formula">$\displaystyle \sup_t |F_i(t\mid x')-F_i(t\mid x)|\le L\|x'-x\|_2^\gamma.$</div>
+      <p>For group membership, if the left-hand side is at most $\delta$ throughout the test group, Theorem 2(ii) gives a test-conditional lower bound of $1-2\alpha-2\delta$ under the same conditional i.i.d. assumption.</p>
+    </details>
+    <details class="rcx note"><summary>Nominal coverage and distribution shift</summary>
+      <p>Under stability of score comparisons, <a href="/files/rolling-calibration.pdf#page=14" target="_blank" rel="noopener">Theorem 4</a> bounds the deviation from nominal coverage on both sides. For independent tasks with changing distributions, the test-conditional bound in <a href="/files/rolling-calibration.pdf#page=46" target="_blank" rel="noopener">Appendix D.3</a> incurs an additional penalty for changes in the response law at the same covariate. Under pure covariate shift this penalty vanishes, although the density bounds may worsen.</p>
+    </details>
+  </div></div>
+</section>
+<section class="dv-wide" data-from="10" data-title="Viewer disagreement and coverage in MovieLens" data-kind="Figure 5.3 · Rounds 101–200" data-page="18" data-summary="The group membership kernel reduces the coverage gap between movies with low and high disagreement from 8.15 to 0.06 percentage points.">
+  <div class="dv-reveal"><div>
+    <p>Under full rolling calibration, movies with low and high disagreement receive prediction sets of nearly identical average sizes, yet their hold-out coverage differs substantially. We compare full rolling calibration with the group membership and Gaussian kernels using the same 100 historical ratings at each round.</p>
+    <div class="rcx" data-lab="local"></div>
+    <details class="rcx note"><summary>Measuring disagreement</summary>
+      <p>For each movie, we compute the standard deviation of ratings from viewers outside the experiment. We classify disagreement as low for standard deviations below one star and high otherwise. For movies with fewer than ten external ratings, we use one star.</p>
+      <p>The Gaussian kernel uses the empirical percentile rank of this standard deviation, giving equal weight to each external viewer who rated at least 300 movies. For display, we smooth the two curves against the original standard deviation using a Gaussian kernel with a standard deviation of 0.025 stars.</p>
+    </details>
+    <div class="rcx quick"><button data-go="1">Back to the beginning ↑</button><a href="https://github.com/Moriartycc/rolling-calibration" target="_blank" rel="noopener">Data and reproduction code ↗</a></div>
+  </div></div>
+</section>
